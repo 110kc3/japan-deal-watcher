@@ -1,6 +1,6 @@
 {
   "meta": {
-    "generated_at": "2026-12-03 11:08 UTC",
+    "generated_at": "2026-12-04 07:39 UTC",
     "app_title": "AgyDeal – Japan Deal & Auction Sniping Radar",
     "app_version": "2.2.2",
     "exchange_rates": {
@@ -17,7 +17,7 @@
       "vat_rate": 0.23
     },
     "storage_window": {
-      "days_remaining": 34,
+      "days_remaining": 33,
       "deadline": "2027-01-06",
       "start_date": "2026-11-07"
     },
@@ -80,16 +80,16 @@
     },
     "sales_history_summary": {
       "new_sales": 0,
-      "price_changes": 0,
+      "price_changes": 2,
       "total_tracked": 358,
       "total_sales": 106
     },
     "counts": {
       "yahoo_auctions": 0,
-      "mercari_deals": 19,
+      "mercari_deals": 18,
       "search_streams": 26,
       "finished_auctions": 84,
-      "total_active": 19
+      "total_active": 18
     }
   },
   "categories": [
@@ -97,7 +97,7 @@
       "id": "all",
       "name": "Wszystkie Okazje",
       "icon": "🌐",
-      "count": 19
+      "count": 18
     },
     {
       "id": "nintendo_switch_lite",
@@ -283,15 +283,15 @@
       "ends_at_pl_short": "Kup Teraz",
       "price_stage_note": "✅ Cena stała (Kup Teraz) – Prawdziwa cena bez licytacji",
       "is_ending_soon": false,
-      "predicted_closure_jpy": 4100,
-      "predicted_closure_min_jpy": 4100,
-      "predicted_closure_max_jpy": 4100,
-      "predicted_closure_pln": 104.85,
+      "predicted_closure_jpy": 4000,
+      "predicted_closure_min_jpy": 4000,
+      "predicted_closure_max_jpy": 4000,
+      "predicted_closure_pln": 102.29,
       "closure_gap_jpy": 0,
       "closure_gap_pct": 0.0,
-      "expected_landed_cost_pln": 207.7,
-      "expected_margin_pln": 212.3,
-      "expected_roi_pct": 102.2,
+      "expected_landed_cost_pln": 204.46,
+      "expected_margin_pln": 215.54,
+      "expected_roi_pct": 105.4,
       "condition_grade": "MERCARI_BIN",
       "condition_label": "🛍️ Kup Teraz (Cena Stała)",
       "condition_short_label": "Kup Teraz",
@@ -305,16 +305,16 @@
       "verdict_label": "🛍️ KUP TERAZ: STAŁA CENA",
       "verdict_badge_class": "verdict-mercari",
       "recommendation_text": "Cena ostateczna. Kupuj bez ryzyka podbicia ceny przez snajperów.",
-      "price_jpy": 4100,
-      "price_pln_raw": 104.85,
-      "landed_cost_pln": 207.7,
+      "price_jpy": 4000,
+      "price_pln_raw": 102.29,
+      "landed_cost_pln": 204.46,
       "est_pl_value": 420.0,
       "allegro_archive_pln": 453.6,
       "olx_haggled_pln": 378.0,
-      "est_margin_pln": 212.3,
-      "roi_percent": 102.2,
+      "est_margin_pln": 215.54,
+      "roi_percent": 105.4,
       "shipping_share_pln": 30.0,
-      "vat_pln": 37.76,
+      "vat_pln": 37.17,
       "zenmarket_fee_pln": 8.88,
       "photo_inspection": null,
       "links": {
@@ -1057,78 +1057,6 @@
         "zenmarket_yahoo_search": "https://zenmarket.jp/pl/yahoo.aspx?q=Kyocera%20Yashica%20Zoomate%2070&sort=end&order=asc",
         "allegro_search": "https://allegro.pl/listing?string=Kyocera%20Yashica%20Zoomate",
         "olx_search": "https://www.olx.pl/oferty/q-kyocera-yashica-zoomate/"
-      }
-    },
-    {
-      "id": "m56948021161",
-      "platform": "Mercari Japan",
-      "category_id": "analog_lenses",
-      "category_name": "Japońskie Obiektywy Manualne (0% Baterii)",
-      "model": "Super-Takumar 55mm f/1.8 (M42)",
-      "color": "Mocowanie Gwint M42",
-      "battery_type": "none",
-      "has_battery": false,
-      "est_weight_g": 280,
-      "weight_formatted": "~280 g",
-      "image_url": "https://static.mercdn.net/thumb/item/jpeg/m56948021161_1.jpg?1794302787",
-      "status": "Dostępne",
-      "condition_badge": "❓ Stan Nieznany",
-      "custom_note": "Kultowy obiektyw portretowy Asahi Pentax, piękny bokeh, czyste szkła, 0% Li-Ion",
-      "time_remaining_minutes": 0,
-      "time_remaining_formatted": "Kup Teraz (Stała cena)",
-      "ends_at": "Natychmiastowy zakup (Kup Teraz)",
-      "ends_at_iso": null,
-      "ends_at_pl": "Stała cena",
-      "ends_at_jst": "即決",
-      "ends_at_formatted": "Kup Teraz (Brak licytacji)",
-      "ends_at_pl_short": "Kup Teraz",
-      "price_stage_note": "✅ Cena stała (Kup Teraz) – Prawdziwa cena bez licytacji",
-      "is_ending_soon": false,
-      "predicted_closure_jpy": 2400,
-      "predicted_closure_min_jpy": 2400,
-      "predicted_closure_max_jpy": 2400,
-      "predicted_closure_pln": 61.38,
-      "closure_gap_jpy": 0,
-      "closure_gap_pct": 0.0,
-      "expected_landed_cost_pln": 146.39,
-      "expected_margin_pln": 63.61,
-      "expected_roi_pct": 43.5,
-      "condition_grade": "MERCARI_BIN",
-      "condition_label": "🛍️ Kup Teraz (Cena Stała)",
-      "condition_short_label": "Kup Teraz",
-      "condition_badge_color": "#10b981",
-      "condition_features": [
-        "Natychmiastowy zakup",
-        "Gwarancja stałej ceny"
-      ],
-      "condition_desc": "Przedmiot z ceną Kup Teraz – brak licytacji, cena ostateczna",
-      "verdict_code": "MERCARI_INSTANT_BUY",
-      "verdict_label": "🛍️ KUP TERAZ: STAŁA CENA",
-      "verdict_badge_class": "verdict-mercari",
-      "recommendation_text": "Cena ostateczna. Kupuj bez ryzyka podbicia ceny przez snajperów.",
-      "price_jpy": 2400,
-      "price_pln_raw": 61.38,
-      "landed_cost_pln": 146.39,
-      "est_pl_value": 210.0,
-      "allegro_archive_pln": 226.8,
-      "olx_haggled_pln": 189.0,
-      "est_margin_pln": 63.61,
-      "roi_percent": 43.5,
-      "shipping_share_pln": 25.0,
-      "vat_pln": 26.62,
-      "zenmarket_fee_pln": 8.88,
-      "photo_inspection": null,
-      "links": {
-        "primary_url": "https://zenmarket.jp/pl/mercariproduct.aspx?itemCode=m56948021161",
-        "zenmarket_buy": "https://zenmarket.jp/pl/mercariproduct.aspx?itemCode=m56948021161",
-        "mercari_direct": "https://jp.mercari.com/item/m56948021161",
-        "buyee_url": "https://buyee.jp/mercari/item/m56948021161",
-        "buyee_buy": "https://buyee.jp/mercari/item/m56948021161",
-        "zenmarket_search_mercari": "https://zenmarket.jp/pl/mercari.aspx?q=Super-Takumar%2055mm%20F1.8%20M42",
-        "mercari_live_search": "https://jp.mercari.com/search?keyword=Super-Takumar%2055mm%20F1.8%20M42&status=on_sale",
-        "zenmarket_yahoo_search": "https://zenmarket.jp/pl/yahoo.aspx?q=Super-Takumar%2055mm%20F1.8%20M42&sort=end&order=asc",
-        "allegro_search": "https://allegro.pl/listing?string=Super-Takumar%2055mm%201.8",
-        "olx_search": "https://www.olx.pl/oferty/q-super-takumar-55mm-1-8/"
       }
     },
     {
@@ -2007,7 +1935,7 @@
       "potential_arbitrage_pln": 95.68,
       "hypothetical_margin_pln": 95.68,
       "residual_profit_pln": 95.68,
-      "closed_at": "2026-12-03T11:08:14Z"
+      "closed_at": "2026-12-04T07:39:54Z"
     },
     {
       "id": "t1251821087",
@@ -2163,7 +2091,7 @@
       "potential_arbitrage_pln": 112.45,
       "hypothetical_margin_pln": 112.45,
       "residual_profit_pln": 112.45,
-      "closed_at": "2026-12-03T11:08:14Z"
+      "closed_at": "2026-12-04T07:39:54Z"
     },
     {
       "id": "v1251784671",
@@ -2259,7 +2187,7 @@
       "potential_arbitrage_pln": 33.03,
       "hypothetical_margin_pln": 33.03,
       "residual_profit_pln": 33.03,
-      "closed_at": "2026-12-03T11:08:14Z"
+      "closed_at": "2026-12-04T07:39:54Z"
     },
     {
       "id": "x1251537445",
@@ -2355,7 +2283,7 @@
       "potential_arbitrage_pln": 79.66,
       "hypothetical_margin_pln": 79.66,
       "residual_profit_pln": 79.66,
-      "closed_at": "2026-12-03T11:08:14Z"
+      "closed_at": "2026-12-04T07:39:54Z"
     },
     {
       "id": "v1205616478",
@@ -2451,7 +2379,7 @@
       "potential_arbitrage_pln": 62.0,
       "hypothetical_margin_pln": 62.0,
       "residual_profit_pln": 62.0,
-      "closed_at": "2026-12-03T11:08:14Z"
+      "closed_at": "2026-12-04T07:39:54Z"
     },
     {
       "id": "m1250486960",
@@ -2547,7 +2475,7 @@
       "potential_arbitrage_pln": 26.56,
       "hypothetical_margin_pln": 26.56,
       "residual_profit_pln": 26.56,
-      "closed_at": "2026-12-03T11:08:14Z"
+      "closed_at": "2026-12-04T07:39:54Z"
     },
     {
       "id": "s1251792916",
@@ -2643,7 +2571,7 @@
       "potential_arbitrage_pln": 110.41,
       "hypothetical_margin_pln": 110.41,
       "residual_profit_pln": 110.41,
-      "closed_at": "2026-12-03T11:08:14Z"
+      "closed_at": "2026-12-04T07:39:54Z"
     },
     {
       "id": "m1251554753",
@@ -2739,7 +2667,7 @@
       "potential_arbitrage_pln": 59.51,
       "hypothetical_margin_pln": 59.51,
       "residual_profit_pln": 59.51,
-      "closed_at": "2026-12-03T11:08:14Z"
+      "closed_at": "2026-12-04T07:39:54Z"
     },
     {
       "id": "w1251819684",
@@ -2835,7 +2763,7 @@
       "potential_arbitrage_pln": 43.17,
       "hypothetical_margin_pln": 43.17,
       "residual_profit_pln": 43.17,
-      "closed_at": "2026-12-03T11:08:14Z"
+      "closed_at": "2026-12-04T07:39:54Z"
     },
     {
       "id": "t1249061970",
@@ -2991,7 +2919,7 @@
       "potential_arbitrage_pln": 110.99,
       "hypothetical_margin_pln": 110.99,
       "residual_profit_pln": 110.99,
-      "closed_at": "2026-12-03T11:08:14Z"
+      "closed_at": "2026-12-04T07:39:54Z"
     },
     {
       "id": "o1251830468",
@@ -3087,7 +3015,7 @@
       "potential_arbitrage_pln": 88.33,
       "hypothetical_margin_pln": 88.33,
       "residual_profit_pln": 88.33,
-      "closed_at": "2026-12-03T11:08:14Z"
+      "closed_at": "2026-12-04T07:39:54Z"
     },
     {
       "id": "v1251813701",
@@ -3218,7 +3146,7 @@
       "potential_arbitrage_pln": 51.71,
       "hypothetical_margin_pln": 51.71,
       "residual_profit_pln": 51.71,
-      "closed_at": "2026-12-03T11:08:14Z"
+      "closed_at": "2026-12-04T07:39:54Z"
     },
     {
       "id": "s1251602705",
@@ -3374,7 +3302,7 @@
       "potential_arbitrage_pln": 13.93,
       "hypothetical_margin_pln": 13.93,
       "residual_profit_pln": 13.93,
-      "closed_at": "2026-12-03T11:08:14Z"
+      "closed_at": "2026-12-04T07:39:54Z"
     },
     {
       "id": "p1251797943",
@@ -3470,7 +3398,7 @@
       "potential_arbitrage_pln": 18.91,
       "hypothetical_margin_pln": 18.91,
       "residual_profit_pln": 18.91,
-      "closed_at": "2026-12-03T11:08:14Z"
+      "closed_at": "2026-12-04T07:39:54Z"
     },
     {
       "id": "x1251777697",
@@ -3566,7 +3494,7 @@
       "potential_arbitrage_pln": 25.98,
       "hypothetical_margin_pln": 25.98,
       "residual_profit_pln": 25.98,
-      "closed_at": "2026-12-03T11:08:14Z"
+      "closed_at": "2026-12-04T07:39:54Z"
     },
     {
       "id": "e1251828262",
@@ -3662,7 +3590,7 @@
       "potential_arbitrage_pln": 127.01,
       "hypothetical_margin_pln": 127.01,
       "residual_profit_pln": 127.01,
-      "closed_at": "2026-12-03T11:08:14Z"
+      "closed_at": "2026-12-04T07:39:54Z"
     },
     {
       "id": "f1186217388",
@@ -3758,7 +3686,7 @@
       "potential_arbitrage_pln": 419.14,
       "hypothetical_margin_pln": 419.14,
       "residual_profit_pln": 419.14,
-      "closed_at": "2026-12-03T11:08:14Z"
+      "closed_at": "2026-12-04T07:39:54Z"
     },
     {
       "id": "m1251679677",
@@ -3854,7 +3782,7 @@
       "potential_arbitrage_pln": 243.34,
       "hypothetical_margin_pln": 243.34,
       "residual_profit_pln": 243.34,
-      "closed_at": "2026-12-03T11:08:14Z"
+      "closed_at": "2026-12-04T07:39:54Z"
     },
     {
       "id": "v1251354403",
@@ -3950,7 +3878,7 @@
       "potential_arbitrage_pln": 451.88,
       "hypothetical_margin_pln": 451.88,
       "residual_profit_pln": 451.88,
-      "closed_at": "2026-12-03T11:08:14Z"
+      "closed_at": "2026-12-04T07:39:54Z"
     },
     {
       "id": "w1251004036",
@@ -4091,7 +4019,7 @@
       "potential_arbitrage_pln": 112.45,
       "hypothetical_margin_pln": 112.45,
       "residual_profit_pln": 112.45,
-      "closed_at": "2026-12-03T11:08:14Z"
+      "closed_at": "2026-12-04T07:39:54Z"
     },
     {
       "id": "b1251661405",
@@ -4247,7 +4175,7 @@
       "potential_arbitrage_pln": 160.69,
       "hypothetical_margin_pln": 160.69,
       "residual_profit_pln": 160.69,
-      "closed_at": "2026-12-03T11:08:14Z"
+      "closed_at": "2026-12-04T07:39:54Z"
     },
     {
       "id": "m1251424285",
@@ -4403,7 +4331,7 @@
       "potential_arbitrage_pln": 92.74,
       "hypothetical_margin_pln": 92.74,
       "residual_profit_pln": 92.74,
-      "closed_at": "2026-12-03T11:08:14Z"
+      "closed_at": "2026-12-04T07:39:54Z"
     },
     {
       "id": "p1251459113",
@@ -4559,7 +4487,7 @@
       "potential_arbitrage_pln": 163.03,
       "hypothetical_margin_pln": 163.03,
       "residual_profit_pln": 163.03,
-      "closed_at": "2026-12-03T11:08:14Z"
+      "closed_at": "2026-12-04T07:39:54Z"
     },
     {
       "id": "f1251819973",
@@ -4690,7 +4618,7 @@
       "potential_arbitrage_pln": 72.0,
       "hypothetical_margin_pln": 72.0,
       "residual_profit_pln": 72.0,
-      "closed_at": "2026-12-03T11:08:14Z"
+      "closed_at": "2026-12-04T07:39:54Z"
     },
     {
       "id": "f1246338593",
@@ -4786,7 +4714,7 @@
       "potential_arbitrage_pln": 61.42,
       "hypothetical_margin_pln": 61.42,
       "residual_profit_pln": 61.42,
-      "closed_at": "2026-12-03T11:08:14Z"
+      "closed_at": "2026-12-04T07:39:54Z"
     },
     {
       "id": "d1251552929",
@@ -4882,7 +4810,7 @@
       "potential_arbitrage_pln": 60.68,
       "hypothetical_margin_pln": 60.68,
       "residual_profit_pln": 60.68,
-      "closed_at": "2026-12-03T11:08:14Z"
+      "closed_at": "2026-12-04T07:39:54Z"
     },
     {
       "id": "v1251622331",
@@ -4978,7 +4906,7 @@
       "potential_arbitrage_pln": 59.5,
       "hypothetical_margin_pln": 59.5,
       "residual_profit_pln": 59.5,
-      "closed_at": "2026-12-03T11:08:14Z"
+      "closed_at": "2026-12-04T07:39:54Z"
     },
     {
       "id": "h1251615097",
@@ -5074,7 +5002,7 @@
       "potential_arbitrage_pln": 63.03,
       "hypothetical_margin_pln": 63.03,
       "residual_profit_pln": 63.03,
-      "closed_at": "2026-12-03T11:08:14Z"
+      "closed_at": "2026-12-04T07:39:54Z"
     },
     {
       "id": "q1251656350",
@@ -5170,7 +5098,7 @@
       "potential_arbitrage_pln": 90.39,
       "hypothetical_margin_pln": 90.39,
       "residual_profit_pln": 90.39,
-      "closed_at": "2026-12-03T11:08:14Z"
+      "closed_at": "2026-12-04T07:39:54Z"
     },
     {
       "id": "n1251749127",
@@ -5266,7 +5194,7 @@
       "potential_arbitrage_pln": 83.63,
       "hypothetical_margin_pln": 83.63,
       "residual_profit_pln": 83.63,
-      "closed_at": "2026-12-03T11:08:14Z"
+      "closed_at": "2026-12-04T07:39:54Z"
     },
     {
       "id": "f1251656361",
@@ -5362,7 +5290,7 @@
       "potential_arbitrage_pln": 70.83,
       "hypothetical_margin_pln": 70.83,
       "residual_profit_pln": 70.83,
-      "closed_at": "2026-12-03T11:08:14Z"
+      "closed_at": "2026-12-04T07:39:54Z"
     },
     {
       "id": "c1251630970",
@@ -5458,7 +5386,7 @@
       "potential_arbitrage_pln": 67.31,
       "hypothetical_margin_pln": 67.31,
       "residual_profit_pln": 67.31,
-      "closed_at": "2026-12-03T11:08:14Z"
+      "closed_at": "2026-12-04T07:39:54Z"
     },
     {
       "id": "w1251651117",
@@ -5554,7 +5482,7 @@
       "potential_arbitrage_pln": 114.54,
       "hypothetical_margin_pln": 114.54,
       "residual_profit_pln": 114.54,
-      "closed_at": "2026-12-03T11:08:14Z"
+      "closed_at": "2026-12-04T07:39:54Z"
     },
     {
       "id": "v1251661475",
@@ -5650,7 +5578,7 @@
       "potential_arbitrage_pln": 121.88,
       "hypothetical_margin_pln": 121.88,
       "residual_profit_pln": 121.88,
-      "closed_at": "2026-12-03T11:08:14Z"
+      "closed_at": "2026-12-04T07:39:54Z"
     },
     {
       "id": "e1248977601",
@@ -5746,7 +5674,7 @@
       "potential_arbitrage_pln": 223.06,
       "hypothetical_margin_pln": 223.06,
       "residual_profit_pln": 223.06,
-      "closed_at": "2026-12-03T11:08:14Z"
+      "closed_at": "2026-12-04T07:39:54Z"
     },
     {
       "id": "n1251812676",
@@ -5842,7 +5770,7 @@
       "potential_arbitrage_pln": 83.34,
       "hypothetical_margin_pln": 83.34,
       "residual_profit_pln": 83.34,
-      "closed_at": "2026-12-03T11:08:14Z"
+      "closed_at": "2026-12-04T07:39:54Z"
     },
     {
       "id": "j1251505974",
@@ -5939,7 +5867,7 @@
       "potential_arbitrage_pln": 88.48,
       "hypothetical_margin_pln": 88.48,
       "residual_profit_pln": 88.48,
-      "closed_at": "2026-12-03T11:08:14Z"
+      "closed_at": "2026-12-04T07:39:54Z"
     },
     {
       "id": "m1251553051",
@@ -6035,7 +5963,7 @@
       "potential_arbitrage_pln": 36.41,
       "hypothetical_margin_pln": 36.41,
       "residual_profit_pln": 36.41,
-      "closed_at": "2026-12-03T11:08:14Z"
+      "closed_at": "2026-12-04T07:39:54Z"
     },
     {
       "id": "d1251823525",
@@ -6131,7 +6059,7 @@
       "potential_arbitrage_pln": 124.95,
       "hypothetical_margin_pln": 124.95,
       "residual_profit_pln": 124.95,
-      "closed_at": "2026-12-03T11:08:14Z"
+      "closed_at": "2026-12-04T07:39:54Z"
     },
     {
       "id": "k1251818302",
@@ -6227,7 +6155,7 @@
       "potential_arbitrage_pln": 96.72,
       "hypothetical_margin_pln": 96.72,
       "residual_profit_pln": 96.72,
-      "closed_at": "2026-12-03T11:08:14Z"
+      "closed_at": "2026-12-04T07:39:54Z"
     },
     {
       "id": "p1249428295",
@@ -6323,7 +6251,7 @@
       "potential_arbitrage_pln": -93.54,
       "hypothetical_margin_pln": -93.54,
       "residual_profit_pln": -93.54,
-      "closed_at": "2026-12-03T11:08:14Z"
+      "closed_at": "2026-12-04T07:39:54Z"
     },
     {
       "id": "t1250970249",
@@ -6419,7 +6347,7 @@
       "potential_arbitrage_pln": 110.39,
       "hypothetical_margin_pln": 110.39,
       "residual_profit_pln": 110.39,
-      "closed_at": "2026-12-03T11:08:14Z"
+      "closed_at": "2026-12-04T07:39:54Z"
     },
     {
       "id": "d1245986339",
@@ -6515,7 +6443,7 @@
       "potential_arbitrage_pln": 52.43,
       "hypothetical_margin_pln": 52.43,
       "residual_profit_pln": 52.43,
-      "closed_at": "2026-12-03T11:08:14Z"
+      "closed_at": "2026-12-04T07:39:54Z"
     },
     {
       "id": "k1244528483",
@@ -6611,7 +6539,7 @@
       "potential_arbitrage_pln": 42.74,
       "hypothetical_margin_pln": 42.74,
       "residual_profit_pln": 42.74,
-      "closed_at": "2026-12-03T11:08:14Z"
+      "closed_at": "2026-12-04T07:39:54Z"
     },
     {
       "id": "b1246124221",
@@ -6707,7 +6635,7 @@
       "potential_arbitrage_pln": 199.84,
       "hypothetical_margin_pln": 199.84,
       "residual_profit_pln": 199.84,
-      "closed_at": "2026-12-03T11:08:14Z"
+      "closed_at": "2026-12-04T07:39:54Z"
     },
     {
       "id": "h1250921225",
@@ -6803,7 +6731,7 @@
       "potential_arbitrage_pln": 238.09,
       "hypothetical_margin_pln": 238.09,
       "residual_profit_pln": 238.09,
-      "closed_at": "2026-12-03T11:08:14Z"
+      "closed_at": "2026-12-04T07:39:54Z"
     },
     {
       "id": "b1251556000",
@@ -6934,7 +6862,7 @@
       "potential_arbitrage_pln": 41.13,
       "hypothetical_margin_pln": 41.13,
       "residual_profit_pln": 41.13,
-      "closed_at": "2026-12-03T11:08:14Z"
+      "closed_at": "2026-12-04T07:39:54Z"
     },
     {
       "id": "t1251382423",
@@ -7030,7 +6958,7 @@
       "potential_arbitrage_pln": 77.01,
       "hypothetical_margin_pln": 77.01,
       "residual_profit_pln": 77.01,
-      "closed_at": "2026-12-03T11:08:14Z"
+      "closed_at": "2026-12-04T07:39:54Z"
     },
     {
       "id": "j1251645657",
@@ -7126,7 +7054,7 @@
       "potential_arbitrage_pln": 105.25,
       "hypothetical_margin_pln": 105.25,
       "residual_profit_pln": 105.25,
-      "closed_at": "2026-12-03T11:08:14Z"
+      "closed_at": "2026-12-04T07:39:54Z"
     },
     {
       "id": "j1251280330",
@@ -7222,7 +7150,7 @@
       "potential_arbitrage_pln": 169.54,
       "hypothetical_margin_pln": 169.54,
       "residual_profit_pln": 169.54,
-      "closed_at": "2026-12-03T11:08:14Z"
+      "closed_at": "2026-12-04T07:39:54Z"
     },
     {
       "id": "g1251507424",
@@ -7318,7 +7246,7 @@
       "potential_arbitrage_pln": 118.06,
       "hypothetical_margin_pln": 118.06,
       "residual_profit_pln": 118.06,
-      "closed_at": "2026-12-03T11:08:14Z"
+      "closed_at": "2026-12-04T07:39:54Z"
     },
     {
       "id": "n1251521383",
@@ -7414,7 +7342,7 @@
       "potential_arbitrage_pln": 230.71,
       "hypothetical_margin_pln": 230.71,
       "residual_profit_pln": 230.71,
-      "closed_at": "2026-12-03T11:08:14Z"
+      "closed_at": "2026-12-04T07:39:54Z"
     },
     {
       "id": "r1250922821",
@@ -7510,7 +7438,7 @@
       "potential_arbitrage_pln": 171.58,
       "hypothetical_margin_pln": 171.58,
       "residual_profit_pln": 171.58,
-      "closed_at": "2026-12-03T11:08:14Z"
+      "closed_at": "2026-12-04T07:39:54Z"
     },
     {
       "id": "u1251654393",
@@ -7607,7 +7535,7 @@
       "potential_arbitrage_pln": 81.7,
       "hypothetical_margin_pln": 81.7,
       "residual_profit_pln": 81.7,
-      "closed_at": "2026-12-03T11:08:14Z"
+      "closed_at": "2026-12-04T07:39:54Z"
     },
     {
       "id": "h1251823950",
@@ -7703,7 +7631,7 @@
       "potential_arbitrage_pln": 189.09,
       "hypothetical_margin_pln": 189.09,
       "residual_profit_pln": 189.09,
-      "closed_at": "2026-12-03T11:08:14Z"
+      "closed_at": "2026-12-04T07:39:54Z"
     },
     {
       "id": "d1251827205",
@@ -7799,7 +7727,7 @@
       "potential_arbitrage_pln": 96.72,
       "hypothetical_margin_pln": 96.72,
       "residual_profit_pln": 96.72,
-      "closed_at": "2026-12-03T11:08:14Z"
+      "closed_at": "2026-12-04T07:39:54Z"
     },
     {
       "id": "m1251545975",
@@ -7895,7 +7823,7 @@
       "potential_arbitrage_pln": 96.72,
       "hypothetical_margin_pln": 96.72,
       "residual_profit_pln": 96.72,
-      "closed_at": "2026-12-03T11:08:14Z"
+      "closed_at": "2026-12-04T07:39:54Z"
     },
     {
       "id": "r1251817447",
@@ -7991,7 +7919,7 @@
       "potential_arbitrage_pln": 124.95,
       "hypothetical_margin_pln": 124.95,
       "residual_profit_pln": 124.95,
-      "closed_at": "2026-12-03T11:08:14Z"
+      "closed_at": "2026-12-04T07:39:54Z"
     },
     {
       "id": "f1251419199",
@@ -8087,7 +8015,7 @@
       "potential_arbitrage_pln": 135.25,
       "hypothetical_margin_pln": 135.25,
       "residual_profit_pln": 135.25,
-      "closed_at": "2026-12-03T11:08:14Z"
+      "closed_at": "2026-12-04T07:39:54Z"
     },
     {
       "id": "q1251671063",
@@ -8183,7 +8111,7 @@
       "potential_arbitrage_pln": 26.7,
       "hypothetical_margin_pln": 26.7,
       "residual_profit_pln": 26.7,
-      "closed_at": "2026-12-03T11:08:14Z"
+      "closed_at": "2026-12-04T07:39:54Z"
     },
     {
       "id": "p1251818449",
@@ -8279,7 +8207,7 @@
       "potential_arbitrage_pln": 66.72,
       "hypothetical_margin_pln": 66.72,
       "residual_profit_pln": 66.72,
-      "closed_at": "2026-12-03T11:08:14Z"
+      "closed_at": "2026-12-04T07:39:54Z"
     },
     {
       "id": "j1251512119",
@@ -8410,7 +8338,7 @@
       "potential_arbitrage_pln": 41.13,
       "hypothetical_margin_pln": 41.13,
       "residual_profit_pln": 41.13,
-      "closed_at": "2026-12-03T11:08:14Z"
+      "closed_at": "2026-12-04T07:39:54Z"
     },
     {
       "id": "n1249820524",
@@ -8506,7 +8434,7 @@
       "potential_arbitrage_pln": 70.09,
       "hypothetical_margin_pln": 70.09,
       "residual_profit_pln": 70.09,
-      "closed_at": "2026-12-03T11:08:14Z"
+      "closed_at": "2026-12-04T07:39:54Z"
     },
     {
       "id": "r1249150953",
@@ -8602,7 +8530,7 @@
       "potential_arbitrage_pln": 52.74,
       "hypothetical_margin_pln": 52.74,
       "residual_profit_pln": 52.74,
-      "closed_at": "2026-12-03T11:08:14Z"
+      "closed_at": "2026-12-04T07:39:54Z"
     },
     {
       "id": "k1251598819",
@@ -8698,7 +8626,7 @@
       "potential_arbitrage_pln": 199.94,
       "hypothetical_margin_pln": 199.94,
       "residual_profit_pln": 199.94,
-      "closed_at": "2026-12-03T11:08:14Z"
+      "closed_at": "2026-12-04T07:39:54Z"
     },
     {
       "id": "s1245196893",
@@ -8794,7 +8722,7 @@
       "potential_arbitrage_pln": 287.85,
       "hypothetical_margin_pln": 287.85,
       "residual_profit_pln": 287.85,
-      "closed_at": "2026-12-03T11:08:14Z"
+      "closed_at": "2026-12-04T07:39:54Z"
     },
     {
       "id": "n1250601912",
@@ -8890,7 +8818,7 @@
       "potential_arbitrage_pln": 79.23,
       "hypothetical_margin_pln": 79.23,
       "residual_profit_pln": 79.23,
-      "closed_at": "2026-12-03T11:08:14Z"
+      "closed_at": "2026-12-04T07:39:54Z"
     },
     {
       "id": "e1249970845",
@@ -8986,7 +8914,7 @@
       "potential_arbitrage_pln": 90.26,
       "hypothetical_margin_pln": 90.26,
       "residual_profit_pln": 90.26,
-      "closed_at": "2026-12-03T11:08:14Z"
+      "closed_at": "2026-12-04T07:39:54Z"
     },
     {
       "id": "q1251675793",
@@ -9083,7 +9011,7 @@
       "potential_arbitrage_pln": 65.83,
       "hypothetical_margin_pln": 65.83,
       "residual_profit_pln": 65.83,
-      "closed_at": "2026-12-03T11:08:14Z"
+      "closed_at": "2026-12-04T07:39:54Z"
     },
     {
       "id": "g1251812089",
@@ -9179,7 +9107,7 @@
       "potential_arbitrage_pln": 130.39,
       "hypothetical_margin_pln": 130.39,
       "residual_profit_pln": 130.39,
-      "closed_at": "2026-12-03T11:08:14Z"
+      "closed_at": "2026-12-04T07:39:54Z"
     },
     {
       "id": "v1251516199",
@@ -9275,7 +9203,7 @@
       "potential_arbitrage_pln": 208.65,
       "hypothetical_margin_pln": 208.65,
       "residual_profit_pln": 208.65,
-      "closed_at": "2026-12-03T11:08:14Z"
+      "closed_at": "2026-12-04T07:39:54Z"
     },
     {
       "id": "e1251507348",
@@ -9372,7 +9300,7 @@
       "potential_arbitrage_pln": 71.46,
       "hypothetical_margin_pln": 71.46,
       "residual_profit_pln": 71.46,
-      "closed_at": "2026-12-03T11:08:14Z"
+      "closed_at": "2026-12-04T07:39:54Z"
     },
     {
       "id": "d1251551345",
@@ -9468,7 +9396,7 @@
       "potential_arbitrage_pln": 658.33,
       "hypothetical_margin_pln": 658.33,
       "residual_profit_pln": 658.33,
-      "closed_at": "2026-12-03T11:08:14Z"
+      "closed_at": "2026-12-04T07:39:54Z"
     },
     {
       "id": "deal_ended",
@@ -9564,7 +9492,7 @@
       "potential_arbitrage_pln": 163.11,
       "hypothetical_margin_pln": 163.11,
       "residual_profit_pln": 163.11,
-      "closed_at": "2026-12-03T11:07:39Z"
+      "closed_at": "2026-12-04T07:39:19Z"
     },
     {
       "id": "test_camera",
