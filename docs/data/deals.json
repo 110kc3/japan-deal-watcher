@@ -1,6 +1,6 @@
 {
   "meta": {
-    "generated_at": "2026-12-09 16:14 UTC",
+    "generated_at": "2026-12-10 06:41 UTC",
     "app_title": "AgyDeal – Japan Deal & Auction Sniping Radar",
     "app_version": "2.2.2",
     "exchange_rates": {
@@ -17,7 +17,7 @@
       "vat_rate": 0.23
     },
     "storage_window": {
-      "days_remaining": 28,
+      "days_remaining": 27,
       "deadline": "2027-01-06",
       "start_date": "2026-11-07"
     },
@@ -80,7 +80,7 @@
     },
     "sales_history_summary": {
       "new_sales": 0,
-      "price_changes": 1,
+      "price_changes": 0,
       "total_tracked": 358,
       "total_sales": 106
     },
@@ -1935,7 +1935,7 @@
       "potential_arbitrage_pln": 96.64,
       "hypothetical_margin_pln": 96.64,
       "residual_profit_pln": 96.64,
-      "closed_at": "2026-12-09T16:14:30Z"
+      "closed_at": "2026-12-10T06:41:08Z"
     },
     {
       "id": "t1251821087",
@@ -2091,7 +2091,7 @@
       "potential_arbitrage_pln": 113.42,
       "hypothetical_margin_pln": 113.42,
       "residual_profit_pln": 113.42,
-      "closed_at": "2026-12-09T16:14:30Z"
+      "closed_at": "2026-12-10T06:41:08Z"
     },
     {
       "id": "v1251784671",
@@ -2187,7 +2187,7 @@
       "potential_arbitrage_pln": 33.56,
       "hypothetical_margin_pln": 33.56,
       "residual_profit_pln": 33.56,
-      "closed_at": "2026-12-09T16:14:30Z"
+      "closed_at": "2026-12-10T06:41:08Z"
     },
     {
       "id": "x1251537445",
@@ -2283,7 +2283,7 @@
       "potential_arbitrage_pln": 80.82,
       "hypothetical_margin_pln": 80.82,
       "residual_profit_pln": 80.82,
-      "closed_at": "2026-12-09T16:14:30Z"
+      "closed_at": "2026-12-10T06:41:08Z"
     },
     {
       "id": "v1205616478",
@@ -2379,7 +2379,7 @@
       "potential_arbitrage_pln": 62.97,
       "hypothetical_margin_pln": 62.97,
       "residual_profit_pln": 62.97,
-      "closed_at": "2026-12-09T16:14:30Z"
+      "closed_at": "2026-12-10T06:41:08Z"
     },
     {
       "id": "m1250486960",
@@ -2475,7 +2475,7 @@
       "potential_arbitrage_pln": 27.13,
       "hypothetical_margin_pln": 27.13,
       "residual_profit_pln": 27.13,
-      "closed_at": "2026-12-09T16:14:30Z"
+      "closed_at": "2026-12-10T06:41:08Z"
     },
     {
       "id": "s1251792916",
@@ -2571,7 +2571,7 @@
       "potential_arbitrage_pln": 113.1,
       "hypothetical_margin_pln": 113.1,
       "residual_profit_pln": 113.1,
-      "closed_at": "2026-12-09T16:14:30Z"
+      "closed_at": "2026-12-10T06:41:08Z"
     },
     {
       "id": "m1251554753",
@@ -2667,7 +2667,7 @@
       "potential_arbitrage_pln": 60.72,
       "hypothetical_margin_pln": 60.72,
       "residual_profit_pln": 60.72,
-      "closed_at": "2026-12-09T16:14:30Z"
+      "closed_at": "2026-12-10T06:41:08Z"
     },
     {
       "id": "w1251819684",
@@ -2763,7 +2763,7 @@
       "potential_arbitrage_pln": 43.66,
       "hypothetical_margin_pln": 43.66,
       "residual_profit_pln": 43.66,
-      "closed_at": "2026-12-09T16:14:30Z"
+      "closed_at": "2026-12-10T06:41:08Z"
     },
     {
       "id": "t1249061970",
@@ -2919,7 +2919,7 @@
       "potential_arbitrage_pln": 113.08,
       "hypothetical_margin_pln": 113.08,
       "residual_profit_pln": 113.08,
-      "closed_at": "2026-12-09T16:14:30Z"
+      "closed_at": "2026-12-10T06:41:08Z"
     },
     {
       "id": "o1251830468",
@@ -3015,294 +3015,7 @@
       "potential_arbitrage_pln": 89.29,
       "hypothetical_margin_pln": 89.29,
       "residual_profit_pln": 89.29,
-      "closed_at": "2026-12-09T16:14:30Z"
-    },
-    {
-      "id": "v1251813701",
-      "auction_id": "v1251813701",
-      "platform": "Yahoo! Auctions Japan",
-      "category_id": "retro_games_mix",
-      "category_name": "Pakiety Gier Retro (Mix Gier / まとめ売り)",
-      "model": "Hurtowy Pakiet 50 Gier Retro (Nintendo DS / GBA / SFC / PS2)",
-      "color": "Mix 50 Gier Hurtowo",
-      "battery_type": "none",
-      "has_battery": false,
-      "est_weight_g": 350,
-      "weight_formatted": "~350 g",
-      "image_url": "https://www.jauce.com/read_yafile/https://auc-pctr.c.yimg.jp/i/auctions.c.yimg.jp/images.auctions.yahoo.co.jp/image/dr000/auc0211/user/82d501aa70e2632eb671d5af6b28e2105c7997d838db812c61452a4fca55327f/i-img1200x551-17943010812657iqks7536.jpg?w=300&h=300",
-      "status": "🏁 Zakończona (Wylicytowano)",
-      "condition_badge": "🟢 0% Li-Ion (Zero Baterii)",
-      "custom_note": "Karton 50 japońskich gier w pudełkach – czysty zysk ze sprzedaży na sztuki lub w małych pakietach",
-      "time_remaining_minutes": 0,
-      "time_remaining_formatted": "Zakończona",
-      "ends_at": "2026-11-14 15:51 UTC",
-      "ends_at_iso": "2026-11-14T15:51:00Z",
-      "ends_at_pl": "16:51",
-      "ends_at_jst": "00:51",
-      "ends_at_formatted": "Aukcja zakończona o 16:51 (PL)",
-      "ends_at_pl_short": "Zakończona (16:51)",
-      "price_stage_note": "🟢 Wczesna licytacja – monitoruj i ustaw snajpera",
-      "is_ending_soon": false,
-      "predicted_closure_jpy": 4900,
-      "predicted_closure_min_jpy": 2700,
-      "predicted_closure_max_jpy": 7600,
-      "predicted_closure_pln": 124.49,
-      "closure_gap_jpy": 700,
-      "closure_gap_pct": 16.7,
-      "expected_landed_cost_pln": 219.74,
-      "expected_margin_pln": 30.26,
-      "expected_roi_pct": 13.8,
-      "condition_grade": "J_UNTESTED_JUNK",
-      "condition_label": "🧩 Pakiet / Junk / Likwidacja",
-      "condition_short_label": "Junk / Pakiet",
-      "condition_badge_color": "#ec4899",
-      "condition_features": [
-        "Paczka hurtowa / Danshari",
-        "Likwidacja kolekcji prywatnej"
-      ],
-      "condition_desc": "Nietestowany pakiet hurtowy lub likwidacja szafy ze strychu (Danshari)",
-      "verdict_code": "B_TIER_MARGINAL",
-      "verdict_label": "⚖️ B-TIER: NA STYKU OPŁACALNOŚCI",
-      "verdict_badge_class": "verdict-b-tier",
-      "recommendation_text": "Aukcja w cenie rynkowej (Junk / Pakiet). Oczekiwane zamknięcie 4,900 JPY zostawia bezpieczny bufor +30 zł. Nie przekraczaj limitu snajpera.",
-      "price_jpy": 4200.0,
-      "price_pln_raw": 106.71,
-      "buy_now_price_jpy": 5200,
-      "buy_now_price_pln": 132.11,
-      "has_buy_now": true,
-      "landed_cost_pln": 197.25,
-      "est_pl_value": 250.0,
-      "allegro_archive_pln": 280.0,
-      "olx_haggled_pln": 220.0,
-      "est_margin_pln": 52.75,
-      "roi_percent": 26.7,
-      "max_bid_jpy": 3600,
-      "guaranteed_margin_pln": 72.04,
-      "guaranteed_roi_pct": 40.5,
-      "closed_price_min_jpy": 3000,
-      "closed_price_max_jpy": 8500,
-      "closed_price_avg_jpy": 5500,
-      "mercari_bin_avg_jpy": 9500,
-      "arbitrage_discount_pct": 42.1,
-      "auction_advantage_note": "Aukcje hurtowe z Japonii to najwyższe realne ROI w systemie (ponad 100%)",
-      "shipping_share_pln": 20.0,
-      "vat_pln": 35.86,
-      "zenmarket_fee_pln": 8.9,
-      "photo_inspection": {
-        "inspected": true,
-        "analysis_method": "text_analysis",
-        "inspection_badge": "📝 Analiza Tekstowa (Text Analysis)",
-        "uncertain_contents": false,
-        "spotted_items_count": 0,
-        "total_items_spotted": 50,
-        "lot_type": "bulk_lot",
-        "lot_type_name": "Pakiet Zbiorczy (まとめ売り)",
-        "top_gems": [],
-        "spotted_gems_value_pln": 0.0,
-        "estimated_total_lot_value_pln": 0.0,
-        "filler_count": 50,
-        "filler_value_pln": 0.0,
-        "net_proceeds_pln": 0.0,
-        "net_proceeds_breakdown": {
-          "gross_value_pln": 0.0,
-          "unit_count": 50,
-          "failure_rate": 0.15,
-          "failure_deduction_pln": 0.0,
-          "unsold_rate": 0.1,
-          "unsold_deduction_pln": 0.0,
-          "parts_cost_pln": 0.0,
-          "handling_fee_per_unit_pln": 3.0,
-          "handling_cost_pln": 150.0,
-          "selling_fee_rate": 0.08,
-          "selling_fees_pln": 0.0,
-          "total_deductions_pln": 150.0,
-          "net_proceeds_pln": 0.0
-        },
-        "battery_hazard_detected": false,
-        "battery_notes": "🟢 100% Czyste Gry (0% Li-Ion / Brak baterii - bez ograniczeń IATA w paczce lotniczej)",
-        "break_even_gem": "",
-        "psp_wholesale_info": null,
-        "inspection_summary": "[Analiza tekstu ogłoszenia] Zidentyfikowano 0 kluczowych tytułów w kartonie (50 gier). Szacowana wartość samych perełek po surowej wycenie NTSC-J: ~0 zł (wpływy netto: ~0 zł)."
-      },
-      "links": {
-        "primary_url": "https://zenmarket.jp/pl/auction.aspx?itemCode=v1251813701",
-        "zenmarket_auction": "https://zenmarket.jp/pl/auction.aspx?itemCode=v1251813701",
-        "zenmarket_sniper": "https://zenmarket.jp/pl/auction.aspx?itemCode=v1251813701",
-        "zenmarket_buy_now": "https://zenmarket.jp/pl/auction.aspx?itemCode=v1251813701",
-        "zenmarket_ending_soon": "https://zenmarket.jp/pl/yahoo.aspx?q=%E3%82%B2%E3%83%BC%E3%83%A0%E3%82%BD%E3%83%95%E3%83%88%20%E3%81%BE%E3%81%A8%E3%82%81%E5%A3%B2%E3%82%8A%2050%E6%9C%AC&sort=end&order=asc",
-        "zenmarket_lowest_bid": "https://zenmarket.jp/pl/yahoo.aspx?q=%E3%82%B2%E3%83%BC%E3%83%A0%E3%82%BD%E3%83%95%E3%83%88%20%E3%81%BE%E3%81%A8%E3%82%81%E5%A3%B2%E3%82%8A%2050%E6%9C%AC&sort=price&order=asc",
-        "zenmarket_mercari_stream": "https://zenmarket.jp/pl/mercari.aspx?q=%E3%82%B2%E3%83%BC%E3%83%A0%E3%82%BD%E3%83%95%E3%83%88%20%E3%81%BE%E3%81%A8%E3%82%81%E5%A3%B2%E3%82%8A%2050%E6%9C%AC",
-        "mercari_live_search": "https://jp.mercari.com/search?keyword=%E3%82%B2%E3%83%BC%E3%83%A0%E3%82%BD%E3%83%95%E3%83%88%20%E3%81%BE%E3%81%A8%E3%82%81%E5%A3%B2%E3%82%8A%2050%E6%9C%AC&status=on_sale",
-        "buyee_url": "https://buyee.jp/item/yahoo/auction/v1251813701",
-        "buyee_auction": "https://buyee.jp/item/yahoo/auction/v1251813701",
-        "buyee_ending_soon": "https://buyee.jp/item/search/query/%E3%82%B2%E3%83%BC%E3%83%A0%E3%82%BD%E3%83%95%E3%83%88%20%E3%81%BE%E3%81%A8%E3%82%81%E5%A3%B2%E3%82%8A%2050%E6%9C%AC?translationType=1&sort=end&order=a",
-        "yahoo_closed_archive": "https://auctions.yahoo.co.jp/closedsearch/closedsearch?p=%E3%82%B2%E3%83%BC%E3%83%A0%E3%82%BD%E3%83%95%E3%83%88%20%E3%81%BE%E3%81%A8%E3%82%81%E5%A3%B2%E3%82%8A%2050%E6%9C%AC",
-        "yahoo_direct": "https://page.auctions.yahoo.co.jp/jp/auction/v1251813701",
-        "allegro_search": "https://allegro.pl/listing?string=gry%20nintendo%20ds%20zestaw",
-        "olx_search": "https://www.olx.pl/oferty/q-gry-nintendo-ds-zestaw/"
-      },
-      "final_price_jpy": 4200.0,
-      "final_price_pln": 104.29,
-      "potential_arbitrage_pln": 52.75,
-      "hypothetical_margin_pln": 52.75,
-      "residual_profit_pln": 52.75,
-      "closed_at": "2026-12-09T16:14:30Z"
-    },
-    {
-      "id": "s1251602705",
-      "auction_id": "s1251602705",
-      "platform": "Yahoo! Auctions Japan",
-      "category_id": "danshari_mystery_lots",
-      "category_name": "Pakiety Różności i Likwidacje Kolekcji (Danshari / 処分 / 雑多 / 福袋)",
-      "model": "【断捨離】Karton 50 Gier Nintendo DS & 3DS (Likwidacja Pokoju / Wyprzedaż)",
-      "color": "Mix 50 Gier (Pudełka + Kartridże)",
-      "battery_type": "none",
-      "has_battery": false,
-      "est_weight_g": 1800,
-      "weight_formatted": "~1.8 kg",
-      "image_url": "https://www.jauce.com/read_yafile/https://auc-pctr.c.yimg.jp/i/auctions.c.yimg.jp/images.auctions.yahoo.co.jp/image/dr000/auc0211/user/6b7094a0cdd478488a3efb764db9d5cde230b619425669cef0220e6cb2519895/i-img1080x1080-17941820281472lxmrjt38625.jpg?w=300&h=300",
-      "status": "🏁 Zakończona (Wylicytowano)",
-      "condition_badge": "🟢 0% Li-Ion (Zero Baterii)",
-      "custom_note": "Aukcja wyprzedażowa Danshari – w kartonie odnaleziono Pokémon HeartGold, Platinum oraz Zelda Phantom Hourglass!",
-      "time_remaining_minutes": 0,
-      "time_remaining_formatted": "Zakończona",
-      "ends_at": "2026-11-13 15:51 UTC",
-      "ends_at_iso": "2026-11-13T15:51:00Z",
-      "ends_at_pl": "16:51",
-      "ends_at_jst": "00:51",
-      "ends_at_formatted": "Aukcja zakończona o 16:51 (PL)",
-      "ends_at_pl_short": "Zakończona (16:51)",
-      "price_stage_note": "🟢 Wczesna licytacja – monitoruj i ustaw snajpera",
-      "is_ending_soon": false,
-      "predicted_closure_jpy": 8800,
-      "predicted_closure_min_jpy": 3400,
-      "predicted_closure_max_jpy": 7600,
-      "predicted_closure_pln": 223.57,
-      "closure_gap_jpy": 0,
-      "closure_gap_pct": 0.0,
-      "expected_landed_cost_pln": 364.05,
-      "expected_margin_pln": 15.95,
-      "expected_roi_pct": 4.4,
-      "condition_grade": "J_UNTESTED_JUNK",
-      "condition_label": "🧩 Pakiet / Junk / Likwidacja",
-      "condition_short_label": "Junk / Pakiet",
-      "condition_badge_color": "#ec4899",
-      "condition_features": [
-        "Paczka hurtowa / Danshari",
-        "Nietestowany (ze strychu)"
-      ],
-      "condition_desc": "Nietestowany pakiet hurtowy lub likwidacja szafy ze strychu (Danshari)",
-      "verdict_code": "C_TIER_OVERHEATED",
-      "verdict_label": "⚠️ C-TIER: RYZYKO PRZEPŁACENIA",
-      "verdict_badge_class": "verdict-c-tier",
-      "recommendation_text": "Licytacja może przekroczyć próg opłacalności. Oczekiwana cena zamknięcia (8,800 JPY) zostawia zbyt mały margines bezpieczeństwa w Polsce (16 zł).",
-      "price_jpy": 8800.0,
-      "price_pln_raw": 223.57,
-      "buy_now_price_jpy": 11000,
-      "buy_now_price_pln": 279.47,
-      "has_buy_now": true,
-      "landed_cost_pln": 364.05,
-      "est_pl_value": 380.0,
-      "allegro_archive_pln": 420.0,
-      "olx_haggled_pln": 340.0,
-      "est_margin_pln": 15.95,
-      "roi_percent": 4.4,
-      "max_bid_jpy": 5900,
-      "guaranteed_margin_pln": 109.14,
-      "guaranteed_roi_pct": 40.3,
-      "closed_price_min_jpy": 3800,
-      "closed_price_max_jpy": 8500,
-      "closed_price_avg_jpy": 5500,
-      "mercari_bin_avg_jpy": 11500,
-      "arbitrage_discount_pct": 52.2,
-      "auction_advantage_note": "W kartonie wykryto rzadkie Pokémony – sam HeartGold pokrywa 100% kosztów całej aukcji!",
-      "shipping_share_pln": 35.0,
-      "vat_pln": 66.19,
-      "zenmarket_fee_pln": 8.9,
-      "photo_inspection": {
-        "inspected": true,
-        "inspection_badge": "🔍 Inspekcja Zdjęcia (AI Vision)",
-        "total_items_spotted": 50,
-        "lot_type": "danshari_purge",
-        "lot_type_name": "Danshari (Minimalistyczne Czyszczenie Domu)",
-        "top_gems": [
-          {
-            "title": "Pokémon HeartGold (DS)",
-            "jp_title": "ポケットモンスター ハートゴールド",
-            "platform": "Nintendo DS",
-            "format": "Cartridge Loose",
-            "rarity": "⭐⭐⭐⭐⭐ Top Skarb",
-            "est_pl_value": 95.0,
-            "allegro_archive_pln": 105.0,
-            "olx_haggled_pln": 85.0,
-            "region_free": true,
-            "language_barrier": "high",
-            "language_note": "100% JP tekst. Do transferu stworków do Home lub dla kolekcjonerów.",
-            "allegro_search_url": "https://allegro.pl/kategoria/gry?string=Pokemon+HeartGold+Japanese+DS",
-            "olx_search_url": "https://www.olx.pl/oferty/q-pokemon-heartgold-ds-japonia/"
-          },
-          {
-            "title": "Pokémon Platinum (DS)",
-            "jp_title": "ポケットモンスター プラチナ",
-            "platform": "Nintendo DS",
-            "format": "Cartridge Loose",
-            "rarity": "⭐⭐⭐⭐ Skarb",
-            "est_pl_value": 75.0,
-            "allegro_archive_pln": 85.0,
-            "olx_haggled_pln": 65.0,
-            "region_free": true,
-            "language_barrier": "high",
-            "language_note": "Wersja JP.",
-            "allegro_search_url": "https://allegro.pl/kategoria/gry?string=Pokemon+Platinum+Japanese+DS",
-            "olx_search_url": "https://www.olx.pl/oferty/q-pokemon-platinum-ds-japonia/"
-          },
-          {
-            "title": "The Legend of Zelda: Phantom Hourglass",
-            "jp_title": "ゼルダの伝説 夢幻の砂時計",
-            "platform": "Nintendo DS",
-            "format": "CIB Boxed",
-            "rarity": "⭐⭐⭐ Klasyk",
-            "est_pl_value": 55.0,
-            "allegro_archive_pln": 65.0,
-            "olx_haggled_pln": 45.0,
-            "region_free": true,
-            "language_barrier": "medium",
-            "language_note": "Pudełkowe wydanie japońskie.",
-            "allegro_search_url": "https://allegro.pl/kategoria/gry?string=Zelda+Phantom+Hourglass+DS",
-            "olx_search_url": "https://www.olx.pl/oferty/q-zelda-phantom-hourglass-ds/"
-          }
-        ],
-        "spotted_gems_value_pln": 225.0,
-        "estimated_total_lot_value_pln": 507.0,
-        "filler_count": 47,
-        "battery_hazard_detected": false,
-        "battery_notes": "🟢 100% Czyste Gry (0% Li-Ion / Bez limitu w paczce lotniczej)",
-        "break_even_gem": "Sprzedaż gier Pokémon HeartGold (~95 zł) i Platinum (~75 zł) pokrywa większość z ~205 zł landed cost całego kartonu!",
-        "inspection_summary": "Zidentyfikowano 3 kluczowych tytułów w kartonie (50 gier). Szacowana wartość samych perełek po surowej wycenie NTSC-J: ~225 zł."
-      },
-      "links": {
-        "primary_url": "https://zenmarket.jp/pl/auction.aspx?itemCode=s1251602705",
-        "zenmarket_auction": "https://zenmarket.jp/pl/auction.aspx?itemCode=s1251602705",
-        "zenmarket_sniper": "https://zenmarket.jp/pl/auction.aspx?itemCode=s1251602705",
-        "zenmarket_buy_now": "https://zenmarket.jp/pl/auction.aspx?itemCode=s1251602705",
-        "zenmarket_ending_soon": "https://zenmarket.jp/pl/yahoo.aspx?q=DS%203DS%20%E3%82%BD%E3%83%95%E3%83%88%20%E6%96%AD%E6%8D%A8%E9%9B%A2%20%E5%A4%A7%E9%87%8F&sort=end&order=asc",
-        "zenmarket_lowest_bid": "https://zenmarket.jp/pl/yahoo.aspx?q=DS%203DS%20%E3%82%BD%E3%83%95%E3%83%88%20%E6%96%AD%E6%8D%A8%E9%9B%A2%20%E5%A4%A7%E9%87%8F&sort=price&order=asc",
-        "zenmarket_mercari_stream": "https://zenmarket.jp/pl/mercari.aspx?q=DS%203DS%20%E3%82%BD%E3%83%95%E3%83%88%20%E6%96%AD%E6%8D%A8%E9%9B%A2%20%E5%A4%A7%E9%87%8F",
-        "mercari_live_search": "https://jp.mercari.com/search?keyword=DS%203DS%20%E3%82%BD%E3%83%95%E3%83%88%20%E6%96%AD%E6%8D%A8%E9%9B%A2%20%E5%A4%A7%E9%87%8F&status=on_sale",
-        "buyee_url": "https://buyee.jp/item/yahoo/auction/s1251602705",
-        "buyee_auction": "https://buyee.jp/item/yahoo/auction/s1251602705",
-        "buyee_ending_soon": "https://buyee.jp/item/search/query/DS%203DS%20%E3%82%BD%E3%83%95%E3%83%88%20%E6%96%AD%E6%8D%A8%E9%9B%A2%20%E5%A4%A7%E9%87%8F?translationType=1&sort=end&order=a",
-        "yahoo_closed_archive": "https://auctions.yahoo.co.jp/closedsearch/closedsearch?p=DS%203DS%20%E3%82%BD%E3%83%95%E3%83%88%20%E6%96%AD%E6%8D%A8%E9%9B%A2%20%E5%A4%A7%E9%87%8F",
-        "yahoo_direct": "https://page.auctions.yahoo.co.jp/jp/auction/s1251602705",
-        "allegro_search": "https://allegro.pl/listing?string=gry%20nintendo%20ds%20zestaw",
-        "olx_search": "https://www.olx.pl/oferty/q-gry-nintendo-ds-zestaw/"
-      },
-      "final_price_jpy": 8800.0,
-      "final_price_pln": 218.52,
-      "potential_arbitrage_pln": 15.95,
-      "hypothetical_margin_pln": 15.95,
-      "residual_profit_pln": 15.95,
-      "closed_at": "2026-12-09T16:14:30Z"
+      "closed_at": "2026-12-10T06:41:08Z"
     },
     {
       "id": "p1251797943",
@@ -3398,7 +3111,7 @@
       "potential_arbitrage_pln": 19.27,
       "hypothetical_margin_pln": 19.27,
       "residual_profit_pln": 19.27,
-      "closed_at": "2026-12-09T16:14:30Z"
+      "closed_at": "2026-12-10T06:41:08Z"
     },
     {
       "id": "x1251777697",
@@ -3494,7 +3207,7 @@
       "potential_arbitrage_pln": 26.42,
       "hypothetical_margin_pln": 26.42,
       "residual_profit_pln": 26.42,
-      "closed_at": "2026-12-09T16:14:30Z"
+      "closed_at": "2026-12-10T06:41:08Z"
     },
     {
       "id": "e1251828262",
@@ -3590,7 +3303,7 @@
       "potential_arbitrage_pln": 128.33,
       "hypothetical_margin_pln": 128.33,
       "residual_profit_pln": 128.33,
-      "closed_at": "2026-12-09T16:14:30Z"
+      "closed_at": "2026-12-10T06:41:08Z"
     },
     {
       "id": "f1186217388",
@@ -3686,7 +3399,7 @@
       "potential_arbitrage_pln": 425.2,
       "hypothetical_margin_pln": 425.2,
       "residual_profit_pln": 425.2,
-      "closed_at": "2026-12-09T16:14:30Z"
+      "closed_at": "2026-12-10T06:41:08Z"
     },
     {
       "id": "m1251679677",
@@ -3782,103 +3495,7 @@
       "potential_arbitrage_pln": 245.22,
       "hypothetical_margin_pln": 245.22,
       "residual_profit_pln": 245.22,
-      "closed_at": "2026-12-09T16:14:30Z"
-    },
-    {
-      "id": "v1251354403",
-      "auction_id": "v1251354403",
-      "platform": "Yahoo! Auctions Japan",
-      "category_id": "high_margin_curated_consoles",
-      "category_name": "Wyselekcjonowane Konsole Stacjonarne (Tylko Wysoki Zysk > 400-750 zł)",
-      "model": "PSone COMBO SCPH-130 (Zintegrowany 5\" LCD Sony)",
-      "color": "Biały Mini + Doczepiany Ekran LCD",
-      "battery_type": "none",
-      "has_battery": false,
-      "est_weight_g": 2500,
-      "weight_formatted": "~2.5 kg",
-      "image_url": "https://www.jauce.com/read_yafile/https://auc-pctr.c.yimg.jp/i/auctions.c.yimg.jp/images.auctions.yahoo.co.jp/image/dr000/auc0211/user/70dadf85381cf4f995add1211f507dd7517083b4edbf0c955ad784f54c0952db/i-img1200x903-179400976119106nkagp588.jpg?w=300&h=300",
-      "status": "🏁 Zakończona (Wylicytowano)",
-      "condition_badge": "🟢 0% Li-Ion (Zasilacz Zewnętrzny)",
-      "custom_note": "Legendarny doczepiany ekran 5 cali LCD Sony SCPH-130. 0% Li-Ion – czysta gotówka i zerowe ryzyko IATA",
-      "time_remaining_minutes": 0,
-      "time_remaining_formatted": "Zakończona",
-      "ends_at": "2026-11-12 15:51 UTC",
-      "ends_at_iso": "2026-11-12T15:51:00Z",
-      "ends_at_pl": "16:51",
-      "ends_at_jst": "00:51",
-      "ends_at_formatted": "Aukcja zakończona o 16:51 (PL)",
-      "ends_at_pl_short": "Zakończona (16:51)",
-      "price_stage_note": "🟢 Wczesna licytacja – monitoruj i ustaw snajpera",
-      "is_ending_soon": false,
-      "predicted_closure_jpy": 28000,
-      "predicted_closure_min_jpy": 21600,
-      "predicted_closure_max_jpy": 37800,
-      "predicted_closure_pln": 711.37,
-      "closure_gap_jpy": 13200,
-      "closure_gap_pct": 89.2,
-      "expected_landed_cost_pln": 1019.08,
-      "expected_margin_pln": 30.92,
-      "expected_roi_pct": 3.0,
-      "condition_grade": "A_MINT_BOX",
-      "condition_label": "📦 Kolekcjonerski Box (CIB)",
-      "condition_short_label": "Box CIB",
-      "condition_badge_color": "#8b5cf6",
-      "condition_features": [
-        "Oryginalne pudełko (CIB)",
-        "Komplet z ekranem LCD / akcesoriami"
-      ],
-      "condition_desc": "Stan gabinetowy/kolekcjonerski w oryginalnym pudełku z kompletem akcesoriów",
-      "verdict_code": "C_TIER_OVERHEATED",
-      "verdict_label": "⚠️ C-TIER: RYZYKO PRZEPŁACENIA",
-      "verdict_badge_class": "verdict-c-tier",
-      "recommendation_text": "Licytacja może przekroczyć próg opłacalności. Oczekiwana cena zamknięcia (28,000 JPY) zostawia zbyt mały margines bezpieczeństwa w Polsce (31 zł).",
-      "price_jpy": 14800.0,
-      "price_pln_raw": 376.01,
-      "buy_now_price_jpy": 18500,
-      "buy_now_price_pln": 470.01,
-      "has_buy_now": true,
-      "landed_cost_pln": 594.84,
-      "est_pl_value": 1050.0,
-      "allegro_archive_pln": 1150.0,
-      "olx_haggled_pln": 950.0,
-      "est_margin_pln": 455.16,
-      "roi_percent": 76.5,
-      "max_bid_jpy": 21000,
-      "guaranteed_margin_pln": 255.9,
-      "guaranteed_roi_pct": 32.2,
-      "closed_price_min_jpy": 20000,
-      "closed_price_max_jpy": 35000,
-      "closed_price_avg_jpy": 26000,
-      "mercari_bin_avg_jpy": 34000,
-      "arbitrage_discount_pct": 23.5,
-      "auction_advantage_note": "Aukcje zamykają się nawet o 25% taniej niż oferty Kup Teraz",
-      "shipping_share_pln": 65.0,
-      "vat_pln": 108.15,
-      "zenmarket_fee_pln": 8.9,
-      "photo_inspection": null,
-      "links": {
-        "primary_url": "https://zenmarket.jp/pl/auction.aspx?itemCode=v1251354403",
-        "zenmarket_auction": "https://zenmarket.jp/pl/auction.aspx?itemCode=v1251354403",
-        "zenmarket_sniper": "https://zenmarket.jp/pl/auction.aspx?itemCode=v1251354403",
-        "zenmarket_buy_now": "https://zenmarket.jp/pl/auction.aspx?itemCode=v1251354403",
-        "zenmarket_ending_soon": "https://zenmarket.jp/pl/yahoo.aspx?q=PSone%20COMBO%20SCPH-130&sort=end&order=asc",
-        "zenmarket_lowest_bid": "https://zenmarket.jp/pl/yahoo.aspx?q=PSone%20COMBO%20SCPH-130&sort=price&order=asc",
-        "zenmarket_mercari_stream": "https://zenmarket.jp/pl/mercari.aspx?q=PSone%20COMBO%20SCPH-130",
-        "mercari_live_search": "https://jp.mercari.com/search?keyword=PSone%20COMBO%20SCPH-130&status=on_sale",
-        "buyee_url": "https://buyee.jp/item/yahoo/auction/v1251354403",
-        "buyee_auction": "https://buyee.jp/item/yahoo/auction/v1251354403",
-        "buyee_ending_soon": "https://buyee.jp/item/search/query/PSone%20COMBO%20SCPH-130?translationType=1&sort=end&order=a",
-        "yahoo_closed_archive": "https://auctions.yahoo.co.jp/closedsearch/closedsearch?p=PSone%20COMBO%20SCPH-130",
-        "yahoo_direct": "https://page.auctions.yahoo.co.jp/jp/auction/v1251354403",
-        "allegro_search": "https://allegro.pl/listing?string=PSone%20LCD%20Combo%20SCPH-130",
-        "olx_search": "https://www.olx.pl/oferty/q-psone-lcd-combo-scph-130/"
-      },
-      "final_price_jpy": 14800.0,
-      "final_price_pln": 367.51,
-      "potential_arbitrage_pln": 455.16,
-      "hypothetical_margin_pln": 455.16,
-      "residual_profit_pln": 455.16,
-      "closed_at": "2026-12-09T16:14:30Z"
+      "closed_at": "2026-12-10T06:41:08Z"
     },
     {
       "id": "w1251004036",
@@ -4019,7 +3636,7 @@
       "potential_arbitrage_pln": 113.42,
       "hypothetical_margin_pln": 113.42,
       "residual_profit_pln": 113.42,
-      "closed_at": "2026-12-09T16:14:30Z"
+      "closed_at": "2026-12-10T06:41:08Z"
     },
     {
       "id": "b1251661405",
@@ -4175,7 +3792,7 @@
       "potential_arbitrage_pln": 162.0,
       "hypothetical_margin_pln": 162.0,
       "residual_profit_pln": 162.0,
-      "closed_at": "2026-12-09T16:14:30Z"
+      "closed_at": "2026-12-10T06:41:08Z"
     },
     {
       "id": "m1251424285",
@@ -4331,7 +3948,7 @@
       "potential_arbitrage_pln": 93.78,
       "hypothetical_margin_pln": 93.78,
       "residual_profit_pln": 93.78,
-      "closed_at": "2026-12-09T16:14:30Z"
+      "closed_at": "2026-12-10T06:41:08Z"
     },
     {
       "id": "p1251459113",
@@ -4487,7 +4104,7 @@
       "potential_arbitrage_pln": 164.13,
       "hypothetical_margin_pln": 164.13,
       "residual_profit_pln": 164.13,
-      "closed_at": "2026-12-09T16:14:30Z"
+      "closed_at": "2026-12-10T06:41:08Z"
     },
     {
       "id": "f1251819973",
@@ -4618,7 +4235,7 @@
       "potential_arbitrage_pln": 72.97,
       "hypothetical_margin_pln": 72.97,
       "residual_profit_pln": 72.97,
-      "closed_at": "2026-12-09T16:14:30Z"
+      "closed_at": "2026-12-10T06:41:08Z"
     },
     {
       "id": "f1246338593",
@@ -4714,7 +4331,7 @@
       "potential_arbitrage_pln": 62.24,
       "hypothetical_margin_pln": 62.24,
       "residual_profit_pln": 62.24,
-      "closed_at": "2026-12-09T16:14:30Z"
+      "closed_at": "2026-12-10T06:41:08Z"
     },
     {
       "id": "d1251552929",
@@ -4810,7 +4427,7 @@
       "potential_arbitrage_pln": 61.42,
       "hypothetical_margin_pln": 61.42,
       "residual_profit_pln": 61.42,
-      "closed_at": "2026-12-09T16:14:30Z"
+      "closed_at": "2026-12-10T06:41:08Z"
     },
     {
       "id": "v1251622331",
@@ -4906,7 +4523,7 @@
       "potential_arbitrage_pln": 59.99,
       "hypothetical_margin_pln": 59.99,
       "residual_profit_pln": 59.99,
-      "closed_at": "2026-12-09T16:14:30Z"
+      "closed_at": "2026-12-10T06:41:08Z"
     },
     {
       "id": "h1251615097",
@@ -5002,7 +4619,7 @@
       "potential_arbitrage_pln": 63.56,
       "hypothetical_margin_pln": 63.56,
       "residual_profit_pln": 63.56,
-      "closed_at": "2026-12-09T16:14:30Z"
+      "closed_at": "2026-12-10T06:41:08Z"
     },
     {
       "id": "q1251656350",
@@ -5098,7 +4715,7 @@
       "potential_arbitrage_pln": 91.91,
       "hypothetical_margin_pln": 91.91,
       "residual_profit_pln": 91.91,
-      "closed_at": "2026-12-09T16:14:30Z"
+      "closed_at": "2026-12-10T06:41:08Z"
     },
     {
       "id": "n1251749127",
@@ -5194,7 +4811,7 @@
       "potential_arbitrage_pln": 85.85,
       "hypothetical_margin_pln": 85.85,
       "residual_profit_pln": 85.85,
-      "closed_at": "2026-12-09T16:14:30Z"
+      "closed_at": "2026-12-10T06:41:08Z"
     },
     {
       "id": "f1251656361",
@@ -5290,7 +4907,7 @@
       "potential_arbitrage_pln": 72.25,
       "hypothetical_margin_pln": 72.25,
       "residual_profit_pln": 72.25,
-      "closed_at": "2026-12-09T16:14:30Z"
+      "closed_at": "2026-12-10T06:41:08Z"
     },
     {
       "id": "c1251630970",
@@ -5386,7 +5003,7 @@
       "potential_arbitrage_pln": 68.69,
       "hypothetical_margin_pln": 68.69,
       "residual_profit_pln": 68.69,
-      "closed_at": "2026-12-09T16:14:30Z"
+      "closed_at": "2026-12-10T06:41:08Z"
     },
     {
       "id": "w1251651117",
@@ -5482,7 +5099,7 @@
       "potential_arbitrage_pln": 117.38,
       "hypothetical_margin_pln": 117.38,
       "residual_profit_pln": 117.38,
-      "closed_at": "2026-12-09T16:14:30Z"
+      "closed_at": "2026-12-10T06:41:08Z"
     },
     {
       "id": "v1251661475",
@@ -5578,7 +5195,7 @@
       "potential_arbitrage_pln": 124.89,
       "hypothetical_margin_pln": 124.89,
       "residual_profit_pln": 124.89,
-      "closed_at": "2026-12-09T16:14:30Z"
+      "closed_at": "2026-12-10T06:41:08Z"
     },
     {
       "id": "e1248977601",
@@ -5674,7 +5291,7 @@
       "potential_arbitrage_pln": 225.75,
       "hypothetical_margin_pln": 225.75,
       "residual_profit_pln": 225.75,
-      "closed_at": "2026-12-09T16:14:30Z"
+      "closed_at": "2026-12-10T06:41:08Z"
     },
     {
       "id": "n1251812676",
@@ -5770,7 +5387,7 @@
       "potential_arbitrage_pln": 84.65,
       "hypothetical_margin_pln": 84.65,
       "residual_profit_pln": 84.65,
-      "closed_at": "2026-12-09T16:14:30Z"
+      "closed_at": "2026-12-10T06:41:08Z"
     },
     {
       "id": "j1251505974",
@@ -5867,7 +5484,7 @@
       "potential_arbitrage_pln": 89.39,
       "hypothetical_margin_pln": 89.39,
       "residual_profit_pln": 89.39,
-      "closed_at": "2026-12-09T16:14:30Z"
+      "closed_at": "2026-12-10T06:41:08Z"
     },
     {
       "id": "m1251553051",
@@ -5963,7 +5580,7 @@
       "potential_arbitrage_pln": 36.87,
       "hypothetical_margin_pln": 36.87,
       "residual_profit_pln": 36.87,
-      "closed_at": "2026-12-09T16:14:30Z"
+      "closed_at": "2026-12-10T06:41:08Z"
     },
     {
       "id": "d1251823525",
@@ -6059,7 +5676,7 @@
       "potential_arbitrage_pln": 126.54,
       "hypothetical_margin_pln": 126.54,
       "residual_profit_pln": 126.54,
-      "closed_at": "2026-12-09T16:14:30Z"
+      "closed_at": "2026-12-10T06:41:08Z"
     },
     {
       "id": "k1251818302",
@@ -6155,7 +5772,7 @@
       "potential_arbitrage_pln": 97.96,
       "hypothetical_margin_pln": 97.96,
       "residual_profit_pln": 97.96,
-      "closed_at": "2026-12-09T16:14:30Z"
+      "closed_at": "2026-12-10T06:41:08Z"
     },
     {
       "id": "p1249428295",
@@ -6251,7 +5868,7 @@
       "potential_arbitrage_pln": -89.47,
       "hypothetical_margin_pln": -89.47,
       "residual_profit_pln": -89.47,
-      "closed_at": "2026-12-09T16:14:30Z"
+      "closed_at": "2026-12-10T06:41:08Z"
     },
     {
       "id": "t1250970249",
@@ -6347,7 +5964,7 @@
       "potential_arbitrage_pln": 111.06,
       "hypothetical_margin_pln": 111.06,
       "residual_profit_pln": 111.06,
-      "closed_at": "2026-12-09T16:14:30Z"
+      "closed_at": "2026-12-10T06:41:08Z"
     },
     {
       "id": "d1245986339",
@@ -6443,7 +6060,7 @@
       "potential_arbitrage_pln": 52.85,
       "hypothetical_margin_pln": 52.85,
       "residual_profit_pln": 52.85,
-      "closed_at": "2026-12-09T16:14:30Z"
+      "closed_at": "2026-12-10T06:41:08Z"
     },
     {
       "id": "k1244528483",
@@ -6539,7 +6156,7 @@
       "potential_arbitrage_pln": 43.2,
       "hypothetical_margin_pln": 43.2,
       "residual_profit_pln": 43.2,
-      "closed_at": "2026-12-09T16:14:30Z"
+      "closed_at": "2026-12-10T06:41:08Z"
     },
     {
       "id": "b1246124221",
@@ -6635,7 +6252,7 @@
       "potential_arbitrage_pln": 204.1,
       "hypothetical_margin_pln": 204.1,
       "residual_profit_pln": 204.1,
-      "closed_at": "2026-12-09T16:14:30Z"
+      "closed_at": "2026-12-10T06:41:08Z"
     },
     {
       "id": "h1250921225",
@@ -6731,7 +6348,7 @@
       "potential_arbitrage_pln": 243.42,
       "hypothetical_margin_pln": 243.42,
       "residual_profit_pln": 243.42,
-      "closed_at": "2026-12-09T16:14:30Z"
+      "closed_at": "2026-12-10T06:41:08Z"
     },
     {
       "id": "b1251556000",
@@ -6862,7 +6479,7 @@
       "potential_arbitrage_pln": 42.04,
       "hypothetical_margin_pln": 42.04,
       "residual_profit_pln": 42.04,
-      "closed_at": "2026-12-09T16:14:30Z"
+      "closed_at": "2026-12-10T06:41:08Z"
     },
     {
       "id": "t1251382423",
@@ -6958,7 +6575,7 @@
       "potential_arbitrage_pln": 78.33,
       "hypothetical_margin_pln": 78.33,
       "residual_profit_pln": 78.33,
-      "closed_at": "2026-12-09T16:14:30Z"
+      "closed_at": "2026-12-10T06:41:08Z"
     },
     {
       "id": "j1251645657",
@@ -7054,7 +6671,7 @@
       "potential_arbitrage_pln": 107.63,
       "hypothetical_margin_pln": 107.63,
       "residual_profit_pln": 107.63,
-      "closed_at": "2026-12-09T16:14:30Z"
+      "closed_at": "2026-12-10T06:41:08Z"
     },
     {
       "id": "j1251280330",
@@ -7150,7 +6767,7 @@
       "potential_arbitrage_pln": 172.75,
       "hypothetical_margin_pln": 172.75,
       "residual_profit_pln": 172.75,
-      "closed_at": "2026-12-09T16:14:30Z"
+      "closed_at": "2026-12-10T06:41:08Z"
     },
     {
       "id": "g1251507424",
@@ -7246,7 +6863,7 @@
       "potential_arbitrage_pln": 120.96,
       "hypothetical_margin_pln": 120.96,
       "residual_profit_pln": 120.96,
-      "closed_at": "2026-12-09T16:14:30Z"
+      "closed_at": "2026-12-10T06:41:08Z"
     },
     {
       "id": "n1251521383",
@@ -7342,7 +6959,7 @@
       "potential_arbitrage_pln": 233.6,
       "hypothetical_margin_pln": 233.6,
       "residual_profit_pln": 233.6,
-      "closed_at": "2026-12-09T16:14:30Z"
+      "closed_at": "2026-12-10T06:41:08Z"
     },
     {
       "id": "r1250922821",
@@ -7438,7 +7055,7 @@
       "potential_arbitrage_pln": 173.96,
       "hypothetical_margin_pln": 173.96,
       "residual_profit_pln": 173.96,
-      "closed_at": "2026-12-09T16:14:30Z"
+      "closed_at": "2026-12-10T06:41:08Z"
     },
     {
       "id": "u1251654393",
@@ -7535,7 +7152,7 @@
       "potential_arbitrage_pln": 82.61,
       "hypothetical_margin_pln": 82.61,
       "residual_profit_pln": 82.61,
-      "closed_at": "2026-12-09T16:14:30Z"
+      "closed_at": "2026-12-10T06:41:08Z"
     },
     {
       "id": "h1251823950",
@@ -7631,7 +7248,7 @@
       "potential_arbitrage_pln": 191.56,
       "hypothetical_margin_pln": 191.56,
       "residual_profit_pln": 191.56,
-      "closed_at": "2026-12-09T16:14:30Z"
+      "closed_at": "2026-12-10T06:41:08Z"
     },
     {
       "id": "d1251827205",
@@ -7727,7 +7344,7 @@
       "potential_arbitrage_pln": 97.96,
       "hypothetical_margin_pln": 97.96,
       "residual_profit_pln": 97.96,
-      "closed_at": "2026-12-09T16:14:30Z"
+      "closed_at": "2026-12-10T06:41:08Z"
     },
     {
       "id": "m1251545975",
@@ -7823,7 +7440,7 @@
       "potential_arbitrage_pln": 97.96,
       "hypothetical_margin_pln": 97.96,
       "residual_profit_pln": 97.96,
-      "closed_at": "2026-12-09T16:14:30Z"
+      "closed_at": "2026-12-10T06:41:08Z"
     },
     {
       "id": "r1251817447",
@@ -7919,7 +7536,7 @@
       "potential_arbitrage_pln": 126.54,
       "hypothetical_margin_pln": 126.54,
       "residual_profit_pln": 126.54,
-      "closed_at": "2026-12-09T16:14:30Z"
+      "closed_at": "2026-12-10T06:41:08Z"
     },
     {
       "id": "f1251419199",
@@ -8015,7 +7632,7 @@
       "potential_arbitrage_pln": 137.63,
       "hypothetical_margin_pln": 137.63,
       "residual_profit_pln": 137.63,
-      "closed_at": "2026-12-09T16:14:30Z"
+      "closed_at": "2026-12-10T06:41:08Z"
     },
     {
       "id": "q1251671063",
@@ -8111,7 +7728,7 @@
       "potential_arbitrage_pln": 27.24,
       "hypothetical_margin_pln": 27.24,
       "residual_profit_pln": 27.24,
-      "closed_at": "2026-12-09T16:14:30Z"
+      "closed_at": "2026-12-10T06:41:08Z"
     },
     {
       "id": "p1251818449",
@@ -8207,7 +7824,7 @@
       "potential_arbitrage_pln": 67.96,
       "hypothetical_margin_pln": 67.96,
       "residual_profit_pln": 67.96,
-      "closed_at": "2026-12-09T16:14:30Z"
+      "closed_at": "2026-12-10T06:41:08Z"
     },
     {
       "id": "j1251512119",
@@ -8338,7 +7955,7 @@
       "potential_arbitrage_pln": 42.04,
       "hypothetical_margin_pln": 42.04,
       "residual_profit_pln": 42.04,
-      "closed_at": "2026-12-09T16:14:30Z"
+      "closed_at": "2026-12-10T06:41:08Z"
     },
     {
       "id": "n1249820524",
@@ -8434,7 +8051,7 @@
       "potential_arbitrage_pln": 70.71,
       "hypothetical_margin_pln": 70.71,
       "residual_profit_pln": 70.71,
-      "closed_at": "2026-12-09T16:14:30Z"
+      "closed_at": "2026-12-10T06:41:08Z"
     },
     {
       "id": "r1249150953",
@@ -8530,7 +8147,7 @@
       "potential_arbitrage_pln": 54.78,
       "hypothetical_margin_pln": 54.78,
       "residual_profit_pln": 54.78,
-      "closed_at": "2026-12-09T16:14:30Z"
+      "closed_at": "2026-12-10T06:41:08Z"
     },
     {
       "id": "k1251598819",
@@ -8626,7 +8243,7 @@
       "potential_arbitrage_pln": 200.46,
       "hypothetical_margin_pln": 200.46,
       "residual_profit_pln": 200.46,
-      "closed_at": "2026-12-09T16:14:30Z"
+      "closed_at": "2026-12-10T06:41:08Z"
     },
     {
       "id": "s1245196893",
@@ -8722,7 +8339,7 @@
       "potential_arbitrage_pln": 288.42,
       "hypothetical_margin_pln": 288.42,
       "residual_profit_pln": 288.42,
-      "closed_at": "2026-12-09T16:14:30Z"
+      "closed_at": "2026-12-10T06:41:08Z"
     },
     {
       "id": "n1250601912",
@@ -8818,7 +8435,390 @@
       "potential_arbitrage_pln": 81.82,
       "hypothetical_margin_pln": 81.82,
       "residual_profit_pln": 81.82,
-      "closed_at": "2026-12-09T16:14:30Z"
+      "closed_at": "2026-12-10T06:41:08Z"
+    },
+    {
+      "id": "v1251813701",
+      "auction_id": "v1251813701",
+      "platform": "Yahoo! Auctions Japan",
+      "category_id": "retro_games_mix",
+      "category_name": "Pakiety Gier Retro (Mix Gier / まとめ売り)",
+      "model": "Hurtowy Pakiet 50 Gier Retro (Nintendo DS / GBA / SFC / PS2)",
+      "color": "Mix 50 Gier Hurtowo",
+      "battery_type": "none",
+      "has_battery": false,
+      "est_weight_g": 350,
+      "weight_formatted": "~350 g",
+      "image_url": "https://www.jauce.com/read_yafile/https://auc-pctr.c.yimg.jp/i/auctions.c.yimg.jp/images.auctions.yahoo.co.jp/image/dr000/auc0211/user/82d501aa70e2632eb671d5af6b28e2105c7997d838db812c61452a4fca55327f/i-img1200x551-17943010812657iqks7536.jpg?w=300&h=300",
+      "status": "🏁 Zakończona (Wylicytowano)",
+      "condition_badge": "🟢 0% Li-Ion (Zero Baterii)",
+      "custom_note": "Karton 50 japońskich gier w pudełkach – czysty zysk ze sprzedaży na sztuki lub w małych pakietach",
+      "time_remaining_minutes": 0,
+      "time_remaining_formatted": "Zakończona",
+      "ends_at": "2026-11-14 15:51 UTC",
+      "ends_at_iso": "2026-11-14T15:51:00Z",
+      "ends_at_pl": "16:51",
+      "ends_at_jst": "00:51",
+      "ends_at_formatted": "Aukcja zakończona o 16:51 (PL)",
+      "ends_at_pl_short": "Zakończona (16:51)",
+      "price_stage_note": "🟢 Wczesna licytacja – monitoruj i ustaw snajpera",
+      "is_ending_soon": false,
+      "predicted_closure_jpy": 4900,
+      "predicted_closure_min_jpy": 2700,
+      "predicted_closure_max_jpy": 7600,
+      "predicted_closure_pln": 124.49,
+      "closure_gap_jpy": 700,
+      "closure_gap_pct": 16.7,
+      "expected_landed_cost_pln": 219.74,
+      "expected_margin_pln": 30.26,
+      "expected_roi_pct": 13.8,
+      "condition_grade": "J_UNTESTED_JUNK",
+      "condition_label": "🧩 Pakiet / Junk / Likwidacja",
+      "condition_short_label": "Junk / Pakiet",
+      "condition_badge_color": "#ec4899",
+      "condition_features": [
+        "Paczka hurtowa / Danshari",
+        "Likwidacja kolekcji prywatnej"
+      ],
+      "condition_desc": "Nietestowany pakiet hurtowy lub likwidacja szafy ze strychu (Danshari)",
+      "verdict_code": "B_TIER_MARGINAL",
+      "verdict_label": "⚖️ B-TIER: NA STYKU OPŁACALNOŚCI",
+      "verdict_badge_class": "verdict-b-tier",
+      "recommendation_text": "Aukcja w cenie rynkowej (Junk / Pakiet). Oczekiwane zamknięcie 4,900 JPY zostawia bezpieczny bufor +30 zł. Nie przekraczaj limitu snajpera.",
+      "price_jpy": 4200.0,
+      "price_pln_raw": 106.71,
+      "buy_now_price_jpy": 5200,
+      "buy_now_price_pln": 132.11,
+      "has_buy_now": true,
+      "landed_cost_pln": 197.25,
+      "est_pl_value": 250.0,
+      "allegro_archive_pln": 280.0,
+      "olx_haggled_pln": 220.0,
+      "est_margin_pln": 52.75,
+      "roi_percent": 26.7,
+      "max_bid_jpy": 3600,
+      "guaranteed_margin_pln": 72.04,
+      "guaranteed_roi_pct": 40.5,
+      "closed_price_min_jpy": 3000,
+      "closed_price_max_jpy": 8500,
+      "closed_price_avg_jpy": 5500,
+      "mercari_bin_avg_jpy": 9500,
+      "arbitrage_discount_pct": 42.1,
+      "auction_advantage_note": "Aukcje hurtowe z Japonii to najwyższe realne ROI w systemie (ponad 100%)",
+      "shipping_share_pln": 20.0,
+      "vat_pln": 35.86,
+      "zenmarket_fee_pln": 8.9,
+      "photo_inspection": {
+        "inspected": true,
+        "analysis_method": "text_analysis",
+        "inspection_badge": "📝 Analiza Tekstowa (Text Analysis)",
+        "uncertain_contents": false,
+        "spotted_items_count": 0,
+        "total_items_spotted": 50,
+        "lot_type": "bulk_lot",
+        "lot_type_name": "Pakiet Zbiorczy (まとめ売り)",
+        "top_gems": [],
+        "spotted_gems_value_pln": 0.0,
+        "estimated_total_lot_value_pln": 0.0,
+        "filler_count": 50,
+        "filler_value_pln": 0.0,
+        "net_proceeds_pln": 0.0,
+        "net_proceeds_breakdown": {
+          "gross_value_pln": 0.0,
+          "unit_count": 50,
+          "failure_rate": 0.15,
+          "failure_deduction_pln": 0.0,
+          "unsold_rate": 0.1,
+          "unsold_deduction_pln": 0.0,
+          "parts_cost_pln": 0.0,
+          "handling_fee_per_unit_pln": 3.0,
+          "handling_cost_pln": 150.0,
+          "selling_fee_rate": 0.08,
+          "selling_fees_pln": 0.0,
+          "total_deductions_pln": 150.0,
+          "net_proceeds_pln": 0.0
+        },
+        "battery_hazard_detected": false,
+        "battery_notes": "🟢 100% Czyste Gry (0% Li-Ion / Brak baterii - bez ograniczeń IATA w paczce lotniczej)",
+        "break_even_gem": "",
+        "psp_wholesale_info": null,
+        "inspection_summary": "[Analiza tekstu ogłoszenia] Zidentyfikowano 0 kluczowych tytułów w kartonie (50 gier). Szacowana wartość samych perełek po surowej wycenie NTSC-J: ~0 zł (wpływy netto: ~0 zł)."
+      },
+      "links": {
+        "primary_url": "https://zenmarket.jp/pl/auction.aspx?itemCode=v1251813701",
+        "zenmarket_auction": "https://zenmarket.jp/pl/auction.aspx?itemCode=v1251813701",
+        "zenmarket_sniper": "https://zenmarket.jp/pl/auction.aspx?itemCode=v1251813701",
+        "zenmarket_buy_now": "https://zenmarket.jp/pl/auction.aspx?itemCode=v1251813701",
+        "zenmarket_ending_soon": "https://zenmarket.jp/pl/yahoo.aspx?q=%E3%82%B2%E3%83%BC%E3%83%A0%E3%82%BD%E3%83%95%E3%83%88%20%E3%81%BE%E3%81%A8%E3%82%81%E5%A3%B2%E3%82%8A%2050%E6%9C%AC&sort=end&order=asc",
+        "zenmarket_lowest_bid": "https://zenmarket.jp/pl/yahoo.aspx?q=%E3%82%B2%E3%83%BC%E3%83%A0%E3%82%BD%E3%83%95%E3%83%88%20%E3%81%BE%E3%81%A8%E3%82%81%E5%A3%B2%E3%82%8A%2050%E6%9C%AC&sort=price&order=asc",
+        "zenmarket_mercari_stream": "https://zenmarket.jp/pl/mercari.aspx?q=%E3%82%B2%E3%83%BC%E3%83%A0%E3%82%BD%E3%83%95%E3%83%88%20%E3%81%BE%E3%81%A8%E3%82%81%E5%A3%B2%E3%82%8A%2050%E6%9C%AC",
+        "mercari_live_search": "https://jp.mercari.com/search?keyword=%E3%82%B2%E3%83%BC%E3%83%A0%E3%82%BD%E3%83%95%E3%83%88%20%E3%81%BE%E3%81%A8%E3%82%81%E5%A3%B2%E3%82%8A%2050%E6%9C%AC&status=on_sale",
+        "buyee_url": "https://buyee.jp/item/yahoo/auction/v1251813701",
+        "buyee_auction": "https://buyee.jp/item/yahoo/auction/v1251813701",
+        "buyee_ending_soon": "https://buyee.jp/item/search/query/%E3%82%B2%E3%83%BC%E3%83%A0%E3%82%BD%E3%83%95%E3%83%88%20%E3%81%BE%E3%81%A8%E3%82%81%E5%A3%B2%E3%82%8A%2050%E6%9C%AC?translationType=1&sort=end&order=a",
+        "yahoo_closed_archive": "https://auctions.yahoo.co.jp/closedsearch/closedsearch?p=%E3%82%B2%E3%83%BC%E3%83%A0%E3%82%BD%E3%83%95%E3%83%88%20%E3%81%BE%E3%81%A8%E3%82%81%E5%A3%B2%E3%82%8A%2050%E6%9C%AC",
+        "yahoo_direct": "https://page.auctions.yahoo.co.jp/jp/auction/v1251813701",
+        "allegro_search": "https://allegro.pl/listing?string=gry%20nintendo%20ds%20zestaw",
+        "olx_search": "https://www.olx.pl/oferty/q-gry-nintendo-ds-zestaw/"
+      },
+      "final_price_jpy": 4200.0,
+      "final_price_pln": 104.29,
+      "potential_arbitrage_pln": 52.75,
+      "hypothetical_margin_pln": 52.75,
+      "residual_profit_pln": 52.75,
+      "closed_at": "2026-12-10T06:41:07Z"
+    },
+    {
+      "id": "s1251602705",
+      "auction_id": "s1251602705",
+      "platform": "Yahoo! Auctions Japan",
+      "category_id": "danshari_mystery_lots",
+      "category_name": "Pakiety Różności i Likwidacje Kolekcji (Danshari / 処分 / 雑多 / 福袋)",
+      "model": "【断捨離】Karton 50 Gier Nintendo DS & 3DS (Likwidacja Pokoju / Wyprzedaż)",
+      "color": "Mix 50 Gier (Pudełka + Kartridże)",
+      "battery_type": "none",
+      "has_battery": false,
+      "est_weight_g": 1800,
+      "weight_formatted": "~1.8 kg",
+      "image_url": "https://www.jauce.com/read_yafile/https://auc-pctr.c.yimg.jp/i/auctions.c.yimg.jp/images.auctions.yahoo.co.jp/image/dr000/auc0211/user/6b7094a0cdd478488a3efb764db9d5cde230b619425669cef0220e6cb2519895/i-img1080x1080-17941820281472lxmrjt38625.jpg?w=300&h=300",
+      "status": "🏁 Zakończona (Wylicytowano)",
+      "condition_badge": "🟢 0% Li-Ion (Zero Baterii)",
+      "custom_note": "Aukcja wyprzedażowa Danshari – w kartonie odnaleziono Pokémon HeartGold, Platinum oraz Zelda Phantom Hourglass!",
+      "time_remaining_minutes": 0,
+      "time_remaining_formatted": "Zakończona",
+      "ends_at": "2026-11-13 15:51 UTC",
+      "ends_at_iso": "2026-11-13T15:51:00Z",
+      "ends_at_pl": "16:51",
+      "ends_at_jst": "00:51",
+      "ends_at_formatted": "Aukcja zakończona o 16:51 (PL)",
+      "ends_at_pl_short": "Zakończona (16:51)",
+      "price_stage_note": "🟢 Wczesna licytacja – monitoruj i ustaw snajpera",
+      "is_ending_soon": false,
+      "predicted_closure_jpy": 8800,
+      "predicted_closure_min_jpy": 3400,
+      "predicted_closure_max_jpy": 7600,
+      "predicted_closure_pln": 223.57,
+      "closure_gap_jpy": 0,
+      "closure_gap_pct": 0.0,
+      "expected_landed_cost_pln": 364.05,
+      "expected_margin_pln": 15.95,
+      "expected_roi_pct": 4.4,
+      "condition_grade": "J_UNTESTED_JUNK",
+      "condition_label": "🧩 Pakiet / Junk / Likwidacja",
+      "condition_short_label": "Junk / Pakiet",
+      "condition_badge_color": "#ec4899",
+      "condition_features": [
+        "Paczka hurtowa / Danshari",
+        "Nietestowany (ze strychu)"
+      ],
+      "condition_desc": "Nietestowany pakiet hurtowy lub likwidacja szafy ze strychu (Danshari)",
+      "verdict_code": "C_TIER_OVERHEATED",
+      "verdict_label": "⚠️ C-TIER: RYZYKO PRZEPŁACENIA",
+      "verdict_badge_class": "verdict-c-tier",
+      "recommendation_text": "Licytacja może przekroczyć próg opłacalności. Oczekiwana cena zamknięcia (8,800 JPY) zostawia zbyt mały margines bezpieczeństwa w Polsce (16 zł).",
+      "price_jpy": 8800.0,
+      "price_pln_raw": 223.57,
+      "buy_now_price_jpy": 11000,
+      "buy_now_price_pln": 279.47,
+      "has_buy_now": true,
+      "landed_cost_pln": 364.05,
+      "est_pl_value": 380.0,
+      "allegro_archive_pln": 420.0,
+      "olx_haggled_pln": 340.0,
+      "est_margin_pln": 15.95,
+      "roi_percent": 4.4,
+      "max_bid_jpy": 5900,
+      "guaranteed_margin_pln": 109.14,
+      "guaranteed_roi_pct": 40.3,
+      "closed_price_min_jpy": 3800,
+      "closed_price_max_jpy": 8500,
+      "closed_price_avg_jpy": 5500,
+      "mercari_bin_avg_jpy": 11500,
+      "arbitrage_discount_pct": 52.2,
+      "auction_advantage_note": "W kartonie wykryto rzadkie Pokémony – sam HeartGold pokrywa 100% kosztów całej aukcji!",
+      "shipping_share_pln": 35.0,
+      "vat_pln": 66.19,
+      "zenmarket_fee_pln": 8.9,
+      "photo_inspection": {
+        "inspected": true,
+        "inspection_badge": "🔍 Inspekcja Zdjęcia (AI Vision)",
+        "total_items_spotted": 50,
+        "lot_type": "danshari_purge",
+        "lot_type_name": "Danshari (Minimalistyczne Czyszczenie Domu)",
+        "top_gems": [
+          {
+            "title": "Pokémon HeartGold (DS)",
+            "jp_title": "ポケットモンスター ハートゴールド",
+            "platform": "Nintendo DS",
+            "format": "Cartridge Loose",
+            "rarity": "⭐⭐⭐⭐⭐ Top Skarb",
+            "est_pl_value": 95.0,
+            "allegro_archive_pln": 105.0,
+            "olx_haggled_pln": 85.0,
+            "region_free": true,
+            "language_barrier": "high",
+            "language_note": "100% JP tekst. Do transferu stworków do Home lub dla kolekcjonerów.",
+            "allegro_search_url": "https://allegro.pl/kategoria/gry?string=Pokemon+HeartGold+Japanese+DS",
+            "olx_search_url": "https://www.olx.pl/oferty/q-pokemon-heartgold-ds-japonia/"
+          },
+          {
+            "title": "Pokémon Platinum (DS)",
+            "jp_title": "ポケットモンスター プラチナ",
+            "platform": "Nintendo DS",
+            "format": "Cartridge Loose",
+            "rarity": "⭐⭐⭐⭐ Skarb",
+            "est_pl_value": 75.0,
+            "allegro_archive_pln": 85.0,
+            "olx_haggled_pln": 65.0,
+            "region_free": true,
+            "language_barrier": "high",
+            "language_note": "Wersja JP.",
+            "allegro_search_url": "https://allegro.pl/kategoria/gry?string=Pokemon+Platinum+Japanese+DS",
+            "olx_search_url": "https://www.olx.pl/oferty/q-pokemon-platinum-ds-japonia/"
+          },
+          {
+            "title": "The Legend of Zelda: Phantom Hourglass",
+            "jp_title": "ゼルダの伝説 夢幻の砂時計",
+            "platform": "Nintendo DS",
+            "format": "CIB Boxed",
+            "rarity": "⭐⭐⭐ Klasyk",
+            "est_pl_value": 55.0,
+            "allegro_archive_pln": 65.0,
+            "olx_haggled_pln": 45.0,
+            "region_free": true,
+            "language_barrier": "medium",
+            "language_note": "Pudełkowe wydanie japońskie.",
+            "allegro_search_url": "https://allegro.pl/kategoria/gry?string=Zelda+Phantom+Hourglass+DS",
+            "olx_search_url": "https://www.olx.pl/oferty/q-zelda-phantom-hourglass-ds/"
+          }
+        ],
+        "spotted_gems_value_pln": 225.0,
+        "estimated_total_lot_value_pln": 507.0,
+        "filler_count": 47,
+        "battery_hazard_detected": false,
+        "battery_notes": "🟢 100% Czyste Gry (0% Li-Ion / Bez limitu w paczce lotniczej)",
+        "break_even_gem": "Sprzedaż gier Pokémon HeartGold (~95 zł) i Platinum (~75 zł) pokrywa większość z ~205 zł landed cost całego kartonu!",
+        "inspection_summary": "Zidentyfikowano 3 kluczowych tytułów w kartonie (50 gier). Szacowana wartość samych perełek po surowej wycenie NTSC-J: ~225 zł."
+      },
+      "links": {
+        "primary_url": "https://zenmarket.jp/pl/auction.aspx?itemCode=s1251602705",
+        "zenmarket_auction": "https://zenmarket.jp/pl/auction.aspx?itemCode=s1251602705",
+        "zenmarket_sniper": "https://zenmarket.jp/pl/auction.aspx?itemCode=s1251602705",
+        "zenmarket_buy_now": "https://zenmarket.jp/pl/auction.aspx?itemCode=s1251602705",
+        "zenmarket_ending_soon": "https://zenmarket.jp/pl/yahoo.aspx?q=DS%203DS%20%E3%82%BD%E3%83%95%E3%83%88%20%E6%96%AD%E6%8D%A8%E9%9B%A2%20%E5%A4%A7%E9%87%8F&sort=end&order=asc",
+        "zenmarket_lowest_bid": "https://zenmarket.jp/pl/yahoo.aspx?q=DS%203DS%20%E3%82%BD%E3%83%95%E3%83%88%20%E6%96%AD%E6%8D%A8%E9%9B%A2%20%E5%A4%A7%E9%87%8F&sort=price&order=asc",
+        "zenmarket_mercari_stream": "https://zenmarket.jp/pl/mercari.aspx?q=DS%203DS%20%E3%82%BD%E3%83%95%E3%83%88%20%E6%96%AD%E6%8D%A8%E9%9B%A2%20%E5%A4%A7%E9%87%8F",
+        "mercari_live_search": "https://jp.mercari.com/search?keyword=DS%203DS%20%E3%82%BD%E3%83%95%E3%83%88%20%E6%96%AD%E6%8D%A8%E9%9B%A2%20%E5%A4%A7%E9%87%8F&status=on_sale",
+        "buyee_url": "https://buyee.jp/item/yahoo/auction/s1251602705",
+        "buyee_auction": "https://buyee.jp/item/yahoo/auction/s1251602705",
+        "buyee_ending_soon": "https://buyee.jp/item/search/query/DS%203DS%20%E3%82%BD%E3%83%95%E3%83%88%20%E6%96%AD%E6%8D%A8%E9%9B%A2%20%E5%A4%A7%E9%87%8F?translationType=1&sort=end&order=a",
+        "yahoo_closed_archive": "https://auctions.yahoo.co.jp/closedsearch/closedsearch?p=DS%203DS%20%E3%82%BD%E3%83%95%E3%83%88%20%E6%96%AD%E6%8D%A8%E9%9B%A2%20%E5%A4%A7%E9%87%8F",
+        "yahoo_direct": "https://page.auctions.yahoo.co.jp/jp/auction/s1251602705",
+        "allegro_search": "https://allegro.pl/listing?string=gry%20nintendo%20ds%20zestaw",
+        "olx_search": "https://www.olx.pl/oferty/q-gry-nintendo-ds-zestaw/"
+      },
+      "final_price_jpy": 8800.0,
+      "final_price_pln": 218.52,
+      "potential_arbitrage_pln": 15.95,
+      "hypothetical_margin_pln": 15.95,
+      "residual_profit_pln": 15.95,
+      "closed_at": "2026-12-10T06:41:07Z"
+    },
+    {
+      "id": "v1251354403",
+      "auction_id": "v1251354403",
+      "platform": "Yahoo! Auctions Japan",
+      "category_id": "high_margin_curated_consoles",
+      "category_name": "Wyselekcjonowane Konsole Stacjonarne (Tylko Wysoki Zysk > 400-750 zł)",
+      "model": "PSone COMBO SCPH-130 (Zintegrowany 5\" LCD Sony)",
+      "color": "Biały Mini + Doczepiany Ekran LCD",
+      "battery_type": "none",
+      "has_battery": false,
+      "est_weight_g": 2500,
+      "weight_formatted": "~2.5 kg",
+      "image_url": "https://www.jauce.com/read_yafile/https://auc-pctr.c.yimg.jp/i/auctions.c.yimg.jp/images.auctions.yahoo.co.jp/image/dr000/auc0211/user/70dadf85381cf4f995add1211f507dd7517083b4edbf0c955ad784f54c0952db/i-img1200x903-179400976119106nkagp588.jpg?w=300&h=300",
+      "status": "🏁 Zakończona (Wylicytowano)",
+      "condition_badge": "🟢 0% Li-Ion (Zasilacz Zewnętrzny)",
+      "custom_note": "Legendarny doczepiany ekran 5 cali LCD Sony SCPH-130. 0% Li-Ion – czysta gotówka i zerowe ryzyko IATA",
+      "time_remaining_minutes": 0,
+      "time_remaining_formatted": "Zakończona",
+      "ends_at": "2026-11-12 15:51 UTC",
+      "ends_at_iso": "2026-11-12T15:51:00Z",
+      "ends_at_pl": "16:51",
+      "ends_at_jst": "00:51",
+      "ends_at_formatted": "Aukcja zakończona o 16:51 (PL)",
+      "ends_at_pl_short": "Zakończona (16:51)",
+      "price_stage_note": "🟢 Wczesna licytacja – monitoruj i ustaw snajpera",
+      "is_ending_soon": false,
+      "predicted_closure_jpy": 28000,
+      "predicted_closure_min_jpy": 21600,
+      "predicted_closure_max_jpy": 37800,
+      "predicted_closure_pln": 711.37,
+      "closure_gap_jpy": 13200,
+      "closure_gap_pct": 89.2,
+      "expected_landed_cost_pln": 1019.08,
+      "expected_margin_pln": 30.92,
+      "expected_roi_pct": 3.0,
+      "condition_grade": "A_MINT_BOX",
+      "condition_label": "📦 Kolekcjonerski Box (CIB)",
+      "condition_short_label": "Box CIB",
+      "condition_badge_color": "#8b5cf6",
+      "condition_features": [
+        "Oryginalne pudełko (CIB)",
+        "Komplet z ekranem LCD / akcesoriami"
+      ],
+      "condition_desc": "Stan gabinetowy/kolekcjonerski w oryginalnym pudełku z kompletem akcesoriów",
+      "verdict_code": "C_TIER_OVERHEATED",
+      "verdict_label": "⚠️ C-TIER: RYZYKO PRZEPŁACENIA",
+      "verdict_badge_class": "verdict-c-tier",
+      "recommendation_text": "Licytacja może przekroczyć próg opłacalności. Oczekiwana cena zamknięcia (28,000 JPY) zostawia zbyt mały margines bezpieczeństwa w Polsce (31 zł).",
+      "price_jpy": 14800.0,
+      "price_pln_raw": 376.01,
+      "buy_now_price_jpy": 18500,
+      "buy_now_price_pln": 470.01,
+      "has_buy_now": true,
+      "landed_cost_pln": 594.84,
+      "est_pl_value": 1050.0,
+      "allegro_archive_pln": 1150.0,
+      "olx_haggled_pln": 950.0,
+      "est_margin_pln": 455.16,
+      "roi_percent": 76.5,
+      "max_bid_jpy": 21000,
+      "guaranteed_margin_pln": 255.9,
+      "guaranteed_roi_pct": 32.2,
+      "closed_price_min_jpy": 20000,
+      "closed_price_max_jpy": 35000,
+      "closed_price_avg_jpy": 26000,
+      "mercari_bin_avg_jpy": 34000,
+      "arbitrage_discount_pct": 23.5,
+      "auction_advantage_note": "Aukcje zamykają się nawet o 25% taniej niż oferty Kup Teraz",
+      "shipping_share_pln": 65.0,
+      "vat_pln": 108.15,
+      "zenmarket_fee_pln": 8.9,
+      "photo_inspection": null,
+      "links": {
+        "primary_url": "https://zenmarket.jp/pl/auction.aspx?itemCode=v1251354403",
+        "zenmarket_auction": "https://zenmarket.jp/pl/auction.aspx?itemCode=v1251354403",
+        "zenmarket_sniper": "https://zenmarket.jp/pl/auction.aspx?itemCode=v1251354403",
+        "zenmarket_buy_now": "https://zenmarket.jp/pl/auction.aspx?itemCode=v1251354403",
+        "zenmarket_ending_soon": "https://zenmarket.jp/pl/yahoo.aspx?q=PSone%20COMBO%20SCPH-130&sort=end&order=asc",
+        "zenmarket_lowest_bid": "https://zenmarket.jp/pl/yahoo.aspx?q=PSone%20COMBO%20SCPH-130&sort=price&order=asc",
+        "zenmarket_mercari_stream": "https://zenmarket.jp/pl/mercari.aspx?q=PSone%20COMBO%20SCPH-130",
+        "mercari_live_search": "https://jp.mercari.com/search?keyword=PSone%20COMBO%20SCPH-130&status=on_sale",
+        "buyee_url": "https://buyee.jp/item/yahoo/auction/v1251354403",
+        "buyee_auction": "https://buyee.jp/item/yahoo/auction/v1251354403",
+        "buyee_ending_soon": "https://buyee.jp/item/search/query/PSone%20COMBO%20SCPH-130?translationType=1&sort=end&order=a",
+        "yahoo_closed_archive": "https://auctions.yahoo.co.jp/closedsearch/closedsearch?p=PSone%20COMBO%20SCPH-130",
+        "yahoo_direct": "https://page.auctions.yahoo.co.jp/jp/auction/v1251354403",
+        "allegro_search": "https://allegro.pl/listing?string=PSone%20LCD%20Combo%20SCPH-130",
+        "olx_search": "https://www.olx.pl/oferty/q-psone-lcd-combo-scph-130/"
+      },
+      "final_price_jpy": 14800.0,
+      "final_price_pln": 367.51,
+      "potential_arbitrage_pln": 455.16,
+      "hypothetical_margin_pln": 455.16,
+      "residual_profit_pln": 455.16,
+      "closed_at": "2026-12-10T06:41:07Z"
     },
     {
       "id": "e1249970845",
@@ -8914,7 +8914,7 @@
       "potential_arbitrage_pln": 92.27,
       "hypothetical_margin_pln": 92.27,
       "residual_profit_pln": 92.27,
-      "closed_at": "2026-12-09T16:14:30Z"
+      "closed_at": "2026-12-10T06:41:07Z"
     },
     {
       "id": "q1251675793",
@@ -9011,7 +9011,7 @@
       "potential_arbitrage_pln": 66.88,
       "hypothetical_margin_pln": 66.88,
       "residual_profit_pln": 66.88,
-      "closed_at": "2026-12-09T16:14:30Z"
+      "closed_at": "2026-12-10T06:41:07Z"
     },
     {
       "id": "g1251812089",
@@ -9107,7 +9107,7 @@
       "potential_arbitrage_pln": 131.06,
       "hypothetical_margin_pln": 131.06,
       "residual_profit_pln": 131.06,
-      "closed_at": "2026-12-09T16:14:30Z"
+      "closed_at": "2026-12-10T06:41:07Z"
     },
     {
       "id": "v1251516199",
@@ -9203,7 +9203,7 @@
       "potential_arbitrage_pln": 210.95,
       "hypothetical_margin_pln": 210.95,
       "residual_profit_pln": 210.95,
-      "closed_at": "2026-12-09T16:14:30Z"
+      "closed_at": "2026-12-10T06:41:07Z"
     },
     {
       "id": "e1251507348",
@@ -9300,7 +9300,7 @@
       "potential_arbitrage_pln": 75.16,
       "hypothetical_margin_pln": 75.16,
       "residual_profit_pln": 75.16,
-      "closed_at": "2026-12-09T16:14:30Z"
+      "closed_at": "2026-12-10T06:41:07Z"
     },
     {
       "id": "d1251551345",
@@ -9396,7 +9396,7 @@
       "potential_arbitrage_pln": 659.29,
       "hypothetical_margin_pln": 659.29,
       "residual_profit_pln": 659.29,
-      "closed_at": "2026-12-09T16:14:30Z"
+      "closed_at": "2026-12-10T06:41:07Z"
     },
     {
       "id": "deal_ended",
@@ -9492,7 +9492,7 @@
       "potential_arbitrage_pln": 163.11,
       "hypothetical_margin_pln": 163.11,
       "residual_profit_pln": 163.11,
-      "closed_at": "2026-12-09T16:13:58Z"
+      "closed_at": "2026-12-10T06:40:40Z"
     },
     {
       "id": "test_camera",
