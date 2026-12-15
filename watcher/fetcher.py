@@ -1,23 +1,14 @@
 """Fetcher module to verify Mercari Japan listings and calculate landed costs."""
 
+import urllib.error
+import urllib.parse
 import urllib.request
 import re
 import json
 import logging
-from .config import (
-    USER_AGENT,
-    REQUEST_TIMEOUT,
-    DEFAULT_JPY_PLN_RATE,
-    DEFAULT_EUR_PLN_RATE,
-    ZENMARKET_FEE_JPY,
-    ZENMARKET_FEE_EUR,
-    ZENMARKET_DEPOSIT_FEE_RATE,
-    VAT_RATE,
-    CATEGORY_SHIPPING_SHARES,
-    DEFAULT_SHIPPING_SHARE_PLN,
-    MAX_CAMERA_PRICE_PLN
-)
-from .costs import calculate_landed_cost
+from datetime import datetime, timezone
+
+from .config import USER_AGENT, REQUEST_TIMEOUT
 from .checks import (
     DEFECT_KEYWORDS,
     UNTESTED_KEYWORDS,
@@ -28,6 +19,7 @@ from .checks import (
 )
 
 logging.basicConfig(level=logging.INFO, format="%(asctime)s [%(levelname)s] %(message)s")
+logging.getLogger("httpx").setLevel(logging.WARNING)
 
 try:
     import asyncio
@@ -114,7 +106,7 @@ def classify_condition(text, item_condition="", custom_note=""):
                 "is_untested": True,
                 "is_working": False,
                 "condition_type": "untested_opportunity",
-                "condition_badge": "⚡ Niesprawdzany (Potencjał Zysku)",
+                "condition_badge": "Działanie niesprawdzone przez sprzedawcę",
                 "matched_flag": kw
             }
 
@@ -169,11 +161,49 @@ def classify_condition(text, item_condition="", custom_note=""):
         "matched_flag": None
     }
 
+AVAILABLE = "available"
+SOLD = "sold"
+TRADING = "trading"
+REMOVED = "removed"
+FETCH_ERROR = "fetch_error"
+SEARCH_TARGET = "search_target"
+UNKNOWN_STATUS = "unknown"
+
+STATUS_LABELS = {
+    AVAILABLE: "Dostępne",
+    SOLD: "Zakończone / Sprzedane",
+    TRADING: "W trakcie transakcji",
+    REMOVED: "Zakończone / 404",
+    FETCH_ERROR: "Błąd sprawdzenia",
+    SEARCH_TARGET: "Cel wyszukiwania (brak oferty)",
+    UNKNOWN_STATUS: "Status nieznany",
+}
+
+MERCARI_ID = re.compile(r"^m\d+$")
+
+
+def utc_now_iso():
+    return datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
+
+
+def is_not_found_error(error):
+    message = str(error)
+    return "404" in message or "not found" in message.lower() or type(error).__name__ in {"NotFound", "ItemNotFound"}
+
+
+def mercapi_availability(raw_status):
+    status = str(raw_status).lower()
+    if "on_sale" in status:
+        return AVAILABLE
+    if "trading" in status:
+        return TRADING
+    if "sold" in status:
+        return SOLD
+    return UNKNOWN_STATUS
+
+
 class DealFetcher:
-    def __init__(self, rate=DEFAULT_JPY_PLN_RATE, rate_eur=DEFAULT_EUR_PLN_RATE, enable_mercapi=True):
-        self.rate = float(rate)
-        self.rate_jpy = float(rate)
-        self.rate_eur = float(rate_eur)
+    def __init__(self, enable_mercapi=True, **_unused_rates):
         self.headers = {"User-Agent": USER_AGENT}
         self.enable_mercapi = enable_mercapi and _HAS_MERCAPI
         self.mercapi_client = Mercapi() if self.enable_mercapi else None
@@ -185,234 +215,124 @@ class DealFetcher:
             asyncio.set_event_loop(self._loop)
         return self._loop
 
-    def fetch_item_info(self, item_id, fallback_info=None, category_id=None):
-        """
-        Inspects live Mercari item using official/signed API when available,
-        falling back to HTTP scraping. Extracts exact live status: 'on_sale' vs 'sold_out' / 'trading'.
-        """
-        title = fallback_info.get("note", "Przedmiot Mercari") if fallback_info else "Przedmiot Mercari"
-        price_jpy = fallback_info.get("target_price_jpy", 0) if fallback_info else 0
-        status = "Active"
-        image_url = fallback_info.get("image_url") if fallback_info else None
-        raw_description = fallback_info.get("note", "") if fallback_info else ""
-        item_condition = ""
-
-        is_mercari_id = bool(re.match(r"^m\d+$", str(item_id)))
-        if not is_mercari_id:
-            cost_info = calculate_landed_cost(
-                price_jpy=price_jpy,
-                category_id=category_id,
-                rate_jpy=self.rate_jpy,
-                rate_eur=self.rate_eur
-            )
-            est_pl = float(fallback_info.get("est_pl_value", 0)) if fallback_info else 0.0
-            margin = round(est_pl - cost_info["landed_cost_pln"], 2)
-            roi = round((margin / cost_info["landed_cost_pln"] * 100.0), 1) if cost_info["landed_cost_pln"] > 0 else 0.0
-            
-            search_q = fallback_info.get("search_query_jp") or fallback_info.get("model", "") if fallback_info else ""
-            encoded_q = urllib.parse.quote(search_q)
-            zenmarket_url = fallback_info.get("zenmarket_url") if fallback_info else ""
-            if not zenmarket_url:
-                zenmarket_url = f"https://zenmarket.jp/pl/yahoo.aspx?q={encoded_q}"
-            mercari_url = fallback_info.get("source_url") if fallback_info else ""
-            if not mercari_url:
-                mercari_url = f"https://jp.mercari.com/search?keyword={encoded_q}&status=on_sale"
-
-            return {
-                "id": item_id,
-                "title": fallback_info.get("model", title) if fallback_info else title,
-                "price_jpy": price_jpy,
-                "price_pln_raw": cost_info["price_pln_raw"],
-                "landed_cost_pln": cost_info["landed_cost_pln"],
-                "est_pl_value": est_pl,
-                "est_margin_pln": margin,
-                "roi_percent": roi,
-                "status": "Dostępne",
-                "image_url": image_url,
-                "description": raw_description,
-                "condition_type": "confirmed_working",
-                "condition_badge": "🟢 0% Li-Ion (Zero Baterii)",
-                "is_broken": False,
-                "is_untested": False,
-                "shipping_share_pln": cost_info["shipping_share_pln"],
-                "vat_pln": cost_info["vat_pln"],
-                "zenmarket_fee_pln": cost_info["zenmarket_fee_pln"],
-                "zenmarket_url": zenmarket_url,
-                "mercari_url": mercari_url,
-                "search_query_jp": search_q,
-                "category_id": category_id,
-                "battery_type": fallback_info.get("battery_type", "none") if fallback_info else "none",
-                "photo_inspection": fallback_info.get("photo_inspection") if fallback_info else None
-            }
-
-        checked_via_mercapi = False
-
-        if self.enable_mercapi and self.mercapi_client:
-            try:
-                loop = self._get_loop()
-                item_data = loop.run_until_complete(self.mercapi_client.item(item_id))
-                checked_via_mercapi = True
-
-                if item_data is None:
-                    status = "Zakończone / 404"
-                else:
-                    if item_data.name:
-                        title = item_data.name
-                    if item_data.price:
-                        price_jpy = item_data.price
-                    if item_data.thumbnails:
-                        image_url = item_data.thumbnails[0]
-                    if item_data.description:
-                        raw_description = item_data.description
-                    if item_data.item_condition and item_data.item_condition.name:
-                        item_condition = item_data.item_condition.name
-
-                    raw_status = str(item_data.status).lower()
-                    if "on_sale" in raw_status:
-                        status = "Dostępne"
-                    elif "trading" in raw_status:
-                        status = "W trakcie transakcji"
-                    elif "sold" in raw_status:
-                        status = "Zakończone / Sprzedane"
-                    else:
-                        status = f"Status: {raw_status}"
-
-            except Exception as e:
-                err_msg = str(e)
-                if "KeyError" in type(e).__name__ or "data" in err_msg or "404" in err_msg or "400" in err_msg:
-                    logging.info(f"Item {item_id} confirmed non-existent / 404 via Mercapi ({e}).")
-                    status = "Zakończone / 404"
-                    checked_via_mercapi = True
-                else:
-                    logging.debug(f"Mercapi check for {item_id} failed: {e}. Falling back to HTTP.")
-                    checked_via_mercapi = False
-
-        if not checked_via_mercapi:
-            url = f"https://jp.mercari.com/item/{item_id}"
-            req = urllib.request.Request(url, headers=self.headers)
-            max_attempts = 2
-            for attempt in range(max_attempts):
-                try:
-                    with urllib.request.urlopen(req, timeout=REQUEST_TIMEOUT) as resp:
-                        html = resp.read().decode("utf-8")
-                        
-                        p_match = re.search(r'product:price:amount\"\s*content=\"(\d+)\"', html)
-                        
-                        t_match = re.search(r'<title>(.*?)</title>', html)
-                        clean_title = ""
-                        if t_match:
-                            clean_title = t_match.group(1).split("-")[0].strip()
-
-                        img_match = re.search(r'<meta property=[\"\']og:image[\"\'] content=[\"\']([^\"\']+)[\"\']', html)
-                        if img_match:
-                            image_url = img_match.group(1)
-
-                        desc_match = re.search(r'<meta property=[\"\']og:description[\"\'] content=[\"\']([^\"\']+)[\"\']', html)
-                        if desc_match:
-                            raw_description = desc_match.group(1)
-
-                        is_sold = bool(
-                            re.search(r'<meta[^>]*robots[^>]*noindex', html, re.IGNORECASE) or
-                            "売り切れました" in html or
-                            "item-status:sold-out" in html or
-                            "item:status:sold-out" in html
-                        )
-
-                        if p_match:
-                            price_jpy = int(p_match.group(1))
-                            if clean_title and clean_title != "メルカリ":
-                                title = clean_title
-                            if is_sold:
-                                status = "Zakończone / Sprzedane"
-                            else:
-                                status = "Dostępne"
-                        else:
-                            status = "Zakończone / 404"
-                        break
-
-                except urllib.error.HTTPError as e:
-                    if e.code == 404:
-                        logging.warning(f"Item {item_id} returned 404 (Sold / Removed).")
-                        status = "Zakończone / 404"
-                        break
-                    else:
-                        logging.warning(f"Item {item_id} HTTP error: {e}")
-                        status = f"Błąd HTTP {e.code}"
-                        if attempt == max_attempts - 1:
-                            break
-                except Exception as e:
-                    if attempt == max_attempts - 1:
-                        logging.warning(f"Could not reach {item_id}: {e}.")
-                        status = "Błąd połączenia"
-
-        custom_note = fallback_info.get("note", "") if fallback_info else ""
-        cond_info = classify_condition(raw_description + " " + title, item_condition=item_condition, custom_note=custom_note)
-        is_broken = cond_info["is_broken"]
-        if is_broken:
-            status = "Wykluczone: Uszkodzone (Broken)"
-
-        cost_info = calculate_landed_cost(
-            price_jpy=price_jpy,
-            category_id=category_id,
-            rate_jpy=self.rate,
-            rate_eur=self.rate_eur
-        )
-        landed_cost_pln = cost_info["landed_cost_pln"]
-        shipping_share_pln = cost_info["shipping_share_pln"]
-        price_pln_raw = cost_info["price_pln_raw"]
-
-        est_pl_value = float(fallback_info.get("est_pl_value", landed_cost_pln * 1.5)) if fallback_info else landed_cost_pln * 1.5
-        est_margin_pln = round(est_pl_value - landed_cost_pln, 2)
-        roi_percent = round((est_margin_pln / landed_cost_pln) * 100, 1) if landed_cost_pln > 0 else 0
-
+    def observe_with_mercapi(self, item_id):
+        try:
+            item_data = self._get_loop().run_until_complete(self.mercapi_client.item(item_id))
+        except Exception as error:
+            if is_not_found_error(error):
+                return {"availability": REMOVED}
+            logging.info(f"Mercapi check for {item_id} failed ({type(error).__name__}); falling back to HTTP.")
+            return None
+        if item_data is None:
+            return {"availability": REMOVED}
         return {
-            "id": item_id,
-            "title": title,
-            "price_jpy": price_jpy,
-            "price_pln_raw": price_pln_raw,
-            "domestic_shipping_pln": cost_info["domestic_shipping_pln"],
-            "zenmarket_fee_pln": cost_info["zenmarket_fee_pln"],
-            "deposit_fee_pln": cost_info["deposit_fee_pln"],
-            "vat_pln": cost_info["vat_pln"],
-            "shipping_share_pln": shipping_share_pln,
-            "landed_cost_pln": landed_cost_pln,
-            "est_pl_value": est_pl_value,
-            "est_margin_pln": est_margin_pln,
-            "roi_percent": roi_percent,
-            "status": status,
-            "condition_type": cond_info["condition_type"],
-            "condition_badge": cond_info["condition_badge"],
-            "is_broken": is_broken,
-            "is_untested": cond_info["is_untested"],
-            "is_working": cond_info["is_working"],
-            "matched_flag": cond_info["matched_flag"],
-            "description_snippet": raw_description[:160].replace("\n", " ").strip() if raw_description else "",
-            "image_url": image_url,
-            "search_query_jp": fallback_info.get("search_query_jp", "") if fallback_info else "",
-            "mercari_url": f"https://jp.mercari.com/item/{item_id}",
-            "zenmarket_url": f"https://zenmarket.jp/pl/mercariproduct.aspx?itemCode={item_id}"
+            "availability": mercapi_availability(item_data.status),
+            "seller_title": item_data.name or None,
+            "price_jpy": int(item_data.price) if item_data.price else None,
+            "image_url": item_data.thumbnails[0] if item_data.thumbnails else None,
+            "description": item_data.description or "",
+            "item_condition": item_data.item_condition.name if item_data.item_condition and item_data.item_condition.name else "",
         }
 
+    def observe_with_http(self, item_id):
+        request = urllib.request.Request(f"https://jp.mercari.com/item/{item_id}", headers=self.headers)
+        last_error = None
+        for _attempt in range(2):
+            try:
+                with urllib.request.urlopen(request, timeout=REQUEST_TIMEOUT) as response:
+                    html = response.read().decode("utf-8")
+                return parse_mercari_html(html)
+            except urllib.error.HTTPError as error:
+                if error.code == 404:
+                    return {"availability": REMOVED}
+                last_error = f"HTTP {error.code}"
+            except Exception as error:
+                last_error = type(error).__name__
+        logging.warning(f"Could not observe {item_id}: {last_error}")
+        return {"availability": FETCH_ERROR, "error": last_error}
+
+    def fetch_item_info(self, item_id, target=None, category_id=None):
+        target = target or {}
+        checked_at = utc_now_iso()
+        if not MERCARI_ID.match(str(item_id)):
+            observation = {"availability": SEARCH_TARGET}
+        else:
+            observation = None
+            if self.enable_mercapi and self.mercapi_client:
+                observation = self.observe_with_mercapi(item_id)
+            if observation is None:
+                observation = self.observe_with_http(item_id)
+        return build_observation(item_id, target, category_id, observation, checked_at)
+
     def scan_watchlist(self, watchlist_data):
-        """
-        Scans all categories and items in watchlist.
-        """
         results = []
-        for cat in watchlist_data.get("categories", []):
-            cat_id = cat.get("id")
-            cat_name = cat.get("name")
-            battery_type = cat.get("battery_type", "none")
-            
-            for item in cat.get("tracked_items", []):
+        for category in watchlist_data.get("categories", []):
+            category_id = category.get("id")
+            for item in category.get("tracked_items", []):
                 item_id = item.get("id")
-                logging.info(f"Scanning [{cat_name}] Item {item_id}...")
-                details = self.fetch_item_info(item_id, item, category_id=cat_id)
-                details["category_id"] = cat_id
-                details["category_name"] = cat_name
-                details["battery_type"] = item.get("battery_type", battery_type)
-                details["model"] = item.get("model", "")
-                details["color"] = item.get("color", "")
-                details["custom_note"] = item.get("note", "")
-                results.append(details)
-                
+                logging.info(f"Scanning [{category.get('name')}] Item {item_id}...")
+                observation = self.fetch_item_info(item_id, item, category_id=category_id)
+                observation["category_name"] = category.get("name")
+                observation["battery_type"] = item.get("battery_type", category.get("battery_type", "none"))
+                results.append(observation)
         return results
+
+
+def parse_mercari_html(html):
+    price_match = re.search(r'product:price:amount"\s*content="(\d+)"', html)
+    if not price_match:
+        return {"availability": REMOVED}
+    title_match = re.search(r"<title>(.*?)</title>", html)
+    title = title_match.group(1).split(" - ")[0].strip() if title_match else ""
+    image_match = re.search(r'<meta property=["\']og:image["\'] content=["\']([^"\']+)["\']', html)
+    description_match = re.search(r'<meta property=["\']og:description["\'] content=["\']([^"\']+)["\']', html)
+    is_sold = bool(
+        re.search(r"<meta[^>]*robots[^>]*noindex", html, re.IGNORECASE)
+        or "売り切れました" in html
+        or "item-status:sold-out" in html
+        or "item:status:sold-out" in html
+    )
+    return {
+        "availability": SOLD if is_sold else AVAILABLE,
+        "seller_title": title if title and title != "メルカリ" else None,
+        "price_jpy": int(price_match.group(1)),
+        "image_url": image_match.group(1) if image_match else None,
+        "description": description_match.group(1) if description_match else "",
+        "item_condition": "",
+    }
+
+
+def build_observation(item_id, target, category_id, observation, checked_at):
+    availability = observation.get("availability", UNKNOWN_STATUS)
+    was_observed = availability in {AVAILABLE, SOLD, TRADING, REMOVED}
+    seller_title = observation.get("seller_title")
+    description = observation.get("description", "")
+    condition = classify_condition(
+        f"{description} {seller_title or ''}",
+        item_condition=observation.get("item_condition", ""),
+    ) if seller_title or description else classify_condition("")
+    return {
+        "id": item_id,
+        "source": "mercari",
+        "category_id": category_id,
+        "model": target.get("model", ""),
+        "color": target.get("color", ""),
+        "target_note": target.get("note", ""),
+        "est_pl_value": target.get("est_pl_value"),
+        "search_query_jp": target.get("search_query_jp", ""),
+        "seller_title": seller_title,
+        "description_snippet": description[:240].replace("\n", " ").strip(),
+        "price_jpy": observation.get("price_jpy"),
+        "image_url": observation.get("image_url"),
+        "availability": availability,
+        "status": STATUS_LABELS.get(availability, STATUS_LABELS[UNKNOWN_STATUS]),
+        "fetch_error": observation.get("error"),
+        "checked_at": checked_at,
+        "observed_at": checked_at if was_observed else None,
+        "condition_type": condition["condition_type"],
+        "condition_badge": condition["condition_badge"],
+        "condition_evidence": condition["matched_flag"],
+        "is_broken": condition["is_broken"],
+        "is_untested": condition["is_untested"],
+        "is_working": condition["is_working"],
+    }

@@ -1,5 +1,9 @@
 # Project review — start here
 
+> **Status, 2026-12-15:** choices **1–4 are implemented** (see "Choices 1–4" below).
+> Choices 5–9 remain suggestions. The findings below describe the code as it was
+> before that work and are kept as history.
+
 Reviewed **2026-11-11**, against `bbc7a51`. Goal: buy worthwhile deals in Japan for resale in Poland.
 
 > **Verification, 2026-11-13:** the later "fix F01-F16" commit did not fix what the published feed shows — 1 finding fixed, 10 partial, 5 not fixed. See [the verification report](review/verification-2026-11-13.md).
@@ -34,6 +38,71 @@ Suggested order: **1 + 4 → 2 + 3 → 5 + 6**. Consider 7–9 after the first v
 | [Evidence and verification](review/evidence.md) | Reproduction commands, browser observations, current official sources and limits |
 
 ## Current work state
+
+### Choices 1–4 — 2026-12-15
+
+Owner selected `1-4`. Implemented:
+
+1. **Reliable listings.**
+   - Three-state matcher (match / uncertain / mismatch) that reads only the seller's
+     title. All 8 known mismatches are rejected, with regression tests.
+   - Observed prices only; the target price is never used as a fallback.
+   - Availability states: sold, trading, removed, fetch error and search target. A
+     network error is never "sold".
+   - Ended auctions, and auctions with no end time, stay out of the feed.
+   - The owner cap rejects listings and never edits prices.
+   - The ID-refresh harvester and calibration scripts that produced the bad records
+     were deleted.
+2. **Evidence-backed profit.**
+   - Valuation from `data/comparables.json`: at least 5 confirmed sales in 90 days.
+     Otherwise the value is labelled an estimate.
+   - Selling profile in the watchlist settings.
+   - Base and downside contribution after selling fees, returns and owner time.
+   - Limit solver; a zero limit is rejected.
+   - Verdict gates. No buy without sold evidence and a confirmed profile.
+   - The finished archive keeps only the last observed bid, marked
+     `ended_unconfirmed`, with no profit fields.
+   - Browser amounts match Python (`tests/test_browser_parity.py`).
+3. **Less clutter.**
+   - The app was rebuilt for the v3 feed (`docs/`): at most 5 opportunities, one
+     primary action, details on demand, a hide control, and rejected listings in their
+     own tab.
+   - At 390×844 the collapsed card is 219 px, with no horizontal overflow.
+   - Details use real buttons with `aria-expanded`; dialogs restore focus.
+   - README is 105 lines and the generated `reports/latest.md` 20 lines.
+   - Old generated reports moved to `archive/2026-11/`.
+   - New guides: [decision model](guide/decision-model.md) and
+     [buying procedure](guide/buying-procedure.md).
+4. **Reliable pipeline.**
+   - The DOM is built with `textContent` (no HTML from data). Links are limited to
+     https on allowlisted hosts; this blocks `//host` and `/\host`.
+   - CSP meta tag; service worker 3.0.0 with a bounded cache.
+   - Atomic writes; a corrupt archive is quarantined, not seeded.
+   - The scan stages its complete output set.
+   - Tests are hermetic (verified by checksums and by a `git diff` step in CI).
+   - Pinned requirements.
+   - Separate `tests.yml` workflow; the scan job needs it. The `-X ours --autostash`
+     rebase was removed.
+   - `check_deals.py --strict` now audits the exported feed.
+
+Local verification:
+
+- 144 Python tests, including the Node parity test, and 4 Node tests.
+- Strict audit.
+- A live scan: 172 records, 8 visible, 2 on the shortlist (both verify).
+- Chromium at 390×844 and 1280×900: no console errors, no overflow, keyboard path
+  checked.
+
+Owner inputs needed before any buy verdict:
+
+- a confirmed `settings.selling_profile` in `data/watchlist.json`;
+- sold comparables in `data/comparables.json`.
+
+Known gaps:
+
+- Yahoo is not observed automatically; all records are hand-made and shown as ended.
+- No discovery of new listing IDs. That is part of choice 5.
+
 
 ### Switch offer research — 2026-11-11
 

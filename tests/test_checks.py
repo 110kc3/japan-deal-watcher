@@ -1,4 +1,4 @@
-"""Unit tests for watcher.checks module and system verification audit."""
+"""Unit tests for watcher.checks."""
 
 import unittest
 from watcher.checks import (
@@ -10,18 +10,11 @@ from watcher.checks import (
     check_iata_lithium,
     check_profitability_hurdle,
     check_currency_health,
-    check_dataset_integrity,
-    check_markdown_dashboards,
-    check_link_integrity,
-    check_finished_auctions_dataset,
-    check_active_auction_timing,
-    check_unproxied_geoblocked_links,
-    run_full_system_audit,
     is_camera_item,
     is_lens_item,
     is_nintendo_ds_item,
 )
-from watcher.config import WATCHLIST_FILE, YAHOO_DEALS_FILE, BASE_DIR, MAX_CAMERA_PRICE_PLN, MAX_LENS_PRICE_PLN
+from watcher.config import MAX_CAMERA_PRICE_PLN, MAX_LENS_PRICE_PLN
 
 class TestChecks(unittest.TestCase):
 
@@ -218,18 +211,6 @@ class TestChecks(unittest.TestCase):
         self.assertFalse(ok)
         self.assertIn("Anomalia kursu JPY", msg)
 
-    def test_watchlist_camera_price_compliance(self):
-        ok, errs = check_dataset_integrity(WATCHLIST_FILE, expected_type="watchlist")
-        self.assertTrue(ok, f"Błędy w watchlist: {errs}")
-
-    def test_yahoo_deals_camera_price_compliance(self):
-        ok, errs = check_dataset_integrity(YAHOO_DEALS_FILE, expected_type="yahoo_deals")
-        self.assertTrue(ok, f"Błędy w yahoo_deals: {errs}")
-
-    def test_markdown_dashboards_exist(self):
-        ok, errs = check_markdown_dashboards(BASE_DIR)
-        self.assertTrue(ok, f"Błędy dashboardów: {errs}")
-
     def test_pentax_pc35af_exclusion_and_mju2(self):
         ok_manual, _ = check_defects("Pentax PC35AF 35mm f/2.8 czysty naciąg ręczny")
         self.assertTrue(ok_manual)
@@ -243,40 +224,6 @@ class TestChecks(unittest.TestCase):
 
         mju_deal = {"category_id": "film_cameras_point_shoot", "model": "Olympus [mju:]-II 35mm f/2.8"}
         self.assertTrue(is_camera_item(mju_deal))
-
-    def test_link_integrity(self):
-        ok, errs = check_link_integrity()
-        self.assertTrue(ok, f"Link integrity failed: {errs}")
-
-    def test_finished_auctions_dataset_check(self):
-        ok, errs = check_finished_auctions_dataset()
-        self.assertTrue(ok, f"Finished auctions dataset failed: {errs}")
-
-    def test_active_auction_timing_check(self):
-        ok, errs = check_active_auction_timing()
-        self.assertTrue(ok, f"Active auction timing failed: {errs}")
-
-    def test_unproxied_geoblocked_links_check(self):
-        ok, errs = check_unproxied_geoblocked_links()
-        self.assertTrue(ok, f"Unproxied geoblocked links check failed: {errs}")
-
-    def test_mechanical_keyboards_category_check(self):
-        """Verifies mechanical keyboards category integrity check."""
-        from watcher.checks import check_mechanical_keyboards_category
-        ok, errs = check_mechanical_keyboards_category()
-        self.assertTrue(ok, f"Mechanical keyboards check failed: {errs}")
-
-    def test_wholesale_psp_lots_check(self):
-        """Verifies wholesale PSP bundles (>=3 units) check."""
-        from watcher.checks import check_wholesale_psp_lots
-        ok, errs = check_wholesale_psp_lots()
-        self.assertTrue(ok, f"Wholesale PSP lots check failed: {errs}")
-
-    def test_run_full_system_audit(self):
-        audit = run_full_system_audit()
-        self.assertTrue(audit["success"])
-        self.assertEqual(audit["failed_checks"], 0)
-        self.assertEqual(audit["total_checks"], 10)
 
 if __name__ == "__main__":
     unittest.main()

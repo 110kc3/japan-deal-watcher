@@ -42,7 +42,7 @@ The harvesting script explicitly clamps camera/lens prices to 3,800 JPY when no 
 
 `est_pl_value`, `closed_price_*`, `allegro_archive_pln` and `olx_haggled_pln` are stored estimates with no linked comparable records, observation dates or sample sizes. Exporter fallbacks manufacture Allegro/OLX values from `est_pl_value × 1.08/0.90`; the lot inspector uses similar multipliers. The links lead to current searches. They do not prove completed sales or negotiated OLX cash prices.
 
-[`POLAND_REAL_SALES_AUDIT.md`](../POLAND_REAL_SALES_AUDIT.md) claims a recent 90-day transaction audit without supplying the underlying transactions. Allegro's [official notice](https://allegro.pl/pomoc/aktualnosci/zamkniemy-archiwum-allegro-O36m6egKPcm) announced closure of its public archive in March 2026 and earlier redirects to active listings. The November claim therefore needs a different, auditable source; the repo supplies none.
+[`POLAND_REAL_SALES_AUDIT.md`](../archive/2026-11/POLAND_REAL_SALES_AUDIT.md) claims a recent 90-day transaction audit without supplying the underlying transactions. Allegro's [official notice](https://allegro.pl/pomoc/aktualnosci/zamkniemy-archiwum-allegro-O36m6egKPcm) announced closure of its public archive in March 2026 and earlier redirects to active listings. The November claim therefore needs a different, auditable source; the repo supplies none.
 
 **Required outcome:** distinguish sold evidence, asking prices and assumptions. Use model/condition/region-matched evidence with date and sample size. When sold evidence is unavailable, show a research candidate and an explicit owner-entered estimate, not a verified market price.
 

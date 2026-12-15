@@ -1,29 +1,20 @@
-# 🇯🇵 Japan Deal Watcher – Zweryfikowane Okazje (Latest Opportunities)
+# Japan Deal Watcher – aktualne okazje
 
-> **Aktualizacja:** 2026-11-12 02:27 UTC · **NBP Live:** 100 JPY ≈ 2.47 PLN · 1 EUR ≈ 4.3895 PLN
-> **Magazyn ZenMarket:** 55 dni darmowego przechowywania (do 2027-01-06) · Max 2 Li-Ion / paczka lotnicza
-> 🧭 **Nawigacja:** [📱 PWA App](https://110kc3.github.io/japan-deal-watcher/) · [📋 Przegląd i Audyt (REVIEW.md)](../REVIEW.md) · [📐 Model Wyceny (review/recommendation-model.md)](../review/recommendation-model.md)
+Wygenerowano 2026-12-15T14:20:33Z · 100 JPY ≈ 2.56 zł (kurs NBP) · [aplikacja](https://110kc3.github.io/japan-deal-watcher/) · [model decyzji](../guide/decision-model.md)
 
----
+## Do sprawdzenia lub zakupu (maks. 5)
 
-## 🌟 Kwalifikowane Okazje (Maksymalnie 5 Ofert)
+| Werdykt | Oferta | Cena | Koszt w PL | Wkład bazowy / pesymistyczny | Limit | Powody | Link |
+|---|---|---:|---:|---:|---:|---|---|
+| Do sprawdzenia | SONY PS1 純正 DUALSHOCK SCPH-1200 アイランドブルー<br><small>cel: PS1 DualShock Island Blue Boxed (SCPH-1200)</small> | 1,480 JPY | 123 zł | +210 zł / +141 zł | 5,400 JPY | Działanie niepotwierdzone przez sprzedawcę; Wycena to szacunek – brak 5 potwierdzonych sprzedaży w PL z 90 dni | [Oferta](https://zenmarket.jp/pl/mercariproduct.aspx?itemCode=m94594636882) |
+| Do sprawdzenia | ポケモンDSソフト まとめ売り<br><small>cel: 【断捨離】Zestaw 15 Kartridży Pokémon (DS / GBA / GBC - Wyprzedaż Prywatna)</small> | 3,777 JPY | 204 zł | +192 zł / +106 zł | 6,700 JPY | Tożsamość niepotwierdzona: Tytuł nie podaje liczby sztuk w pakiecie; Działanie niepotwierdzone przez sprzedawcę | [Oferta](https://zenmarket.jp/pl/mercariproduct.aspx?itemCode=m37732833792) |
 
-| Model / Wariant | Stan / Weryfikacja | Koszt w PL | Wkład Decyzyjny | Limit Zakupu (JPY) | Ryzyko / Bateria | Akcja |
-|---|:---:|---:|---:|---:|:---:|---|
-| **PS1 DualShock Island Blue Boxed (SCPH-1200)**<br><small>Island Blue (Morski błękit) + BOX/Instrukcja</small> | ⚡ Niesprawdzany (Potencjał Zysku) | ~123.50 zł | **+296.50 zł**<br><small>(+240.1%)</small> | `1,580 JPY` | 🟢 0% Li-Ion | [🛒 ZenMarket](https://zenmarket.jp/pl/mercariproduct.aspx?itemCode=m94594636882) |
-| **【断捨離】Zestaw 15 Kartridży Pokémon (DS / GBA / GBC - Wyprzedaż Prywatna)**<br><small>Lot 15 Kartridży</small> | ⚠️ Tylko Stan Wizualny (Brak Testu) | ~198.55 zł | **+291.45 zł**<br><small>(+146.8%)</small> | `3,777 JPY` | 🟢 0% Li-Ion | [🛒 ZenMarket](https://zenmarket.jp/pl/mercariproduct.aspx?itemCode=m37732833792) |
-| **Nintendo GameCube DOL-001 Spice Orange**<br><small>Spice Orange (Z Cyfrowym Portem Digital Out)</small> | 💎 Czysta Optyka | ~292.91 zł | **+167.09 zł**<br><small>(+57.0%)</small> | `5,580 JPY` | 🟢 0% Li-Ion | [🛒 ZenMarket](https://zenmarket.jp/pl/mercariproduct.aspx?itemCode=m62431207953) |
-| **Fuji Cardia Travel Mini Dual-P (28mm / 45mm Fujinon)**<br><small>Szampański Tytan</small> | ❓ Stan Nieznany | ~83.39 zł | **+56.61 zł**<br><small>(+67.9%)</small> | `500 JPY` | 🟢 0% Li-Ion | [🛒 ZenMarket](https://zenmarket.jp/pl/mercariproduct.aspx?itemCode=m76298209263) |
-| **Nikon TW2D Dual Lens (35mm / 70mm Switchable)**<br><small>Czarny Klasyczny</small> | ✅ Sprawny (Potwierdzone) | ~111.55 zł | **+48.45 zł**<br><small>(+43.4%)</small> | `1,400 JPY` | 🟢 0% Li-Ion | [🛒 ZenMarket](https://zenmarket.jp/pl/mercariproduct.aspx?itemCode=m67087305139) |
+Wkład = zysk po kosztach sprzedaży, zwrotach i wycenie Twojego czasu. Bez potwierdzonych sprzedaży w PL żadna oferta nie dostaje werdyktu zakupu.
 
----
+## Stan danych
 
-## 📊 Stan Pipeline'u i Bezpieczeństwo
-
-- **Zakwalifikowane okazje:** 5 / 5 max
-- **Odrzucone / niespełniające kryteriów:** 49 ofert (w tym filtry cenowe <= 100 zł dla aparatów i obiektywów)
-- **Weryfikacja tożsamości:** 100% sprawdzona przez `ProductMatcher` (zero podmian produktów)
-- **PWA & Data Feed:** zsynchronizowano z `docs/data/deals.json`
-
----
-*Raport wygenerowany automatycznie. Trwałe instrukcje i konfiguracja znajdują się w [README.md](../README.md).*
+- Sprawdzone oferty: 172 · widoczne: 8 · odrzucone: 164
+- Mercari: 99 z 99 sprawdzonych, 18 dostępnych, 0 błędów; ostatnia obserwacja 2026-12-15T14:21:21Z
+- Yahoo: 73 rekordów, 0 trwających, ostatnia obserwacja brak
+- Profil sprzedaży: niepotwierdzony (założenia domyślne)
+- Odrzucone dostępne oferty Mercari (inny produkt, cena ponad limit, uszkodzenia): 10

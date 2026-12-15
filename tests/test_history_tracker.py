@@ -12,8 +12,6 @@ import json
 from pathlib import Path
 
 from watcher.history_tracker import HistoryTracker
-from watcher.history_generator import HistoryGenerator
-from watcher.markdown_generator import MarkdownGenerator
 
 class TestHistoryTracker(unittest.TestCase):
 
@@ -195,53 +193,6 @@ class TestHistoryTracker(unittest.TestCase):
         self.assertFalse(tracker.data["items"]["it_err"]["is_sold"])
         self.assertTrue(tracker.data["items"]["it_err"]["has_fetch_error"])
         self.assertTrue(tracker.data["items"]["it_real"]["is_sold"])
-
-    def test_analytics_computation(self):
-        self.tracker.record_scan(self.sample_deals)
-        analytics = self.tracker.get_analytics()
-
-        self.assertEqual(analytics["total_tracked"], 2)
-        self.assertEqual(analytics["total_active"], 1)
-        self.assertEqual(analytics["total_sales"], 1)
-        self.assertEqual(analytics["avg_price_jpy"], 2200.0)
-        self.assertEqual(analytics["avg_margin_pln"], 187.50)
-        self.assertEqual(len(analytics["category_stats"]), 1)
-        self.assertGreater(len(analytics["sweet_spots"]), 0)
-
-    def test_history_generator_renders_markdown(self):
-        self.tracker.record_scan(self.sample_deals)
-        gen = HistoryGenerator(self.tracker)
-        md = gen.generate()
-
-        self.assertIn("# 📈 Historia Cen, Transakcji i Analiza Sprzedaży", md)
-        self.assertIn("Kluczowe Wskaźniki Zrealizowanej Sprzedaży", md)
-        self.assertIn("Co Się Najszybciej Sprzedaje?", md)
-        self.assertIn("Złote Widełki Cenowe", md)
-        self.assertIn("Kompletny Rejestr Zamkniętych i Sprzedanych Ofert", md)
-        self.assertIn("Super Takumar 55mm f/1.8", md)
-        self.assertIn("```mermaid", md)
-
-    def test_markdown_generator_strikethrough_for_ended_deals(self):
-        timeline = {
-            "start_date": "2026-11-07",
-            "deadline": "2027-01-06",
-            "days_remaining": 59,
-            "days_passed": 1,
-            "status_badge": "🟢 Bezpiecznie"
-        }
-        md_gen = MarkdownGenerator(
-            deals=self.sample_deals,
-            timeline_status=timeline,
-            rate=0.024832,
-            rate_eur=4.35
-        )
-        md = md_gen.generate()
-
-        self.assertIn("**Nintendo DS Lite**", md)
-        self.assertNotIn("~~**Nintendo DS Lite**~~", md)
-
-        self.assertIn("~~**Super Takumar 55mm f/1.8**~~", md)
-        self.assertIn("~~❌ Zakończone / Sprzedane~~", md)
 
 if __name__ == "__main__":
     unittest.main()

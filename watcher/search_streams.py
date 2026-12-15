@@ -1,12 +1,7 @@
-"""Search Streams and Price Guides Generator.
-
-Provides structured search streams with concise price guides, expected closing ranges (落札相場),
-hard sniper caps, and 1-click links to the earliest ending auctions on ZenMarket and Buyee.
-"""
+"""Saved marketplace searches per target model, published as links with a short buying tip."""
 
 import urllib.parse
 from typing import List, Dict, Any
-from .config import DEFAULT_JPY_PLN_RATE, DEFAULT_EUR_PLN_RATE, MAX_CAMERA_PRICE_PLN, MAX_LENS_PRICE_PLN
 from .market_queries import clean_polish_market_queries
 
 SEARCH_STREAM_DEFINITIONS = [
@@ -536,38 +531,33 @@ SEARCH_STREAM_DEFINITIONS = [
     }
 ]
 
-def generate_search_streams(rate_jpy: float = DEFAULT_JPY_PLN_RATE, rate_eur: float = DEFAULT_EUR_PLN_RATE) -> List[Dict[str, Any]]:
-    """
-    Compiles search stream objects with dynamic links to the earliest ending auctions,
-    lowest starting bids, Buyee proxies, and Polish price archives.
-    """
+PUBLISHED_STREAM_FIELDS = (
+    "id",
+    "model",
+    "category_id",
+    "category_name",
+    "icon",
+    "battery_type",
+    "has_battery",
+    "search_query_jp",
+    "sniping_tip",
+)
+
+
+def generate_search_streams() -> List[Dict[str, Any]]:
+    """Search links per target model; prices in the definitions are unverified and not published."""
     streams = []
-    for item in SEARCH_STREAM_DEFINITIONS:
-        s = dict(item)
-        query = s.get("search_query_jp", "")
-        encoded_q = urllib.parse.quote(query)
-
-        clean_pl_q, clean_olx_slug = clean_polish_market_queries(s)
-        allegro_url = f"https://allegro.pl/listing?string={urllib.parse.quote(clean_pl_q)}"
-        olx_url = f"https://www.olx.pl/oferty/q-{clean_olx_slug}/"
-
-        start_jpy = s.get("target_start_jpy", 1)
-        start_pln_raw = round(start_jpy * rate_jpy, 2)
-        start_display = f"od {start_jpy:,} JPY (~{start_pln_raw:.2f} zł)" if start_jpy > 1 else "od 1 JPY (~0.02 zł)"
-
-        s["target_start_pln"] = start_pln_raw
-        s["target_start_label"] = start_display
-
-        s["links"] = {
-            "primary_url": f"https://zenmarket.jp/pl/yahoo.aspx?q={encoded_q}&sort=end&order=asc",
-            "zenmarket_ending_earliest": f"https://zenmarket.jp/pl/yahoo.aspx?q={encoded_q}&sort=end&order=asc",
-            "zenmarket_lowest_bid": f"https://zenmarket.jp/pl/yahoo.aspx?q={encoded_q}&sort=price&order=asc",
-            "buyee_ending_earliest": f"https://buyee.jp/item/search/query/{encoded_q}?translationType=1&sort=end&order=a",
-            "yahoo_closed_archive": f"https://auctions.yahoo.co.jp/closedsearch/closedsearch?p={encoded_q}",
-            "allegro_search": allegro_url,
-            "olx_search": olx_url
+    for definition in SEARCH_STREAM_DEFINITIONS:
+        stream = {field: definition.get(field) for field in PUBLISHED_STREAM_FIELDS}
+        encoded_query = urllib.parse.quote(definition.get("search_query_jp", ""))
+        polish_query, olx_slug = clean_polish_market_queries(definition)
+        stream["links"] = {
+            "primary_url": f"https://zenmarket.jp/pl/yahoo.aspx?q={encoded_query}&sort=end&order=asc",
+            "zenmarket_lowest_bid": f"https://zenmarket.jp/pl/yahoo.aspx?q={encoded_query}&sort=price&order=asc",
+            "mercari_search": f"https://zenmarket.jp/pl/mercari.aspx?q={encoded_query}",
+            "yahoo_closed_archive": f"https://auctions.yahoo.co.jp/closedsearch/closedsearch?p={encoded_query}",
+            "allegro_search": f"https://allegro.pl/listing?string={urllib.parse.quote(polish_query)}",
+            "olx_search": f"https://www.olx.pl/oferty/q-{olx_slug}/",
         }
-
-        streams.append(s)
-
+        streams.append(stream)
     return streams

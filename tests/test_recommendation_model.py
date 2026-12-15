@@ -86,25 +86,5 @@ class TestRecommendationModel(unittest.TestCase):
         self.assertFalse(res["is_feasible"])
         self.assertEqual(res["max_bid_jpy"], 0)
 
-    def test_determine_verdict_rejection_of_broken(self):
-        deal = {"is_broken": True, "model": "Broken PSP"}
-        verdict, reason = RecommendationModel.determine_verdict(deal, {}, {})
-        self.assertEqual(verdict, RecommendationVerdict.REJECTED)
-        self.assertIn("Uszkodzony", reason)
-
-    def test_determine_verdict_watch_when_over_max_bid(self):
-        deal = {
-            "price_jpy": 15000,
-            "condition_type": "confirmed_working",
-            "is_broken": False
-        }
-        max_bid_info = {
-            "is_feasible": True,
-            "max_bid_jpy": 12000
-        }
-        verdict, reason = RecommendationModel.determine_verdict(deal, {}, max_bid_info)
-        self.assertEqual(verdict, RecommendationVerdict.WATCH)
-        self.assertIn("przekracza", reason)
-
 if __name__ == "__main__":
     unittest.main()

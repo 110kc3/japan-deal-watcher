@@ -1,83 +1,70 @@
-const CACHE_NAME = 'agydeal-v2.3.1';
-const ASSETS_TO_CACHE = [
+const APP_VERSION = '3.0.0';
+const CACHE_NAME = `jdw-${APP_VERSION}`;
+const MAX_RUNTIME_ENTRIES = 40;
+const SHELL = [
   './',
   './index.html',
-  './style.css',
-  './style.css?v=2.3.1',
-  './app.js',
-  './app.js?v=2.3.1',
+  `./style.css?v=${APP_VERSION}`,
+  `./logic.js?v=${APP_VERSION}`,
+  `./app.js?v=${APP_VERSION}`,
   './manifest.json',
   './icons/icon-192.svg',
-  './icons/icon-512.svg'
+  './assets/images/placeholder.svg'
 ];
 
 self.addEventListener('install', (event) => {
-  self.skipWaiting();
-  event.waitUntil(
-    caches.open(CACHE_NAME).then((cache) => {
-      console.log('[SW] Pre-caching static assets (v2.3.1, skipping deals.json)');
-      return cache.addAll(ASSETS_TO_CACHE);
-    })
-  );
+  event.waitUntil(caches.open(CACHE_NAME).then((cache) => cache.addAll(SHELL)).then(() => self.skipWaiting()));
 });
 
 self.addEventListener('activate', (event) => {
   event.waitUntil(
-    caches.keys().then((cacheNames) => {
-      return Promise.all(
-        cacheNames.map((cache) => {
-          if (cache !== CACHE_NAME) {
-            console.log('[SW] Clearing old cache:', cache);
-            return caches.delete(cache);
-          }
-        })
-      );
-    }).then(() => self.clients.claim())
+    caches.keys()
+      .then((names) => Promise.all(names.filter((name) => name !== CACHE_NAME).map((name) => caches.delete(name))))
+      .then(() => self.clients.claim())
   );
 });
 
-self.addEventListener('message', (event) => {
-  if (event.data && event.data.type === 'SKIP_WAITING') {
-    self.skipWaiting();
+async function trimCache(cache) {
+  const keys = await cache.keys();
+  const shellUrls = new Set(SHELL.map((path) => new URL(path, self.registration.scope).href));
+  const removable = keys.filter((request) => !shellUrls.has(request.url));
+  const excess = removable.length - MAX_RUNTIME_ENTRIES;
+  await Promise.all(removable.slice(0, Math.max(0, excess)).map((request) => cache.delete(request)));
+}
+
+async function networkFirstFeed(request) {
+  const cache = await caches.open(CACHE_NAME);
+  const key = new URL(request.url);
+  key.search = '';
+  try {
+    const response = await fetch(request, { cache: 'no-store' });
+    if (response.ok) await cache.put(key.href, response.clone());
+    return response;
+  } catch (error) {
+    const cached = await cache.match(key.href);
+    if (cached) return cached;
+    throw error;
   }
-});
+}
+
+async function cacheFirstSameOrigin(request) {
+  const cache = await caches.open(CACHE_NAME);
+  const cached = await cache.match(request);
+  if (cached) return cached;
+  const response = await fetch(request);
+  if (response.ok && response.type === 'basic') {
+    await cache.put(request, response.clone());
+    await trimCache(cache);
+  }
+  return response;
+}
 
 self.addEventListener('fetch', (event) => {
   const url = new URL(event.request.url);
-
-  if (url.pathname.endsWith('deals.json')) {
-    event.respondWith(
-      fetch(new Request(event.request.url, {
-        method: event.request.method,
-        headers: event.request.headers,
-        cache: 'no-store'
-      }))
-        .then((response) => {
-          if (response && response.status === 200) {
-            const copy = response.clone();
-            caches.open(CACHE_NAME).then((cache) => cache.put(event.request, copy));
-          }
-          return response;
-        })
-        .catch(() => caches.match(event.request))
-    );
+  if (event.request.method !== 'GET' || url.origin !== self.location.origin) return;
+  if (url.pathname.endsWith('/data/deals.json') || url.pathname.endsWith('/data/finished_auctions.json')) {
+    event.respondWith(networkFirstFeed(event.request));
     return;
   }
-
-  event.respondWith(
-    caches.match(event.request).then((cachedResponse) => {
-      const fetchPromise = fetch(event.request)
-        .then((networkResponse) => {
-          if (networkResponse && networkResponse.status === 200) {
-            caches.open(CACHE_NAME).then((cache) => cache.put(event.request, networkResponse.clone()));
-          }
-          return networkResponse;
-        })
-        .catch(() => {
-          return cachedResponse;
-        });
-
-      return cachedResponse || fetchPromise;
-    })
-  );
+  event.respondWith(cacheFirstSameOrigin(event.request));
 });

@@ -218,12 +218,16 @@ class HistoryTracker:
                 and not is_error and not is_404 and not is_excluded and not is_trading and not is_genuine_sold
             )
 
-            price_jpy = float(deal.get("price_jpy", 0))
-            price_pln = float(deal.get("price_pln_raw", round(price_jpy * rate_jpy, 2)))
-            landed_pln = float(deal.get("landed_cost_pln", 0))
-            est_pl = float(deal.get("est_pl_value", 0))
-            margin_pln = float(deal.get("est_margin_pln", round(est_pl - landed_pln, 2)))
-            roi_pct = float(deal.get("roi_percent", 0))
+            observed_price = deal.get("price_jpy")
+            known_price = items_dict.get(deal_id, {}).get("current_price_jpy")
+            if observed_price is None and known_price is None:
+                continue
+            price_jpy = float(observed_price if observed_price is not None else known_price)
+            price_pln = round(price_jpy * rate_jpy, 2)
+            landed_pln = float(deal.get("landed_cost_pln") or 0)
+            est_pl = float(deal.get("est_pl_value") or 0)
+            margin_pln = float(deal.get("est_margin_pln") or 0)
+            roi_pct = float(deal.get("roi_percent") or 0)
 
             if deal_id in items_dict:
                 existing = items_dict[deal_id]
@@ -267,7 +271,6 @@ class HistoryTracker:
                             "est_pl_value": est_pl,
                             "potential_arbitrage_pln": margin_pln,
                             "hypothetical_margin_pln": margin_pln,
-                            "realized_margin_pln": margin_pln,
                             "roi_percent": roi_pct,
                             "status": status,
                             "first_seen": existing.get("first_seen", timestamp),
@@ -337,8 +340,8 @@ class HistoryTracker:
                 items_dict[deal_id] = item_record
 
                 if is_genuine_sold and deal_id not in sales_log_ids:
-                    days_on_market = 1.0
-                    speed_tier = self._get_speed_tier(days_on_market)
+                    days_on_market = None
+                    speed_tier = "Nieznana (pierwsza obserwacja po sprzedaży)"
                     sales_entry = {
                         "id": deal_id,
                         "model": deal.get("model", ""),
@@ -352,7 +355,6 @@ class HistoryTracker:
                         "est_pl_value": est_pl,
                         "potential_arbitrage_pln": margin_pln,
                         "hypothetical_margin_pln": margin_pln,
-                        "realized_margin_pln": margin_pln,
                         "roi_percent": roi_pct,
                         "status": status,
                         "first_seen": timestamp,
@@ -398,133 +400,3 @@ class HistoryTracker:
             return "📦 Standardowa (7–14 dni)"
         else:
             return "🐢 Wolna (14+ dni)"
-
-    def get_analytics(self) -> Dict[str, Any]:
-        """Calculates rich market sales metrics, velocity per category, and sweet spots."""
-        sales = self.data.get("sales_log", [])
-        items = self.data.get("items", {})
-
-        total_tracked = len(items)
-        total_sales = len(sales)
-        active_count = sum(1 for it in items.values() if it.get("is_active"))
-
-        if not sales:
-            return {
-                "total_tracked": total_tracked,
-                "total_active": active_count,
-                "total_sales": 0,
-                "avg_price_jpy": 0.0,
-                "avg_price_pln": 0.0,
-                "avg_landed_pln": 0.0,
-                "avg_margin_pln": 0.0,
-                "avg_potential_arbitrage_pln": 0.0,
-                "avg_roi_pct": 0.0,
-                "total_potential_arbitrage_pln": 0.0,
-                "total_realized_margin_pln": 0.0,
-                "category_stats": {},
-                "fastest_categories": [],
-                "top_sales": [],
-                "sweet_spots": []
-            }
-
-        avg_price_jpy = round(sum(s.get("final_price_jpy", 0) for s in sales) / total_sales, 1)
-        avg_price_pln = round(sum(s.get("final_price_pln", 0) for s in sales) / total_sales, 2)
-        avg_landed = round(sum(s.get("landed_cost_pln", 0) for s in sales) / total_sales, 2)
-        avg_margin = round(sum(s.get("potential_arbitrage_pln", s.get("realized_margin_pln", 0)) for s in sales) / total_sales, 2)
-        avg_roi = round(sum(s.get("roi_percent", 0) for s in sales) / total_sales, 1)
-        total_potential = round(sum(s.get("potential_arbitrage_pln", s.get("realized_margin_pln", 0)) for s in sales), 2)
-
-        cat_map: Dict[str, List[Dict[str, Any]]] = {}
-        for s in sales:
-            cname = s.get("category_name", "Inne")
-            if cname not in cat_map:
-                cat_map[cname] = []
-            cat_map[cname].append(s)
-
-        cat_stats = []
-        for cname, s_list in cat_map.items():
-            cnt = len(s_list)
-            c_avg_jpy = round(sum(x.get("final_price_jpy", 0) for x in s_list) / cnt, 1)
-            c_avg_margin = round(sum(x.get("potential_arbitrage_pln", x.get("realized_margin_pln", 0)) for x in s_list) / cnt, 2)
-            c_avg_roi = round(sum(x.get("roi_percent", 0) for x in s_list) / cnt, 1)
-            c_avg_days = round(sum(x.get("days_on_market", 1.0) for x in s_list) / cnt, 1)
-
-            if c_avg_days <= 1.5:
-                speed_label = "🔥 Ekstremalny (< 24h)"
-            elif c_avg_days <= 4.0:
-                speed_label = "⚡ Wysoki (1–4 dni)"
-            else:
-                speed_label = "📦 Umiarkowany (5+ dni)"
-
-            cat_stats.append({
-                "category_name": cname,
-                "sales_count": cnt,
-                "avg_price_jpy": c_avg_jpy,
-                "avg_margin_pln": c_avg_margin,
-                "avg_roi_pct": c_avg_roi,
-                "avg_days_on_market": c_avg_days,
-                "speed_label": speed_label
-            })
-
-        cat_stats_sorted = sorted(cat_stats, key=lambda x: x["sales_count"], reverse=True)
-
-        top_sales = sorted(
-            sales,
-            key=lambda x: x.get("potential_arbitrage_pln", x.get("realized_margin_pln", 0)),
-            reverse=True
-        )[:10]
-
-        sweet_spots = [
-            {
-                "category": "Nintendo DS & 3DS",
-                "sweet_spot_jpy": "2,800 – 3,800 JPY",
-                "sweet_spot_pln": "~70 – 95 zł",
-                "closing_speed": "🔥 < 24h (Błyskawicznie)",
-                "insight": "Modele DS Lite i DSi w dobrym stanie poniżej 3,800 JPY wyprzedają się natychmiast na Mercari."
-            },
-            {
-                "category": "Aparaty Małpki 35mm Point & Shoot",
-                "sweet_spot_jpy": "1,500 – 2,500 JPY",
-                "sweet_spot_pln": "~37 – 62 zł",
-                "closing_speed": "🔥 < 24h (Błyskawicznie)",
-                "insight": "Kompakty Olympus, Canon i Minolta poniżej 2,500 JPY znikają z rynku w ciągu kilku godzin."
-            },
-            {
-                "category": "Obiektywy Manualne 50mm",
-                "sweet_spot_jpy": "1,800 – 3,200 JPY",
-                "sweet_spot_pln": "~45 – 80 zł",
-                "closing_speed": "⚡ 1–3 dni",
-                "insight": "Jasne stałki f/1.4 i f/1.8 z czystą optyką rotują w 24–72h do fotografów cyfrowych."
-            },
-            {
-                "category": "Hurtowe Pakiety Gier PSP UMD",
-                "sweet_spot_jpy": "2,500 – 4,500 JPY",
-                "sweet_spot_pln": "~62 – 112 zł",
-                "closing_speed": "⚡ 1–2 dni",
-                "insight": "Loty powyżej 15 płyt UMD dające koszt jednostkowy < 200 JPY/gra są natychmiast wykupywane."
-            },
-            {
-                "category": "PlayStation Vita (Kolory Aqua Blue / Red)",
-                "sweet_spot_jpy": "13,000 – 15,500 JPY",
-                "sweet_spot_pln": "~320 – 385 zł",
-                "closing_speed": "🚀 3–7 dni",
-                "insight": "Rzadkie kolory w stanie dobrym poniżej 16,000 JPY mają gwarantowany zbyt w Polsce z marżą +340 zł."
-            }
-        ]
-
-        return {
-            "total_tracked": total_tracked,
-            "total_active": active_count,
-            "total_sales": total_sales,
-            "avg_price_jpy": avg_price_jpy,
-            "avg_price_pln": avg_price_pln,
-            "avg_landed_pln": avg_landed,
-            "avg_margin_pln": avg_margin,
-            "avg_potential_arbitrage_pln": avg_margin,
-            "avg_roi_pct": avg_roi,
-            "total_potential_arbitrage_pln": total_potential,
-            "total_realized_margin_pln": total_potential,
-            "category_stats": cat_stats_sorted,
-            "top_sales": top_sales,
-            "sweet_spots": sweet_spots
-        }

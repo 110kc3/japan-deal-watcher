@@ -2,7 +2,6 @@
 
 import unittest
 from watcher.lot_vision_inspector import LotVisionInspector, RETRO_GAME_KNOWLEDGE_BASE, DANSHARI_KEYWORDS
-from watcher.mystery_lots_generator import MysteryLotsGenerator
 
 class TestLotVisionInspector(unittest.TestCase):
     def test_detect_danshari_keywords(self):
@@ -152,49 +151,6 @@ class TestLotVisionInspector(unittest.TestCase):
         self.assertIn("Break-Even", md)
         self.assertIn("Pokémon Emerald (GBA)", md)
         self.assertIn("210 zł", md)
-
-    def test_mystery_lots_generator(self):
-        sample_deals = [
-            {
-                "id": "danshari_test_001",
-                "platform": "Yahoo! Auctions Japan",
-                "category_id": "danshari_mystery_lots",
-                "category_name": "Pakiety Różności i Likwidacje Kolekcji",
-                "model": "【断捨離】DS 3DS ゲームソフト 50本まとめ売り",
-                "color": "Mix",
-                "price_jpy": 4500,
-                "est_pl_value": 650.0,
-                "allegro_archive_pln": 720.0,
-                "olx_haggled_pln": 590.0,
-                "battery_type": "none",
-                "image_url": "./assets/images/mystery_lot.svg",
-                "search_query_jp": "DS 3DS ソフト 断捨離 大量",
-                "photo_inspection": {
-                    "inspected": True,
-                    "total_items_spotted": 50,
-                    "lot_type_name": "Danshari",
-                    "battery_notes": "🟢 0% Li-Ion",
-                    "top_gems": [
-                        {"title": "Pokémon HeartGold", "est_pl_value": 240.0}
-                    ]
-                }
-            }
-        ]
-        timeline = {"days_remaining": 58, "start_date": "2026-11-07", "deadline": "2027-01-06"}
-        gen = MysteryLotsGenerator(
-            raw_deals=sample_deals,
-            timeline_status=timeline,
-            rate=0.024802,
-            is_live_rate=True
-        )
-        md = gen.generate()
-
-        self.assertIn("# 📦 Pakiety Różności, Danshari i Skarby w Kartonach", md)
-        self.assertIn("Pokémon HeartGold", md)
-        self.assertIn("0% Li-Ion", md)
-        self.assertIn("Snajper ZenMarket", md)
-        self.assertIn("closedsearch", md)
-        self.assertIn("aucfan.com", md)
 
     def test_psp_wholesale_lot_inspection(self):
         """Verifies hardware bulk inspector correctly parses >=3 PSP bundles and recommends Dry Shipping."""

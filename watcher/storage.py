@@ -96,3 +96,19 @@ def read_json_safe(
         if callable(default):
             return default()
         return default
+
+
+def atomic_write_text(filepath: Union[Path, str], text: str) -> Path:
+    path = Path(filepath).resolve()
+    path.parent.mkdir(parents=True, exist_ok=True)
+    temp_file = path.parent / f".{path.name}.tmp.{os.getpid()}_{int(time.time() * 1000)}"
+    try:
+        with open(temp_file, "w", encoding="utf-8") as f:
+            f.write(text)
+            f.flush()
+            os.fsync(f.fileno())
+        os.replace(temp_file, path)
+        return path
+    finally:
+        if temp_file.exists():
+            temp_file.unlink()

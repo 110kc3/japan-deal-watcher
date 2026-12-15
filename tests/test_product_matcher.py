@@ -1,129 +1,100 @@
-"""Unit tests for ProductMatcher and regression tests for F01 mismatch cases."""
-
 import unittest
-from watcher.product_matcher import ProductMatcher, ProductMatchResult
+
+from watcher.product_matcher import MATCH, MISMATCH, UNCERTAIN, ProductMatcher
 
 
-class TestProductMatcher(unittest.TestCase):
-    """Verifies that the 5 documented F01 mismatches and other misleading listings are rejected."""
+def verdict(model, category_id, seller_title):
+    return ProductMatcher.verify_deal({"model": model, "category_id": category_id}, {"seller_title": seller_title})
 
-    def test_f01_m50999156610_ps4_games_rejected_as_console(self):
-        target = {
-            "id": "m50999156610",
-            "model": "PlayStation 4 Metal Gear Solid V Limited Edition (Boxed)",
-            "category_id": "high_margin_curated_consoles"
-        }
-        listing = {
-            "id": "m50999156610",
-            "title": "[まとめ売り] PS4 メタルギアソリッドV 2本セット",
-            "category_id": "high_margin_curated_consoles"
-        }
-        res = ProductMatcher.verify_deal(target, listing)
-        self.assertFalse(res.is_match, "PS4 software bundle must not match PS4 limited console")
-        self.assertIn("gier", res.reason.lower())
 
-    def test_f01_m21968455105_mju_zoom_rejected_as_mju2_prime(self):
-        target = {
-            "id": "m21968455105",
-            "model": "Olympus [mju:]-II (μ-II 35mm f/2.8 Prime - Czarny Weatherproof)",
-            "category_id": "film_cameras_point_shoot"
-        }
-        listing = {
-            "id": "m21968455105",
-            "title": "オリンパス ミュー(mju:)ZOOM PANORAMA",
-            "category_id": "film_cameras_point_shoot"
-        }
-        res = ProductMatcher.verify_deal(target, listing)
-        self.assertFalse(res.is_match, "Mju Zoom must not match rare Mju-II 35mm f/2.8 Prime")
-        self.assertIn("zoom", res.reason.lower())
+KNOWN_MISMATCHES = [
+    ("m50999156610", "PlayStation 4 Metal Gear Solid V Limited Edition (Boxed)", "high_margin_curated_consoles",
+     "[まとめ売り] PS4 メタルギアソリッドV 2本セット"),
+    ("m21968455105", "Olympus [mju:]-II (μ-II 35mm f/2.8 Prime - Czarny)", "film_cameras_point_shoot",
+     "オリンパス　ミュー(mju:)ZOOM PANORAMA"),
+    ("m63811160268", "Nintendo DS Lite Pokémon Dialga & Palkia Edition", "nintendo_ds_handhelds",
+     "Nintendo DS Liteシリコンカバー ディアルガ　パルキア　ダークライ"),
+    ("m35606738599", "PSP-2000 Mint Green", "psp_handheld", "22.0　ASICS　SUKU2 (スクスク) 　TOPSPEED MINI"),
+    ("m88450883898", "Game Boy Advance SP (AGS-001) Komplet", "gameboy_advance_retro",
+     "ゲームボーイアドバンスSP 外箱 取扱説明書 オニキスブラック"),
+    ("m62431207953", "Nintendo GameCube DOL-001 Spice Orange", "high_margin_curated_consoles",
+     "ゲームキューブ コントローラー オレンジ"),
+    ("m15645134061", "SMC Pentax-M 50mm f/2 (K-mount)", "analog_lenses",
+     "Takumar 49mm用 レンズフード・被せキャップ・リアキャップ　セット"),
+    ("m10006553647", "Game Boy Color Pokémon Center 3rd Anniversary", "gameboy_advance_retro",
+     "Nintendo Switchソフト『ポケモンファイアレッド』特別版"),
+]
 
-    def test_f01_m63811160268_ds_lite_silicone_cover_rejected(self):
-        target = {
-            "id": "m63811160268",
-            "model": "Nintendo DS Lite Pokémon Dialga & Palkia Edition",
-            "category_id": "nintendo_ds_handhelds"
-        }
-        listing = {
-            "id": "m63811160268",
-            "title": "Nintendo DS Liteシリコンカバー ディアルガ パルキア ダークライ",
-            "category_id": "nintendo_ds_handhelds"
-        }
-        res = ProductMatcher.verify_deal(target, listing)
-        self.assertFalse(res.is_match, "Silicone cover must not match DS Lite console")
-        self.assertIn("pokrowiec", res.reason.lower())
+GENUINE_LISTINGS = [
+    ("Nintendo DS Lite", "nintendo_ds_handhelds", "ニンテンドーDS Lite 本体 箱 説明書付き クリスタルホワイト"),
+    ("Nintendo 3DS LL (XL - Old)", "nintendo_3ds_handhelds", "【液晶美品】任天堂 Nintendo 3DS LL 本体 レッド×ブラック"),
+    ("PCH-2000 Slim", "ps_vita", "SONY PS Vita PCH-2000 本体 ライトブルー/ホワイト"),
+    ("PSP-2000 Ceramic White", "psp_handheld", "SONY PSP-2000 セラミックホワイト 本体 ACアダプター 16GB付"),
+    ("Canon FD 50mm f/1.8 S.C.", "analog_lenses", "Canon FTb QL シルバー FD 50mm F1.8 S.C. 動作品"),
+    ("Pentax Espio 738 (38-70mm SMC Pentax)", "film_cameras_point_shoot", "PENTAX ESPIO 738 フィルムカメラ ケース付き"),
+    ("DualSense Astro Bot Limited Edition", "ps5_limited_controllers", "DualSense ASTRO BOT リミテッドエディション"),
+    ("Game Boy Color CGB-001", "gameboy_advance_retro", "任天堂 ゲームボーイカラー クリアパープル 本体　ソフト付き"),
+]
 
-    def test_f01_m35606738599_asics_shoes_rejected_as_psp(self):
-        target = {
-            "id": "m35606738599",
-            "model": "PSP-2000 Mint Green",
-            "category_id": "psp_handheld"
-        }
-        listing = {
-            "id": "m35606738599",
-            "title": "22.0 ASICS SUKU2 (スクスク) TOPSPEED MINI",
-            "category_id": "psp_handheld"
-        }
-        res = ProductMatcher.verify_deal(target, listing)
-        self.assertFalse(res.is_match, "Shoes must not match PSP console")
-        self.assertIn("obuwniczy", res.reason.lower())
 
-    def test_f01_m88450883898_outer_box_and_manual_rejected(self):
-        target = {
-            "id": "m88450883898",
-            "model": "Game Boy Advance SP (AGS-001) Komplet",
-            "category_id": "gameboy_advance_retro"
-        }
-        listing = {
-            "id": "m88450883898",
-            "title": "ゲームボーイアドバンスSP 外箱 取扱説明書 オニキスブラック",
-            "category_id": "gameboy_advance_retro"
-        }
-        res = ProductMatcher.verify_deal(target, listing)
-        self.assertFalse(res.is_match, "Box and manual without console must not match GBA SP console")
-        self.assertTrue("pudełko" in res.reason.lower() or "instrukcj" in res.reason.lower() or "brak konsoli" in res.reason.lower())
+class KnownMismatchTests(unittest.TestCase):
+    def test_every_documented_mismatch_is_rejected(self):
+        for listing_id, model, category_id, title in KNOWN_MISMATCHES:
+            with self.subTest(listing_id=listing_id):
+                result = verdict(model, category_id, title)
+                self.assertEqual(result.status, MISMATCH, result.reason)
 
-    def test_valid_console_matches_successfully(self):
-        target = {
-            "id": "m1122334455",
-            "model": "Nintendo 3DS",
-            "category_id": "nintendo_3ds_handhelds"
-        }
-        listing = {
-            "id": "m1122334455",
-            "title": "ニンテンドー3DS コスモブラック 本体 充電器付き 完動品",
-            "category_id": "nintendo_3ds_handhelds"
-        }
-        res = ProductMatcher.verify_deal(target, listing)
-        self.assertTrue(res.is_match)
+    def test_genuine_listings_are_not_rejected(self):
+        for model, category_id, title in GENUINE_LISTINGS:
+            with self.subTest(title=title):
+                self.assertEqual(verdict(model, category_id, title).status, MATCH)
 
-    def test_valid_prime_lens_matches_successfully(self):
-        target = {
-            "id": "m9988776655",
-            "model": "Olympus [mju:]-II (μ-II 35mm f/2.8 Prime - Czarny Weatherproof)",
-            "category_id": "film_cameras_point_shoot"
-        }
-        listing = {
-            "id": "m9988776655",
-            "title": "OLYMPUS μ [mju:]-II 35mm F2.8 単焦点 ブラック 動作確認済み",
-            "category_id": "film_cameras_point_shoot"
-        }
-        res = ProductMatcher.verify_deal(target, listing)
-        self.assertTrue(res.is_match)
 
-    def test_pc35af_m_motorized_rejected_when_manual_desired(self):
-        target = {
-            "id": "m4455667788",
-            "model": "Pentax PC35AF (Manual Thumbwheel 35mm f/2.8)",
-            "category_id": "film_cameras_point_shoot"
-        }
-        listing = {
-            "id": "m4455667788",
-            "title": "PENTAX PC35AF-M オートフォーカス フィルムカメラ",
-            "category_id": "film_cameras_point_shoot"
-        }
-        res = ProductMatcher.verify_deal(target, listing)
-        self.assertFalse(res.is_match)
-        self.assertIn("pc35af-m", res.reason.lower())
+class VariantTests(unittest.TestCase):
+    def test_switch_variants_do_not_substitute_for_each_other(self):
+        self.assertEqual(verdict("Nintendo Switch Lite", "nintendo_switch_lite", "Nintendo Switch 本体 有機ELモデル").status, MISMATCH)
+        self.assertEqual(verdict("Nintendo Switch", "nintendo_switch", "Nintendo Switch Lite 本体 ターコイズ").status, MISMATCH)
+        self.assertEqual(verdict("Nintendo Switch", "nintendo_switch", "Nintendo Switch 2 本体").status, MISMATCH)
+        self.assertEqual(verdict("Nintendo Switch", "nintendo_switch", "Nintendo Switch ジョイコン ネオンブルー").status, MISMATCH)
+
+    def test_new_3ds_is_not_an_old_3ds(self):
+        self.assertEqual(verdict("Nintendo 3DS LL (XL - Old)", "nintendo_3ds_handhelds", "Newニンテンドー3DS LL 本体").status, MISMATCH)
+
+    def test_different_model_code_is_rejected(self):
+        self.assertEqual(verdict("PCH-2000 Slim", "ps_vita", "PSヴィータ PCH-1000 ブラック").status, MISMATCH)
+        self.assertEqual(verdict("Olympus AF-10 Twin", "film_cameras_point_shoot", "OLYMPUS AF-1 TWIN QUARTZ DATE").status, MISMATCH)
+
+    def test_motorised_pc35af_is_rejected(self):
+        self.assertEqual(verdict("Pentax PC35AF (manual)", "film_cameras_point_shoot", "PENTAX PC35AF-M SE DATE 本体").status, MISMATCH)
+
+    def test_dsi_is_not_a_ds_lite(self):
+        self.assertEqual(verdict("Nintendo DS Lite", "nintendo_ds_handhelds", "ニンテンドーDSi 本体 ホワイト").status, MISMATCH)
+
+
+class UncertainTests(unittest.TestCase):
+    def test_missing_seller_title_is_uncertain(self):
+        result = ProductMatcher.verify_deal({"model": "Nintendo DS Lite", "category_id": "nintendo_ds_handhelds"}, {})
+        self.assertEqual(result.status, UNCERTAIN)
+
+    def test_target_model_is_never_used_as_the_title(self):
+        result = ProductMatcher.verify_deal(
+            {"model": "Nintendo DS Lite", "category_id": "nintendo_ds_handhelds"},
+            {"model": "Nintendo DS Lite", "title": "Nintendo DS Lite"},
+        )
+        self.assertEqual(result.status, UNCERTAIN)
+
+    def test_lot_with_different_unit_count_is_uncertain(self):
+        result = verdict("Pakiet Gier PSP UMD (15 sztuk)", "retro_games_mix", "PSP ソフト 7本セット まとめ売り")
+        self.assertEqual(result.status, UNCERTAIN)
+
+    def test_camera_case_listing_needs_checking(self):
+        result = verdict("Fuji Cardia Travel Mini Dual-P", "film_cameras_point_shoot", "FUJI CARDIA Travel mini DUAL-P カメラケース")
+        self.assertEqual(result.status, UNCERTAIN)
+
+    def test_game_titled_like_a_controller_is_rejected(self):
+        result = verdict("DualSense God of War Ragnarök Limited Edition", "ps5_limited_controllers",
+                         "中古 PS5 ゴッド・オブ・ウォー ラグナロク スタンダードエディション")
+        self.assertEqual(result.status, MISMATCH)
 
 
 if __name__ == "__main__":

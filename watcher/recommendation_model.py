@@ -143,15 +143,18 @@ class RecommendationModel:
         sale_price_pln: float,
         landed_cost_pln: float,
         channel: SellingChannel = SellingChannel.ALLEGRO_LOKALNIE,
-        is_electronics: bool = True
+        is_electronics: bool = True,
+        assumptions: Optional[Dict[str, float]] = None
     ) -> Dict[str, ScenarioResult]:
         """Calculates Base, Downside (-15% sale, +10% cost), and Upside (+10% sale) scenarios."""
+        assumptions = assumptions or {}
         base = cls.evaluate_scenario(
             sale_price_pln=sale_price_pln,
             landed_cost_pln=landed_cost_pln,
             channel=channel,
             is_electronics=is_electronics,
-            scenario_name="Base"
+            scenario_name="Base",
+            **assumptions
         )
         downside = cls.evaluate_scenario(
             sale_price_pln=sale_price_pln,
@@ -160,7 +163,8 @@ class RecommendationModel:
             is_electronics=is_electronics,
             scenario_multiplier_sale=0.85,
             scenario_multiplier_cost=1.10,
-            scenario_name="Downside (-15% sale / +10% cost)"
+            scenario_name="Downside (-15% sale / +10% cost)",
+            **assumptions
         )
         upside = cls.evaluate_scenario(
             sale_price_pln=sale_price_pln,
@@ -169,7 +173,8 @@ class RecommendationModel:
             is_electronics=is_electronics,
             scenario_multiplier_sale=1.10,
             scenario_multiplier_cost=1.0,
-            scenario_name="Upside (+10% sale)"
+            scenario_name="Upside (+10% sale)",
+            **assumptions
         )
         return {
             "base": base,
@@ -192,7 +197,8 @@ class RecommendationModel:
         handling_hours: float = DEFAULT_HANDLING_HOURS,
         delivery_packing_pln: float = DEFAULT_DELIVERY_PACKING_PLN,
         return_allowance_rate: float = DEFAULT_RETURN_ALLOWANCE_RATE,
-        bid_increment_jpy: int = 100
+        bid_increment_jpy: int = 100,
+        max_bid_cap_jpy: Optional[int] = None
     ) -> Dict[str, Any]:
         """
         Solves for the maximum purchase bid in JPY that simultaneously satisfies:
@@ -209,8 +215,15 @@ class RecommendationModel:
                 "reason": "Nieprawidłowa wycena w Polsce lub kurs walutowy"
             }
 
-        low_jpy = 0
-        high_jpy = int((est_sale_pln / rate_jpy) * 1.5)
+        assumptions = {
+            "owner_hourly_rate": owner_hourly_rate,
+            "handling_hours": handling_hours,
+            "delivery_packing_pln": delivery_packing_pln,
+            "return_allowance_rate": return_allowance_rate,
+        }
+        high_jpy = int(est_sale_pln / rate_jpy)
+        if max_bid_cap_jpy is not None:
+            high_jpy = min(high_jpy, int(max_bid_cap_jpy))
         high_jpy = (high_jpy // bid_increment_jpy) * bid_increment_jpy
 
         best_bid = -1
@@ -226,7 +239,8 @@ class RecommendationModel:
             scenarios = cls.calculate_deal_scenarios(
                 sale_price_pln=est_sale_pln,
                 landed_cost_pln=landed["landed_cost_pln"],
-                channel=channel
+                channel=channel,
+                assumptions=assumptions
             )
             base = scenarios["base"]
             downside = scenarios["downside"]
@@ -247,7 +261,7 @@ class RecommendationModel:
             }
 
         landed_at_best = calculate_landed_cost(best_bid, category_id, rate_jpy, rate_eur, shipping_share_pln)
-        final_scenarios = cls.calculate_deal_scenarios(est_sale_pln, landed_at_best["landed_cost_pln"], channel)
+        final_scenarios = cls.calculate_deal_scenarios(est_sale_pln, landed_at_best["landed_cost_pln"], channel, assumptions=assumptions)
 
         return {
             "max_bid_jpy": best_bid,
@@ -259,49 +273,3 @@ class RecommendationModel:
             "downside_decision_contribution_pln": final_scenarios["downside"].decision_contribution_pln,
             "scenarios": {k: v.to_dict() for k, v in final_scenarios.items()}
         }
-
-    @classmethod
-    def determine_verdict(
-        cls,
-        deal: Dict[str, Any],
-        scenarios: Dict[str, ScenarioResult],
-        max_bid_info: Dict[str, Any]
-    ) -> Tuple[RecommendationVerdict, str]:
-        """
-        Determines the actionable recommendation verdict:
-        - Sprawdź i kup do limitu
-        - Do sprawdzenia
-        - Obserwuj
-        - Odrzucone
-        """
-        is_broken = deal.get("is_broken", False)
-        if is_broken:
-            return RecommendationVerdict.REJECTED, "Uszkodzony sprzęt / pułapka oferty"
-
-        if deal.get("product_match_rejected"):
-            return RecommendationVerdict.REJECTED, f"Niezgodność produktu: {deal.get('product_match_reason')}"
-
-        if not max_bid_info.get("is_feasible", False):
-            return RecommendationVerdict.REJECTED, max_bid_info.get("reason", "Brak opłacalnego limitu zakupu")
-
-        current_price_jpy = float(deal.get("price_jpy", 0))
-        max_bid_jpy = max_bid_info.get("max_bid_jpy", 0)
-
-        if current_price_jpy > max_bid_jpy:
-            return RecommendationVerdict.WATCH, f"Aktualna cena ({current_price_jpy:,} JPY) przekracza twardy limit snajpera ({max_bid_jpy:,} JPY)"
-
-        cond_type = deal.get("condition_type", "unknown")
-        if cond_type in ["unknown", "cosmetic_only"]:
-            return RecommendationVerdict.TO_VERIFY, "Stan techniczny niepotwierdzony – wymaga dokładnej weryfikacji opisu przed licytacją"
-
-        base = scenarios["base"]
-        downside = scenarios["downside"]
-
-        if (
-            base.decision_contribution_pln >= cls.MIN_DECISION_CONTRIBUTION_PLN
-            and base.cash_roi_pct >= cls.MIN_CASH_ROI_PCT
-            and downside.decision_contribution_pln >= 0.0
-        ):
-            return RecommendationVerdict.BUY_UP_TO_LIMIT, f"Spełnia wszystkie kryteria zakupu (wkład decyzyjny +{base.decision_contribution_pln:.0f} zł, ROI +{base.cash_roi_pct:.0f}%, twardy limit {max_bid_jpy:,} JPY)"
-
-        return RecommendationVerdict.TO_VERIFY, "Wskaźniki opłacalności poniżej progu rekomendacji – sprawdź szczegóły"

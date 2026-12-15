@@ -1,132 +1,53 @@
-"""Unit tests for FinishedAuctionsTracker."""
-
-import unittest
-import tempfile
 import json
+import tempfile
+import unittest
 from pathlib import Path
 
-from watcher.finished_auctions_tracker import FinishedAuctionsTracker, HISTORICAL_SEED_AUCTIONS
-from watcher.config import MAX_CAMERA_PRICE_PLN, MAX_LENS_PRICE_PLN
+from tests.fixtures import NOW
+from watcher.finished_auctions_tracker import FinishedAuctionsTracker
 
-class TestFinishedAuctionsTracker(unittest.TestCase):
-    """Test suite for FinishedAuctionsTracker."""
+OBSERVED_ENDED = {"id": "x100", "auction_id": "x100", "model": "PSP-2000", "price_jpy": 4200,
+                  "observed_at": "2026-12-14T09:00:00Z", "ends_at": "2026-12-14T10:00:00Z"}
 
+
+class FinishedAuctionsTests(unittest.TestCase):
     def setUp(self):
-        self.temp_dir = tempfile.TemporaryDirectory()
-        self.test_file = Path(self.temp_dir.name) / "test_finished_auctions.json"
+        self.directory = tempfile.TemporaryDirectory()
+        self.path = Path(self.directory.name) / "finished.json"
 
     def tearDown(self):
-        self.temp_dir.cleanup()
+        self.directory.cleanup()
 
-    def test_initialization_with_seed_data(self):
-        """Tracker initializes with historical seed data if file is absent."""
-        tracker = FinishedAuctionsTracker(filepath=self.test_file)
-        auctions = tracker.get_all()
-        self.assertGreaterEqual(len(auctions), len(HISTORICAL_SEED_AUCTIONS))
-        self.assertTrue(self.test_file.exists())
+    def test_new_archive_starts_empty_without_seed_records(self):
+        self.assertEqual(FinishedAuctionsTracker(filepath=self.path).get_all(), [])
 
-        for a in auctions:
-            self.assertIn("potential_arbitrage_pln", a)
-            self.assertNotIn("realized_profit", a)
-            self.assertNotIn("realized_profit_pln", a)
+    def test_only_observed_and_ended_auctions_are_archived(self):
+        tracker = FinishedAuctionsTracker(filepath=self.path)
+        unobserved = dict(OBSERVED_ENDED, id="x101", auction_id="x101", observed_at=None)
+        running = dict(OBSERVED_ENDED, id="x102", auction_id="x102", ends_at="2026-12-16T10:00:00Z")
+        tracker.harvest([OBSERVED_ENDED, unobserved, running], NOW)
+        self.assertEqual([entry["id"] for entry in tracker.get_all()], ["x100"])
 
-    def test_record_new_finished_auction(self):
-        """Records a new finished auction and computes potential arbitrage, NOT fake realized margin."""
-        tracker = FinishedAuctionsTracker(filepath=self.test_file)
-        sample = {
-            "id": "t1234567890",
-            "auction_id": "t1234567890",
-            "model": "Nintendo New 3DS XL Metallic Blue",
-            "color": "Metallic Blue",
-            "category_id": "nintendo_3ds_handhelds",
-            "category_name": "Nintendo 3DS",
-            "price_jpy": 12000,
-            "est_pl_value": 750.0,
-            "battery_type": "li-ion",
-            "condition_grade": "A_MINT_BOX"
-        }
-        rec = tracker.record_auction(sample)
-        self.assertEqual(rec["auction_id"], "t1234567890")
+    def test_entry_keeps_source_end_time_and_has_no_profit(self):
+        tracker = FinishedAuctionsTracker(filepath=self.path)
+        tracker.harvest([OBSERVED_ENDED], NOW)
+        tracker.harvest([OBSERVED_ENDED], NOW)
+        entries = tracker.get_all()
+        self.assertEqual(len(entries), 1)
+        self.assertEqual(entries[0]["ended_at"], "2026-12-14T10:00:00Z")
+        self.assertEqual(entries[0]["last_observed_price_jpy"], 4200)
+        self.assertFalse(any("margin" in key or "profit" in key or "arbitrage" in key for key in entries[0]))
 
-        self.assertIn("potential_arbitrage_pln", rec)
-        self.assertIn("hypothetical_margin_pln", rec)
-        self.assertGreater(rec["potential_arbitrage_pln"], 0)
-        self.assertIn("landed_cost_pln", rec)
+    def test_legacy_records_without_observation_are_dropped(self):
+        self.path.write_text(json.dumps([{"id": "j1", "final_price_jpy": 1000, "potential_arbitrage_pln": 300}]), encoding="utf-8")
+        self.assertEqual(FinishedAuctionsTracker(filepath=self.path).get_all(), [])
 
-        self.assertNotIn("realized_profit", rec)
-        self.assertNotIn("realized_profit_pln", rec)
+    def test_corrupt_archive_is_quarantined_not_replaced_with_seeds(self):
+        self.path.write_text("{broken", encoding="utf-8")
+        tracker = FinishedAuctionsTracker(filepath=self.path)
+        self.assertEqual(tracker.get_all(), [])
+        self.assertTrue(any(p.name.startswith("finished.json.corrupt") for p in Path(self.directory.name).iterdir()))
 
-        all_items = tracker.get_all()
-        found = [x for x in all_items if x.get("id") == "t1234567890"]
-        self.assertEqual(len(found), 1)
-
-    def test_camera_price_cap_compliance(self):
-        """Verifies that seed cameras and lenses strictly obey the <= 100 PLN rule."""
-        tracker = FinishedAuctionsTracker(filepath=self.test_file)
-        auctions = tracker.get_all()
-        for a in auctions:
-            cat = a.get("category_id", "")
-            if cat == "film_cameras_point_shoot":
-                self.assertLessEqual(
-                    a.get("final_price_pln", 0),
-                    MAX_CAMERA_PRICE_PLN,
-                    f"Aparat {a.get('model')} przekracza 100 zł!"
-                )
-            if cat == "analog_lenses":
-                self.assertLessEqual(
-                    a.get("final_price_pln", 0),
-                    MAX_LENS_PRICE_PLN,
-                    f"Obiektyw {a.get('model')} przekracza 100 zł!"
-                )
-
-    def test_harvest_from_active(self):
-        """Harvests expired auctions from an active list."""
-        tracker = FinishedAuctionsTracker(filepath=self.test_file)
-        active = [
-            {
-                "id": "act001",
-                "auction_id": "act001",
-                "model": "Sony PSP-2000 Mint",
-                "time_remaining_minutes": 0,
-                "is_ended": True,
-                "price_jpy": 5000,
-                "est_pl_value": 350.0
-            },
-            {
-                "id": "act002",
-                "auction_id": "act002",
-                "model": "Sony PSP-3000 Active",
-                "time_remaining_minutes": 180,
-                "is_ended": False,
-                "price_jpy": 6000,
-                "est_pl_value": 400.0
-            }
-        ]
-        harvested = tracker.harvest_from_active(active)
-        self.assertEqual(len(harvested), 1)
-        self.assertEqual(harvested[0]["id"], "act001")
-        self.assertIn("potential_arbitrage_pln", harvested[0])
-
-    def test_sync_to_target_file(self):
-        """Authoritative archive synchronizes consistently to an external target."""
-        tracker = FinishedAuctionsTracker(filepath=self.test_file)
-        sync_target = Path(self.temp_dir.name) / "docs_finished_auctions.json"
-        tracker.sync_to(sync_target)
-
-        self.assertTrue(sync_target.exists())
-        with open(sync_target, "r", encoding="utf-8") as f:
-            synced_data = json.load(f)
-
-        self.assertEqual(len(synced_data), len(tracker.get_all()))
-
-    def test_get_stats_potential_arbitrage(self):
-        """Verifies aggregate statistics compute potential arbitrage."""
-        tracker = FinishedAuctionsTracker(filepath=self.test_file)
-        stats = tracker.get_stats()
-        self.assertIn("avg_potential_arbitrage_pln", stats)
-        self.assertIn("total_potential_arbitrage_pln", stats)
-        self.assertGreater(stats["total_finished"], 0)
-        self.assertGreater(stats["avg_potential_arbitrage_pln"], 0)
 
 if __name__ == "__main__":
     unittest.main()
