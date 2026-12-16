@@ -1,6 +1,6 @@
 # Japan Deal Watcher – aktualne okazje
 
-Wygenerowano 2026-12-15T16:34:55Z · 100 JPY ≈ 2.56 zł (kurs NBP) · [aplikacja](https://110kc3.github.io/japan-deal-watcher/) · [model decyzji](../guide/decision-model.md)
+Wygenerowano 2026-12-16T07:56:11Z · 100 JPY ≈ 2.56 zł (kurs NBP) · [aplikacja](https://110kc3.github.io/japan-deal-watcher/) · [model decyzji](../guide/decision-model.md)
 
 ## Do sprawdzenia lub zakupu (maks. 5)
 
@@ -14,7 +14,7 @@ Wkład = zysk po kosztach sprzedaży, zwrotach i wycenie Twojego czasu. Bez potw
 ## Stan danych
 
 - Sprawdzone oferty: 172 · widoczne: 8 · odrzucone: 164
-- Mercari: 99 z 99 sprawdzonych, 18 dostępnych, 0 błędów; ostatnia obserwacja 2026-12-15T16:35:30Z
+- Mercari: 99 z 99 sprawdzonych, 18 dostępnych, 0 błędów; ostatnia obserwacja 2026-12-16T07:56:53Z
 - Yahoo: 73 rekordów, 0 trwających, ostatnia obserwacja brak
 - Profil sprzedaży: niepotwierdzony (założenia domyślne)
 - Odrzucone dostępne oferty Mercari (inny produkt, cena ponad limit, uszkodzenia): 10
