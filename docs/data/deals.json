@@ -2,7 +2,7 @@
   "meta": {
     "schema_version": 3,
     "app_version": "3.0.0",
-    "generated_at": "2026-12-17T00:49:52Z",
+    "generated_at": "2026-12-17T06:59:32Z",
     "exchange_rates": {
       "rate_jpy": 0.025712,
       "rate_eur": 4.4677,
@@ -149,7 +149,7 @@
         "observed": 99,
         "fetch_errors": 0,
         "available": 19,
-        "last_observed_at": "2026-12-17T00:50:27Z"
+        "last_observed_at": "2026-12-17T07:00:11Z"
       },
       "yahoo": {
         "records": 73,
@@ -281,7 +281,7 @@
       "price_pln_raw": 38.05,
       "buy_now_price_jpy": null,
       "ends_at": null,
-      "observed_at": "2026-12-17T00:50:24Z",
+      "observed_at": "2026-12-17T07:00:07Z",
       "landed_cost_pln": 123.41,
       "est_pl_value": 420.0,
       "est_margin_pln": 210.01,
@@ -304,7 +304,7 @@
           ]
         },
         "availability": "available",
-        "observed_at": "2026-12-17T00:50:24Z",
+        "observed_at": "2026-12-17T07:00:07Z",
         "age_minutes_at_export": 0,
         "valuation": {
           "evidence": "estimate",
@@ -402,7 +402,7 @@
       "price_pln_raw": 97.11,
       "buy_now_price_jpy": null,
       "ends_at": null,
-      "observed_at": "2026-12-17T00:50:25Z",
+      "observed_at": "2026-12-17T07:00:09Z",
       "landed_cost_pln": 204.45,
       "est_pl_value": 490.0,
       "est_margin_pln": 192.04,
@@ -426,7 +426,7 @@
           ]
         },
         "availability": "available",
-        "observed_at": "2026-12-17T00:50:25Z",
+        "observed_at": "2026-12-17T07:00:09Z",
         "age_minutes_at_export": 0,
         "valuation": {
           "evidence": "estimate",
@@ -524,7 +524,7 @@
       "price_pln_raw": 59.14,
       "buy_now_price_jpy": null,
       "ends_at": null,
-      "observed_at": "2026-12-17T00:50:22Z",
+      "observed_at": "2026-12-17T07:00:06Z",
       "landed_cost_pln": 150.09,
       "est_pl_value": 280.0,
       "est_margin_pln": 57.19,
@@ -550,7 +550,7 @@
           ]
         },
         "availability": "available",
-        "observed_at": "2026-12-17T00:50:22Z",
+        "observed_at": "2026-12-17T07:00:06Z",
         "age_minutes_at_export": 0,
         "valuation": {
           "evidence": "estimate",
@@ -648,7 +648,7 @@
       "price_pln_raw": 89.99,
       "buy_now_price_jpy": null,
       "ends_at": null,
-      "observed_at": "2026-12-17T00:50:15Z",
+      "observed_at": "2026-12-17T06:59:58Z",
       "landed_cost_pln": 182.79,
       "est_pl_value": 220.0,
       "est_margin_pln": -29.57,
@@ -672,7 +672,7 @@
           ]
         },
         "availability": "available",
-        "observed_at": "2026-12-17T00:50:15Z",
+        "observed_at": "2026-12-17T06:59:58Z",
         "age_minutes_at_export": 0,
         "valuation": {
           "evidence": "estimate",
@@ -770,7 +770,7 @@
       "price_pln_raw": 221.12,
       "buy_now_price_jpy": null,
       "ends_at": null,
-      "observed_at": "2026-12-17T00:50:09Z",
+      "observed_at": "2026-12-17T06:59:51Z",
       "landed_cost_pln": 354.99,
       "est_pl_value": 310.0,
       "est_margin_pln": -120.68,
@@ -793,7 +793,7 @@
           ]
         },
         "availability": "available",
-        "observed_at": "2026-12-17T00:50:09Z",
+        "observed_at": "2026-12-17T06:59:51Z",
         "age_minutes_at_export": 0,
         "valuation": {
           "evidence": "estimate",
@@ -891,7 +891,7 @@
       "price_pln_raw": 282.83,
       "buy_now_price_jpy": null,
       "ends_at": null,
-      "observed_at": "2026-12-17T00:50:25Z",
+      "observed_at": "2026-12-17T07:00:09Z",
       "landed_cost_pln": 439.39,
       "est_pl_value": 320.0,
       "est_margin_pln": -196.07,
@@ -916,7 +916,7 @@
           ]
         },
         "availability": "available",
-        "observed_at": "2026-12-17T00:50:25Z",
+        "observed_at": "2026-12-17T07:00:09Z",
         "age_minutes_at_export": 0,
         "valuation": {
           "evidence": "estimate",
@@ -1014,7 +1014,7 @@
       "price_pln_raw": 463.84,
       "buy_now_price_jpy": null,
       "ends_at": null,
-      "observed_at": "2026-12-17T00:50:24Z",
+      "observed_at": "2026-12-17T07:00:08Z",
       "landed_cost_pln": 668.36,
       "est_pl_value": 380.0,
       "est_margin_pln": -370.98,
@@ -1039,7 +1039,7 @@
           ]
         },
         "availability": "available",
-        "observed_at": "2026-12-17T00:50:24Z",
+        "observed_at": "2026-12-17T07:00:08Z",
         "age_minutes_at_export": 0,
         "valuation": {
           "evidence": "estimate",
@@ -1133,21 +1133,21 @@
       "est_weight_g": 280,
       "condition_type": "cosmetic_only",
       "condition_badge": "⚠️ Tylko Stan Wizualny (Brak Testu)",
-      "price_jpy": 53500,
-      "price_pln_raw": 1375.59,
+      "price_jpy": 53000,
+      "price_pln_raw": 1362.74,
       "buy_now_price_jpy": null,
       "ends_at": null,
-      "observed_at": "2026-12-17T00:50:00Z",
-      "landed_cost_pln": 1815.4,
+      "observed_at": "2026-12-17T06:59:40Z",
+      "landed_cost_pln": 1799.15,
       "est_pl_value": 380.0,
-      "est_margin_pln": -1518.02,
-      "downside_margin_pln": -1750.92,
+      "est_margin_pln": -1501.77,
+      "downside_margin_pln": -1733.04,
       "decision": {
         "verdict": "watch",
         "verdict_label": "Obserwuj",
         "reasons": [
           "Działanie niepotwierdzone przez sprzedawcę",
-          "Cena 53,500 JPY powyżej limitu 4,500 JPY",
+          "Cena 53,000 JPY powyżej limitu 4,500 JPY",
           "Wycena to szacunek – brak 5 potwierdzonych sprzedaży w PL z 90 dni",
           "Profil sprzedaży niepotwierdzony – koszty sprzedaży są założeniem"
         ],
@@ -1162,7 +1162,7 @@
           ]
         },
         "availability": "available",
-        "observed_at": "2026-12-17T00:50:00Z",
+        "observed_at": "2026-12-17T06:59:40Z",
         "age_minutes_at_export": 0,
         "valuation": {
           "evidence": "estimate",
@@ -1174,56 +1174,56 @@
           "window_days": 90
         },
         "costs": {
-          "price_jpy": 53500.0,
-          "price_pln_raw": 1375.59,
+          "price_jpy": 53000.0,
+          "price_pln_raw": 1362.74,
           "domestic_shipping_jpy": 800,
           "domestic_shipping_pln": 20.57,
           "zenmarket_fee_eur": 2.0,
           "zenmarket_fee_pln": 8.94,
           "shipping_share_pln": 30.0,
-          "deposit_fee_pln": 50.23,
-          "vat_pln": 330.07,
-          "landed_cost_pln": 1815.4
+          "deposit_fee_pln": 49.78,
+          "vat_pln": 327.12,
+          "landed_cost_pln": 1799.15
         },
         "scenarios": {
           "base": {
             "scenario_name": "Base",
             "sale_proceeds_pln": 380.0,
-            "landed_cost_pln": 1815.4,
+            "landed_cost_pln": 1799.15,
             "selling_fees_pln": 18.62,
             "delivery_packing_pln": 15.0,
             "return_allowance_pln": 19.0,
-            "cash_contribution_pln": -1488.02,
+            "cash_contribution_pln": -1471.77,
             "owner_time_hours": 0.5,
             "owner_time_cost_pln": 30.0,
-            "decision_contribution_pln": -1518.02,
-            "cash_roi_pct": -81.3
+            "decision_contribution_pln": -1501.77,
+            "cash_roi_pct": -81.1
           },
           "downside": {
             "scenario_name": "Downside (-15% sale / +10% cost)",
             "sale_proceeds_pln": 323.0,
-            "landed_cost_pln": 1996.94,
+            "landed_cost_pln": 1979.07,
             "selling_fees_pln": 15.83,
             "delivery_packing_pln": 15.0,
             "return_allowance_pln": 16.15,
-            "cash_contribution_pln": -1720.92,
+            "cash_contribution_pln": -1703.04,
             "owner_time_hours": 0.5,
             "owner_time_cost_pln": 30.0,
-            "decision_contribution_pln": -1750.92,
-            "cash_roi_pct": -85.5
+            "decision_contribution_pln": -1733.04,
+            "cash_roi_pct": -85.4
           },
           "upside": {
             "scenario_name": "Upside (+10% sale)",
             "sale_proceeds_pln": 418.0,
-            "landed_cost_pln": 1815.4,
+            "landed_cost_pln": 1799.15,
             "selling_fees_pln": 20.48,
             "delivery_packing_pln": 15.0,
             "return_allowance_pln": 20.9,
-            "cash_contribution_pln": -1453.78,
+            "cash_contribution_pln": -1437.53,
             "owner_time_hours": 0.5,
             "owner_time_cost_pln": 30.0,
-            "decision_contribution_pln": -1483.78,
-            "cash_roi_pct": -79.4
+            "decision_contribution_pln": -1467.53,
+            "cash_roi_pct": -79.2
           }
         },
         "max_bid_jpy": 4500,
