@@ -2,7 +2,7 @@
   "meta": {
     "schema_version": 3,
     "app_version": "3.0.0",
-    "generated_at": "2026-12-17T14:12:40Z",
+    "generated_at": "2026-12-17T19:38:03Z",
     "exchange_rates": {
       "rate_jpy": 0.025677,
       "rate_eur": 4.4504,
@@ -148,8 +148,8 @@
         "records": 99,
         "observed": 99,
         "fetch_errors": 0,
-        "available": 19,
-        "last_observed_at": "2026-12-17T14:13:09Z"
+        "available": 18,
+        "last_observed_at": "2026-12-17T19:38:30Z"
       },
       "yahoo": {
         "records": 73,
@@ -281,7 +281,7 @@
       "price_pln_raw": 38.0,
       "buy_now_price_jpy": null,
       "ends_at": null,
-      "observed_at": "2026-12-17T14:13:07Z",
+      "observed_at": "2026-12-17T19:38:28Z",
       "landed_cost_pln": 123.26,
       "est_pl_value": 420.0,
       "est_margin_pln": 210.16,
@@ -304,7 +304,7 @@
           ]
         },
         "availability": "available",
-        "observed_at": "2026-12-17T14:13:07Z",
+        "observed_at": "2026-12-17T19:38:28Z",
         "age_minutes_at_export": 0,
         "valuation": {
           "evidence": "estimate",
@@ -402,7 +402,7 @@
       "price_pln_raw": 96.98,
       "buy_now_price_jpy": null,
       "ends_at": null,
-      "observed_at": "2026-12-17T14:13:08Z",
+      "observed_at": "2026-12-17T19:38:29Z",
       "landed_cost_pln": 204.2,
       "est_pl_value": 490.0,
       "est_margin_pln": 192.29,
@@ -426,7 +426,7 @@
           ]
         },
         "availability": "available",
-        "observed_at": "2026-12-17T14:13:08Z",
+        "observed_at": "2026-12-17T19:38:29Z",
         "age_minutes_at_export": 0,
         "valuation": {
           "evidence": "estimate",
@@ -524,7 +524,7 @@
       "price_pln_raw": 59.06,
       "buy_now_price_jpy": null,
       "ends_at": null,
-      "observed_at": "2026-12-17T14:13:06Z",
+      "observed_at": "2026-12-17T19:38:27Z",
       "landed_cost_pln": 149.91,
       "est_pl_value": 280.0,
       "est_margin_pln": 57.37,
@@ -550,7 +550,7 @@
           ]
         },
         "availability": "available",
-        "observed_at": "2026-12-17T14:13:06Z",
+        "observed_at": "2026-12-17T19:38:27Z",
         "age_minutes_at_export": 0,
         "valuation": {
           "evidence": "estimate",
@@ -648,7 +648,7 @@
       "price_pln_raw": 89.87,
       "buy_now_price_jpy": null,
       "ends_at": null,
-      "observed_at": "2026-12-17T14:13:00Z",
+      "observed_at": "2026-12-17T19:38:22Z",
       "landed_cost_pln": 182.55,
       "est_pl_value": 220.0,
       "est_margin_pln": -29.33,
@@ -672,7 +672,7 @@
           ]
         },
         "availability": "available",
-        "observed_at": "2026-12-17T14:13:00Z",
+        "observed_at": "2026-12-17T19:38:22Z",
         "age_minutes_at_export": 0,
         "valuation": {
           "evidence": "estimate",
@@ -770,7 +770,7 @@
       "price_pln_raw": 220.82,
       "buy_now_price_jpy": null,
       "ends_at": null,
-      "observed_at": "2026-12-17T14:12:54Z",
+      "observed_at": "2026-12-17T19:38:17Z",
       "landed_cost_pln": 354.53,
       "est_pl_value": 310.0,
       "est_margin_pln": -120.22,
@@ -793,7 +793,7 @@
           ]
         },
         "availability": "available",
-        "observed_at": "2026-12-17T14:12:54Z",
+        "observed_at": "2026-12-17T19:38:17Z",
         "age_minutes_at_export": 0,
         "valuation": {
           "evidence": "estimate",
@@ -891,7 +891,7 @@
       "price_pln_raw": 282.45,
       "buy_now_price_jpy": null,
       "ends_at": null,
-      "observed_at": "2026-12-17T14:13:07Z",
+      "observed_at": "2026-12-17T19:38:29Z",
       "landed_cost_pln": 438.81,
       "est_pl_value": 320.0,
       "est_margin_pln": -195.49,
@@ -916,7 +916,7 @@
           ]
         },
         "availability": "available",
-        "observed_at": "2026-12-17T14:13:07Z",
+        "observed_at": "2026-12-17T19:38:29Z",
         "age_minutes_at_export": 0,
         "valuation": {
           "evidence": "estimate",
@@ -1014,7 +1014,7 @@
       "price_pln_raw": 463.21,
       "buy_now_price_jpy": null,
       "ends_at": null,
-      "observed_at": "2026-12-17T14:13:07Z",
+      "observed_at": "2026-12-17T19:38:28Z",
       "landed_cost_pln": 667.48,
       "est_pl_value": 380.0,
       "est_margin_pln": -370.1,
@@ -1039,7 +1039,7 @@
           ]
         },
         "availability": "available",
-        "observed_at": "2026-12-17T14:13:07Z",
+        "observed_at": "2026-12-17T19:38:28Z",
         "age_minutes_at_export": 0,
         "valuation": {
           "evidence": "estimate",
@@ -1137,7 +1137,7 @@
       "price_pln_raw": 1360.88,
       "buy_now_price_jpy": null,
       "ends_at": null,
-      "observed_at": "2026-12-17T14:12:47Z",
+      "observed_at": "2026-12-17T19:38:10Z",
       "landed_cost_pln": 1796.7,
       "est_pl_value": 380.0,
       "est_margin_pln": -1499.32,
@@ -1162,7 +1162,7 @@
           ]
         },
         "availability": "available",
-        "observed_at": "2026-12-17T14:12:47Z",
+        "observed_at": "2026-12-17T19:38:10Z",
         "age_minutes_at_export": 0,
         "valuation": {
           "evidence": "estimate",
@@ -1368,22 +1368,6 @@
       ],
       "links": {
         "primary_url": "https://zenmarket.jp/pl/mercariproduct.aspx?itemCode=m58867920713"
-      }
-    },
-    {
-      "id": "m56948021161",
-      "source": "mercari",
-      "model": "Super-Takumar 55mm f/1.8 (M42)",
-      "seller_title": "2/ Asahi Super-Takumar 55mm F1.8 M42 単焦点",
-      "price_jpy": 2400,
-      "reasons": [
-        "Działanie niepotwierdzone przez sprzedawcę",
-        "Brak opłacalnej stawki zakupu – marża lub downside nie spełniają minimalnych kryteriów (75 zł / 25% ROI / 0 zł downside)",
-        "Wycena to szacunek – brak 5 potwierdzonych sprzedaży w PL z 90 dni",
-        "Profil sprzedaży niepotwierdzony – koszty sprzedaży są założeniem"
-      ],
-      "links": {
-        "primary_url": "https://zenmarket.jp/pl/mercariproduct.aspx?itemCode=m56948021161"
       }
     },
     {
