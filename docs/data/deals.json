@@ -2,7 +2,7 @@
   "meta": {
     "schema_version": 3,
     "app_version": "3.0.0",
-    "generated_at": "2026-12-19T07:38:15Z",
+    "generated_at": "2026-12-19T13:57:42Z",
     "exchange_rates": {
       "rate_jpy": 0.025673,
       "rate_eur": 4.447,
@@ -148,8 +148,8 @@
         "records": 99,
         "observed": 99,
         "fetch_errors": 0,
-        "available": 18,
-        "last_observed_at": "2026-12-19T07:38:48Z"
+        "available": 17,
+        "last_observed_at": "2026-12-19T13:58:15Z"
       },
       "yahoo": {
         "records": 73,
@@ -160,16 +160,15 @@
       }
     },
     "shortlist_ids": [
-      "m94594636882",
-      "m37732833792"
+      "m94594636882"
     ],
     "counts": {
       "observed": 172,
-      "visible": 8,
-      "rejected": 164,
-      "shortlist": 2,
+      "visible": 7,
+      "rejected": 165,
+      "shortlist": 1,
       "auctions": 0,
-      "mercari_deals": 8
+      "mercari_deals": 7
     }
   },
   "categories": [
@@ -281,7 +280,7 @@
       "price_pln_raw": 38.0,
       "buy_now_price_jpy": null,
       "ends_at": null,
-      "observed_at": "2026-12-19T07:38:45Z",
+      "observed_at": "2026-12-19T13:58:13Z",
       "landed_cost_pln": 123.25,
       "est_pl_value": 420.0,
       "est_margin_pln": 210.17,
@@ -304,7 +303,7 @@
           ]
         },
         "availability": "available",
-        "observed_at": "2026-12-19T07:38:45Z",
+        "observed_at": "2026-12-19T13:58:13Z",
         "age_minutes_at_export": 0,
         "valuation": {
           "evidence": "estimate",
@@ -382,128 +381,6 @@
       }
     },
     {
-      "id": "m37732833792",
-      "source": "mercari",
-      "platform": "Mercari",
-      "category_id": "danshari_mystery_lots",
-      "category_name": "Pakiety Różności i Likwidacje Kolekcji (Danshari / 処分 / 雑多 / 福袋)",
-      "model": "【断捨離】Zestaw 15 Kartridży Pokémon (DS / GBA / GBC - Wyprzedaż Prywatna)",
-      "color": "Lot 15 Kartridży",
-      "seller_title": "ポケモンDSソフト まとめ売り",
-      "description_snippet": "ニンテンドーDS用ポケモンシリーズのゲームソフト6本セットです。  ポケモンレンジャー ポケモンレンジャー 光の軌跡 ポケモンレンジャー バトナージ ポケモン不思議のダンジョン 青の救助隊 ポケモン不思議のダンジョン 闇の探検隊 ポケモントローゼ  即購入OK・コメントなしOK  ※すり替え防止のため、購入後のキャンセルや返品・交換はいたしません。  ご理解頂いた上での購入をお願いいたします。",
-      "target_note": "Pakiet 15 kartridży Pokémon – autentyczne japońskie nośniki do transferu stworków (SoulSilver, FireRed, Ruby)",
-      "image_url": "https://static.mercdn.net/thumb/item/jpeg/m37732833792_1.jpg?1793771887",
-      "battery_type": "none",
-      "has_battery": false,
-      "est_weight_g": 1800,
-      "condition_type": "cosmetic_only",
-      "condition_badge": "⚠️ Tylko Stan Wizualny (Brak Testu)",
-      "price_jpy": 3777,
-      "price_pln_raw": 96.97,
-      "buy_now_price_jpy": null,
-      "ends_at": null,
-      "observed_at": "2026-12-19T07:38:47Z",
-      "landed_cost_pln": 204.17,
-      "est_pl_value": 490.0,
-      "est_margin_pln": 192.32,
-      "downside_margin_pln": 105.68,
-      "decision": {
-        "verdict": "verify",
-        "verdict_label": "Do sprawdzenia",
-        "reasons": [
-          "Tożsamość niepotwierdzona: Tytuł nie podaje liczby sztuk w pakiecie",
-          "Działanie niepotwierdzone przez sprzedawcę",
-          "Wycena to szacunek – brak 5 potwierdzonych sprzedaży w PL z 90 dni",
-          "Profil sprzedaży niepotwierdzony – koszty sprzedaży są założeniem"
-        ],
-        "risks": [
-          "Niesprawdzone działanie – możliwa naprawa lub zwrot"
-        ],
-        "identity": {
-          "status": "uncertain",
-          "reasons": [
-            "Tytuł nie podaje liczby sztuk w pakiecie"
-          ]
-        },
-        "availability": "available",
-        "observed_at": "2026-12-19T07:38:47Z",
-        "age_minutes_at_export": 0,
-        "valuation": {
-          "evidence": "estimate",
-          "evidence_label": "Szacunek z listy obserwowanych (bez dowodu sprzedaży)",
-          "base_pln": 490.0,
-          "low_pln": 416.5,
-          "sold_sample_size": 0,
-          "asking_sample_size": 0,
-          "window_days": 90
-        },
-        "costs": {
-          "price_jpy": 3777.0,
-          "price_pln_raw": 96.97,
-          "domestic_shipping_jpy": 800,
-          "domestic_shipping_pln": 20.54,
-          "zenmarket_fee_eur": 2.0,
-          "zenmarket_fee_pln": 8.89,
-          "shipping_share_pln": 35.0,
-          "deposit_fee_pln": 5.65,
-          "vat_pln": 37.12,
-          "landed_cost_pln": 204.17
-        },
-        "scenarios": {
-          "base": {
-            "scenario_name": "Base",
-            "sale_proceeds_pln": 490.0,
-            "landed_cost_pln": 204.17,
-            "selling_fees_pln": 24.01,
-            "delivery_packing_pln": 15.0,
-            "return_allowance_pln": 24.5,
-            "cash_contribution_pln": 222.32,
-            "owner_time_hours": 0.5,
-            "owner_time_cost_pln": 30.0,
-            "decision_contribution_pln": 192.32,
-            "cash_roi_pct": 101.4
-          },
-          "downside": {
-            "scenario_name": "Downside (-15% sale / +10% cost)",
-            "sale_proceeds_pln": 416.5,
-            "landed_cost_pln": 224.59,
-            "selling_fees_pln": 20.41,
-            "delivery_packing_pln": 15.0,
-            "return_allowance_pln": 20.83,
-            "cash_contribution_pln": 135.68,
-            "owner_time_hours": 0.5,
-            "owner_time_cost_pln": 30.0,
-            "decision_contribution_pln": 105.68,
-            "cash_roi_pct": 56.6
-          },
-          "upside": {
-            "scenario_name": "Upside (+10% sale)",
-            "sale_proceeds_pln": 539.0,
-            "landed_cost_pln": 204.17,
-            "selling_fees_pln": 26.41,
-            "delivery_packing_pln": 15.0,
-            "return_allowance_pln": 26.95,
-            "cash_contribution_pln": 266.47,
-            "owner_time_hours": 0.5,
-            "owner_time_cost_pln": 30.0,
-            "decision_contribution_pln": 236.47,
-            "cash_roi_pct": 121.6
-          }
-        },
-        "max_bid_jpy": 6700,
-        "owner_cap_jpy": null,
-        "profile_confirmed": false
-      },
-      "links": {
-        "primary_url": "https://zenmarket.jp/pl/mercariproduct.aspx?itemCode=m37732833792",
-        "source_url": "https://jp.mercari.com/item/m37732833792",
-        "buyee_url": "https://buyee.jp/mercari/item/m37732833792",
-        "search_url": "https://zenmarket.jp/pl/mercari.aspx?q=%E3%83%9D%E3%82%B1%E3%83%A2%E3%83%B3%20%E3%82%BD%E3%83%95%E3%83%88%20DS%20GBA%20%E6%96%AD%E6%8D%A8%E9%9B%A2%20%E3%81%BE%E3%81%A8%E3%82%81%E5%A3%B2%E3%82%8A",
-        "allegro_search": "https://allegro.pl/listing?string=gry%20pokemon%20nintendo",
-        "olx_search": "https://www.olx.pl/oferty/q-gry-pokemon-nintendo/"
-      }
-    },
-    {
       "id": "m65645073505",
       "source": "mercari",
       "platform": "Mercari",
@@ -524,7 +401,7 @@
       "price_pln_raw": 59.05,
       "buy_now_price_jpy": null,
       "ends_at": null,
-      "observed_at": "2026-12-19T07:38:44Z",
+      "observed_at": "2026-12-19T13:58:12Z",
       "landed_cost_pln": 149.88,
       "est_pl_value": 280.0,
       "est_margin_pln": 57.4,
@@ -550,7 +427,7 @@
           ]
         },
         "availability": "available",
-        "observed_at": "2026-12-19T07:38:44Z",
+        "observed_at": "2026-12-19T13:58:12Z",
         "age_minutes_at_export": 0,
         "valuation": {
           "evidence": "estimate",
@@ -648,7 +525,7 @@
       "price_pln_raw": 89.86,
       "buy_now_price_jpy": null,
       "ends_at": null,
-      "observed_at": "2026-12-19T07:38:38Z",
+      "observed_at": "2026-12-19T13:58:05Z",
       "landed_cost_pln": 182.53,
       "est_pl_value": 220.0,
       "est_margin_pln": -29.31,
@@ -672,7 +549,7 @@
           ]
         },
         "availability": "available",
-        "observed_at": "2026-12-19T07:38:38Z",
+        "observed_at": "2026-12-19T13:58:05Z",
         "age_minutes_at_export": 0,
         "valuation": {
           "evidence": "estimate",
@@ -770,7 +647,7 @@
       "price_pln_raw": 220.79,
       "buy_now_price_jpy": null,
       "ends_at": null,
-      "observed_at": "2026-12-19T07:38:32Z",
+      "observed_at": "2026-12-19T13:57:59Z",
       "landed_cost_pln": 354.48,
       "est_pl_value": 310.0,
       "est_margin_pln": -120.17,
@@ -793,7 +670,7 @@
           ]
         },
         "availability": "available",
-        "observed_at": "2026-12-19T07:38:32Z",
+        "observed_at": "2026-12-19T13:57:59Z",
         "age_minutes_at_export": 0,
         "valuation": {
           "evidence": "estimate",
@@ -891,7 +768,7 @@
       "price_pln_raw": 282.4,
       "buy_now_price_jpy": null,
       "ends_at": null,
-      "observed_at": "2026-12-19T07:38:46Z",
+      "observed_at": "2026-12-19T13:58:14Z",
       "landed_cost_pln": 438.74,
       "est_pl_value": 320.0,
       "est_margin_pln": -195.42,
@@ -916,7 +793,7 @@
           ]
         },
         "availability": "available",
-        "observed_at": "2026-12-19T07:38:46Z",
+        "observed_at": "2026-12-19T13:58:14Z",
         "age_minutes_at_export": 0,
         "valuation": {
           "evidence": "estimate",
@@ -1014,7 +891,7 @@
       "price_pln_raw": 463.14,
       "buy_now_price_jpy": null,
       "ends_at": null,
-      "observed_at": "2026-12-19T07:38:46Z",
+      "observed_at": "2026-12-19T13:58:13Z",
       "landed_cost_pln": 667.37,
       "est_pl_value": 380.0,
       "est_margin_pln": -369.99,
@@ -1039,7 +916,7 @@
           ]
         },
         "availability": "available",
-        "observed_at": "2026-12-19T07:38:46Z",
+        "observed_at": "2026-12-19T13:58:13Z",
         "age_minutes_at_export": 0,
         "valuation": {
           "evidence": "estimate",
@@ -1137,7 +1014,7 @@
       "price_pln_raw": 1360.67,
       "buy_now_price_jpy": null,
       "ends_at": null,
-      "observed_at": "2026-12-19T07:38:24Z",
+      "observed_at": "2026-12-19T13:57:49Z",
       "landed_cost_pln": 1796.42,
       "est_pl_value": 380.0,
       "est_margin_pln": -1499.04,
@@ -1162,7 +1039,7 @@
           ]
         },
         "availability": "available",
-        "observed_at": "2026-12-19T07:38:24Z",
+        "observed_at": "2026-12-19T13:57:49Z",
         "age_minutes_at_export": 0,
         "valuation": {
           "evidence": "estimate",

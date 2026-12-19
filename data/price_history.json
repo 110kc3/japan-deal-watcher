@@ -1,10 +1,10 @@
 {
   "metadata": {
     "created_at": "2026-11-08 18:17 UTC",
-    "last_updated": "2026-12-19 07:38 UTC",
+    "last_updated": "2026-12-19 13:58 UTC",
     "total_tracked_items": 358,
     "total_sales_recorded": 106,
-    "total_price_changes": 473
+    "total_price_changes": 474
   },
   "items": {
     "m49076044020": {
@@ -2149,7 +2149,7 @@
       "battery_type": "none",
       "first_seen": "2026-11-08 18:17 UTC",
       "first_seen_date": "2026-11-08",
-      "last_seen": "2026-12-19 07:38 UTC",
+      "last_seen": "2026-12-19 13:58 UTC",
       "current_price_jpy": 2800.0,
       "current_price_pln": 69.45,
       "landed_cost_pln": 158.97,
@@ -2526,7 +2526,7 @@
       "battery_type": "li-ion",
       "first_seen": "2026-11-08 18:17 UTC",
       "first_seen_date": "2026-11-08",
-      "last_seen": "2026-12-19 07:38 UTC",
+      "last_seen": "2026-12-19 13:58 UTC",
       "current_price_jpy": 9970.0,
       "current_price_pln": 247.58,
       "landed_cost_pln": 387.4,
@@ -2556,7 +2556,7 @@
       "battery_type": "li-ion",
       "first_seen": "2026-11-08 18:17 UTC",
       "first_seen_date": "2026-11-08",
-      "last_seen": "2026-12-19 07:38 UTC",
+      "last_seen": "2026-12-19 13:58 UTC",
       "current_price_jpy": 12000.0,
       "current_price_pln": 297.98,
       "landed_cost_pln": 451.15,
@@ -2586,7 +2586,7 @@
       "battery_type": "li-ion",
       "first_seen": "2026-11-08 18:17 UTC",
       "first_seen_date": "2026-11-08",
-      "last_seen": "2026-12-19 07:38 UTC",
+      "last_seen": "2026-12-19 13:58 UTC",
       "current_price_jpy": 12222.0,
       "current_price_pln": 306.45,
       "landed_cost_pln": 482.57,
@@ -2681,7 +2681,7 @@
       "battery_type": "li-ion",
       "first_seen": "2026-11-08 18:17 UTC",
       "first_seen_date": "2026-11-08",
-      "last_seen": "2026-12-19 07:38 UTC",
+      "last_seen": "2026-12-19 13:58 UTC",
       "current_price_jpy": 3800.0,
       "current_price_pln": 94.36,
       "landed_cost_pln": 193.57,
@@ -2746,7 +2746,7 @@
       "battery_type": "none",
       "first_seen": "2026-11-08 18:17 UTC",
       "first_seen_date": "2026-11-08",
-      "last_seen": "2026-12-19 07:38 UTC",
+      "last_seen": "2026-12-19 13:58 UTC",
       "current_price_jpy": 4000.0,
       "current_price_pln": 100.9,
       "landed_cost_pln": 224.98,
@@ -2829,7 +2829,7 @@
       "battery_type": "li-ion",
       "first_seen": "2026-11-08 18:17 UTC",
       "first_seen_date": "2026-11-08",
-      "last_seen": "2026-12-19 07:38 UTC",
+      "last_seen": "2026-12-19 13:58 UTC",
       "current_price_jpy": 8900.0,
       "current_price_pln": 227.08,
       "landed_cost_pln": 363.2,
@@ -2878,7 +2878,7 @@
         }
       ],
       "is_disappeared": true,
-      "disappeared_at": "2026-12-19 07:38 UTC"
+      "disappeared_at": "2026-12-19 13:58 UTC"
     },
     "m96519020556": {
       "id": "m96519020556",
@@ -2954,7 +2954,7 @@
       "battery_type": "none",
       "first_seen": "2026-11-08 18:17 UTC",
       "first_seen_date": "2026-11-08",
-      "last_seen": "2026-12-19 07:38 UTC",
+      "last_seen": "2026-12-19 13:58 UTC",
       "current_price_jpy": 2499.0,
       "current_price_pln": 62.06,
       "landed_cost_pln": 152.72,
@@ -2983,7 +2983,7 @@
       "battery_type": "none",
       "first_seen": "2026-11-08 18:17 UTC",
       "first_seen_date": "2026-11-08",
-      "last_seen": "2026-12-19 07:38 UTC",
+      "last_seen": "2026-12-19 13:58 UTC",
       "current_price_jpy": 24980.0,
       "current_price_pln": 617.73,
       "landed_cost_pln": 922.61,
@@ -3351,7 +3351,7 @@
       "battery_type": "none",
       "first_seen": "2026-11-08 18:17 UTC",
       "first_seen_date": "2026-11-08",
-      "last_seen": "2026-12-19 07:38 UTC",
+      "last_seen": "2026-12-19 13:58 UTC",
       "current_price_jpy": 1200.0,
       "current_price_pln": 30.71,
       "landed_cost_pln": 115.0,
@@ -3405,7 +3405,7 @@
       "battery_type": "none",
       "first_seen": "2026-11-08 18:17 UTC",
       "first_seen_date": "2026-11-08",
-      "last_seen": "2026-12-19 07:38 UTC",
+      "last_seen": "2026-12-19 13:58 UTC",
       "current_price_jpy": 1000.0,
       "current_price_pln": 25.55,
       "landed_cost_pln": 127.56,
@@ -3455,7 +3455,7 @@
       ],
       "is_trading": true,
       "is_disappeared": true,
-      "disappeared_at": "2026-12-19 07:38 UTC"
+      "disappeared_at": "2026-12-19 13:58 UTC"
     },
     "m15919018689": {
       "id": "m15919018689",
@@ -3497,7 +3497,7 @@
       "battery_type": "none",
       "first_seen": "2026-11-08 18:17 UTC",
       "first_seen_date": "2026-11-08",
-      "last_seen": "2026-12-19 07:38 UTC",
+      "last_seen": "2026-12-19 13:58 UTC",
       "current_price_jpy": 2000.0,
       "current_price_pln": 49.85,
       "landed_cost_pln": 162.13,
@@ -9760,7 +9760,7 @@
       "battery_type": "li-ion",
       "first_seen": "2026-11-10 15:56 UTC",
       "first_seen_date": "2026-11-10",
-      "last_seen": "2026-12-19 07:38 UTC",
+      "last_seen": "2026-12-19 13:58 UTC",
       "current_price_jpy": 13200.0,
       "current_price_pln": 326.42,
       "landed_cost_pln": 487.0,
@@ -9779,7 +9779,7 @@
         }
       ],
       "is_disappeared": true,
-      "disappeared_at": "2026-12-19 07:38 UTC"
+      "disappeared_at": "2026-12-19 13:58 UTC"
     },
     "m14238685829": {
       "id": "m14238685829",
@@ -9791,7 +9791,7 @@
       "battery_type": "li-ion",
       "first_seen": "2026-11-10 15:56 UTC",
       "first_seen_date": "2026-11-10",
-      "last_seen": "2026-12-19 07:38 UTC",
+      "last_seen": "2026-12-19 13:58 UTC",
       "current_price_jpy": 13000.0,
       "current_price_pln": 321.48,
       "landed_cost_pln": 505.77,
@@ -9827,7 +9827,7 @@
       "battery_type": "li-ion",
       "first_seen": "2026-11-10 15:56 UTC",
       "first_seen_date": "2026-11-10",
-      "last_seen": "2026-12-19 07:38 UTC",
+      "last_seen": "2026-12-19 13:58 UTC",
       "current_price_jpy": 17000.0,
       "current_price_pln": 423.76,
       "landed_cost_pln": 621.52,
@@ -9881,7 +9881,7 @@
       "battery_type": "li-ion",
       "first_seen": "2026-11-10 15:56 UTC",
       "first_seen_date": "2026-11-10",
-      "last_seen": "2026-12-19 07:38 UTC",
+      "last_seen": "2026-12-19 13:58 UTC",
       "current_price_jpy": 22500.0,
       "current_price_pln": 556.4,
       "landed_cost_pln": 824.82,
@@ -9917,7 +9917,7 @@
       "battery_type": "li-ion",
       "first_seen": "2026-11-10 15:56 UTC",
       "first_seen_date": "2026-11-10",
-      "last_seen": "2026-12-19 07:38 UTC",
+      "last_seen": "2026-12-19 13:58 UTC",
       "current_price_jpy": 18100.0,
       "current_price_pln": 463.16,
       "landed_cost_pln": 640.28,
@@ -9967,7 +9967,7 @@
       ],
       "is_trading": true,
       "is_disappeared": true,
-      "disappeared_at": "2026-12-19 07:38 UTC"
+      "disappeared_at": "2026-12-19 13:58 UTC"
     },
     "m84152398160": {
       "id": "m84152398160",
@@ -9979,7 +9979,7 @@
       "battery_type": "li-ion",
       "first_seen": "2026-11-10 15:56 UTC",
       "first_seen_date": "2026-11-10",
-      "last_seen": "2026-12-19 07:38 UTC",
+      "last_seen": "2026-12-19 13:58 UTC",
       "current_price_jpy": 36400.0,
       "current_price_pln": 900.14,
       "landed_cost_pln": 862.39,
@@ -10015,7 +10015,7 @@
       "battery_type": "li-ion",
       "first_seen": "2026-11-10 15:56 UTC",
       "first_seen_date": "2026-11-10",
-      "last_seen": "2026-12-19 07:38 UTC",
+      "last_seen": "2026-12-19 13:58 UTC",
       "current_price_jpy": 6000.0,
       "current_price_pln": 148.37,
       "landed_cost_pln": 261.76,
@@ -10035,7 +10035,7 @@
       ],
       "is_trading": true,
       "is_disappeared": true,
-      "disappeared_at": "2026-12-19 07:38 UTC"
+      "disappeared_at": "2026-12-19 13:58 UTC"
     },
     "m93012137201": {
       "id": "m93012137201",
@@ -10047,7 +10047,7 @@
       "battery_type": "li-ion",
       "first_seen": "2026-11-10 15:56 UTC",
       "first_seen_date": "2026-11-10",
-      "last_seen": "2026-12-19 07:38 UTC",
+      "last_seen": "2026-12-19 13:58 UTC",
       "current_price_jpy": 6500.0,
       "current_price_pln": 160.74,
       "landed_cost_pln": 277.42,
@@ -10066,7 +10066,7 @@
         }
       ],
       "is_disappeared": true,
-      "disappeared_at": "2026-12-19 07:38 UTC"
+      "disappeared_at": "2026-12-19 13:58 UTC"
     },
     "m99128185316": {
       "id": "m99128185316",
@@ -10078,7 +10078,7 @@
       "battery_type": "li-ion",
       "first_seen": "2026-11-10 15:56 UTC",
       "first_seen_date": "2026-11-10",
-      "last_seen": "2026-12-19 07:38 UTC",
+      "last_seen": "2026-12-19 13:58 UTC",
       "current_price_jpy": 5200.0,
       "current_price_pln": 128.59,
       "landed_cost_pln": 236.74,
@@ -10097,7 +10097,7 @@
         }
       ],
       "is_disappeared": true,
-      "disappeared_at": "2026-12-19 07:38 UTC"
+      "disappeared_at": "2026-12-19 13:58 UTC"
     },
     "m65149152757": {
       "id": "m65149152757",
@@ -10109,7 +10109,7 @@
       "battery_type": "li-ion",
       "first_seen": "2026-11-10 15:56 UTC",
       "first_seen_date": "2026-11-10",
-      "last_seen": "2026-12-19 07:38 UTC",
+      "last_seen": "2026-12-19 13:58 UTC",
       "current_price_jpy": 4500.0,
       "current_price_pln": 111.28,
       "landed_cost_pln": 214.84,
@@ -10129,7 +10129,7 @@
       ],
       "is_trading": true,
       "is_disappeared": true,
-      "disappeared_at": "2026-12-19 07:38 UTC"
+      "disappeared_at": "2026-12-19 13:58 UTC"
     },
     "m70070031400": {
       "id": "m70070031400",
@@ -10141,7 +10141,7 @@
       "battery_type": "li-ion",
       "first_seen": "2026-11-10 15:56 UTC",
       "first_seen_date": "2026-11-10",
-      "last_seen": "2026-12-19 07:38 UTC",
+      "last_seen": "2026-12-19 13:58 UTC",
       "current_price_jpy": 5000.0,
       "current_price_pln": 123.65,
       "landed_cost_pln": 293.05,
@@ -10183,7 +10183,7 @@
       "battery_type": "li-ion",
       "first_seen": "2026-11-10 15:56 UTC",
       "first_seen_date": "2026-11-10",
-      "last_seen": "2026-12-19 07:38 UTC",
+      "last_seen": "2026-12-19 13:58 UTC",
       "current_price_jpy": 5700.0,
       "current_price_pln": 141.61,
       "landed_cost_pln": 246.13,
@@ -10219,7 +10219,7 @@
       "battery_type": "li-ion",
       "first_seen": "2026-11-10 15:56 UTC",
       "first_seen_date": "2026-11-10",
-      "last_seen": "2026-12-19 07:38 UTC",
+      "last_seen": "2026-12-19 13:58 UTC",
       "current_price_jpy": 53000.0,
       "current_price_pln": 1362.74,
       "landed_cost_pln": 1763.32,
@@ -10266,7 +10266,7 @@
       "battery_type": "li-ion",
       "first_seen": "2026-11-10 15:56 UTC",
       "first_seen_date": "2026-11-10",
-      "last_seen": "2026-12-19 07:38 UTC",
+      "last_seen": "2026-12-19 13:58 UTC",
       "current_price_jpy": 3500.0,
       "current_price_pln": 89.86,
       "landed_cost_pln": 213.11,
@@ -10349,7 +10349,7 @@
       "battery_type": "li-ion",
       "first_seen": "2026-11-10 15:56 UTC",
       "first_seen_date": "2026-11-10",
-      "last_seen": "2026-12-19 07:38 UTC",
+      "last_seen": "2026-12-19 13:58 UTC",
       "current_price_jpy": 6500.0,
       "current_price_pln": 160.74,
       "landed_cost_pln": 277.42,
@@ -10380,7 +10380,7 @@
         }
       ],
       "is_disappeared": true,
-      "disappeared_at": "2026-12-19 07:38 UTC"
+      "disappeared_at": "2026-12-19 13:58 UTC"
     },
     "m73957407571": {
       "id": "m73957407571",
@@ -10392,7 +10392,7 @@
       "battery_type": "li-ion",
       "first_seen": "2026-11-10 15:56 UTC",
       "first_seen_date": "2026-11-10",
-      "last_seen": "2026-12-19 07:38 UTC",
+      "last_seen": "2026-12-19 13:58 UTC",
       "current_price_jpy": 13000.0,
       "current_price_pln": 321.48,
       "landed_cost_pln": 474.43,
@@ -10422,7 +10422,7 @@
       "battery_type": "li-ion",
       "first_seen": "2026-11-10 15:56 UTC",
       "first_seen_date": "2026-11-10",
-      "last_seen": "2026-12-19 07:38 UTC",
+      "last_seen": "2026-12-19 13:58 UTC",
       "current_price_jpy": 10500.0,
       "current_price_pln": 259.65,
       "landed_cost_pln": 411.86,
@@ -10458,7 +10458,7 @@
       "battery_type": "li-ion",
       "first_seen": "2026-11-10 15:56 UTC",
       "first_seen_date": "2026-11-10",
-      "last_seen": "2026-12-19 07:38 UTC",
+      "last_seen": "2026-12-19 13:58 UTC",
       "current_price_jpy": 2300.0,
       "current_price_pln": 57.14,
       "landed_cost_pln": 139.71,
@@ -10489,7 +10489,7 @@
         }
       ],
       "is_disappeared": true,
-      "disappeared_at": "2026-12-19 07:38 UTC"
+      "disappeared_at": "2026-12-19 13:58 UTC"
     },
     "m30515416452": {
       "id": "m30515416452",
@@ -10501,7 +10501,7 @@
       "battery_type": "li-ion",
       "first_seen": "2026-11-10 15:56 UTC",
       "first_seen_date": "2026-11-10",
-      "last_seen": "2026-12-19 07:38 UTC",
+      "last_seen": "2026-12-19 13:58 UTC",
       "current_price_jpy": 10000.0,
       "current_price_pln": 247.29,
       "landed_cost_pln": 380.58,
@@ -10531,7 +10531,7 @@
       "battery_type": "none",
       "first_seen": "2026-11-10 15:56 UTC",
       "first_seen_date": "2026-11-10",
-      "last_seen": "2026-12-19 07:38 UTC",
+      "last_seen": "2026-12-19 13:58 UTC",
       "current_price_jpy": 7450.0,
       "current_price_pln": 184.23,
       "landed_cost_pln": 302.38,
@@ -10567,7 +10567,7 @@
       "battery_type": "none",
       "first_seen": "2026-11-10 15:56 UTC",
       "first_seen_date": "2026-11-10",
-      "last_seen": "2026-12-19 07:38 UTC",
+      "last_seen": "2026-12-19 13:58 UTC",
       "current_price_jpy": 26000.0,
       "current_price_pln": 654.58,
       "landed_cost_pln": 1006.19,
@@ -10603,7 +10603,7 @@
       "battery_type": "none",
       "first_seen": "2026-11-10 15:56 UTC",
       "first_seen_date": "2026-11-10",
-      "last_seen": "2026-12-19 07:38 UTC",
+      "last_seen": "2026-12-19 13:58 UTC",
       "current_price_jpy": 800.0,
       "current_price_pln": 19.78,
       "landed_cost_pln": 95.91,
@@ -10639,7 +10639,7 @@
       "battery_type": "li-ion",
       "first_seen": "2026-11-10 15:56 UTC",
       "first_seen_date": "2026-11-10",
-      "last_seen": "2026-12-19 07:38 UTC",
+      "last_seen": "2026-12-19 13:58 UTC",
       "current_price_jpy": 23100.0,
       "current_price_pln": 573.87,
       "landed_cost_pln": 755.97,
@@ -10675,7 +10675,7 @@
       "battery_type": "li-ion",
       "first_seen": "2026-11-10 15:56 UTC",
       "first_seen_date": "2026-11-10",
-      "last_seen": "2026-12-19 07:38 UTC",
+      "last_seen": "2026-12-19 13:58 UTC",
       "current_price_jpy": 15600.0,
       "current_price_pln": 385.77,
       "landed_cost_pln": 568.41,
@@ -10705,7 +10705,7 @@
       "battery_type": "li-ion",
       "first_seen": "2026-11-10 15:56 UTC",
       "first_seen_date": "2026-11-10",
-      "last_seen": "2026-12-19 07:38 UTC",
+      "last_seen": "2026-12-19 13:58 UTC",
       "current_price_jpy": 16700.0,
       "current_price_pln": 412.97,
       "landed_cost_pln": 602.81,
@@ -10724,7 +10724,7 @@
         }
       ],
       "is_disappeared": true,
-      "disappeared_at": "2026-12-19 07:38 UTC"
+      "disappeared_at": "2026-12-19 13:58 UTC"
     },
     "m54766210307": {
       "id": "m54766210307",
@@ -10736,7 +10736,7 @@
       "battery_type": "li-ion",
       "first_seen": "2026-11-10 15:56 UTC",
       "first_seen_date": "2026-11-10",
-      "last_seen": "2026-12-19 07:38 UTC",
+      "last_seen": "2026-12-19 13:58 UTC",
       "current_price_jpy": 10000.0,
       "current_price_pln": 247.29,
       "landed_cost_pln": 418.24,
@@ -10784,7 +10784,7 @@
       "battery_type": "li-ion",
       "first_seen": "2026-11-10 15:56 UTC",
       "first_seen_date": "2026-11-10",
-      "last_seen": "2026-12-19 07:38 UTC",
+      "last_seen": "2026-12-19 13:58 UTC",
       "current_price_jpy": 26000.0,
       "current_price_pln": 642.95,
       "landed_cost_pln": 893.74,
@@ -10803,7 +10803,7 @@
         }
       ],
       "is_disappeared": true,
-      "disappeared_at": "2026-12-19 07:38 UTC"
+      "disappeared_at": "2026-12-19 13:58 UTC"
     },
     "m21054208970": {
       "id": "m21054208970",
@@ -10815,7 +10815,7 @@
       "battery_type": "li-ion",
       "first_seen": "2026-11-10 15:56 UTC",
       "first_seen_date": "2026-11-10",
-      "last_seen": "2026-12-19 07:38 UTC",
+      "last_seen": "2026-12-19 13:58 UTC",
       "current_price_jpy": 15100.0,
       "current_price_pln": 373.41,
       "landed_cost_pln": 455.79,
@@ -10875,7 +10875,7 @@
       "battery_type": "li-ion",
       "first_seen": "2026-11-10 15:56 UTC",
       "first_seen_date": "2026-11-10",
-      "last_seen": "2026-12-19 07:38 UTC",
+      "last_seen": "2026-12-19 13:58 UTC",
       "current_price_jpy": 20000.0,
       "current_price_pln": 494.58,
       "landed_cost_pln": 737.33,
@@ -10917,7 +10917,7 @@
       "battery_type": "li-ion",
       "first_seen": "2026-11-10 15:56 UTC",
       "first_seen_date": "2026-11-10",
-      "last_seen": "2026-12-19 07:38 UTC",
+      "last_seen": "2026-12-19 13:58 UTC",
       "current_price_jpy": 24619.0,
       "current_price_pln": 629.78,
       "landed_cost_pln": 850.53,
@@ -11008,7 +11008,7 @@
         }
       ],
       "is_disappeared": true,
-      "disappeared_at": "2026-12-19 07:38 UTC"
+      "disappeared_at": "2026-12-19 13:58 UTC"
     },
     "m42954887141": {
       "id": "m42954887141",
@@ -11020,7 +11020,7 @@
       "battery_type": "li-ion",
       "first_seen": "2026-11-10 15:56 UTC",
       "first_seen_date": "2026-11-10",
-      "last_seen": "2026-12-19 07:38 UTC",
+      "last_seen": "2026-12-19 13:58 UTC",
       "current_price_jpy": 16199.0,
       "current_price_pln": 413.87,
       "landed_cost_pln": 643.45,
@@ -11158,7 +11158,7 @@
       "battery_type": "li-ion",
       "first_seen": "2026-11-10 15:56 UTC",
       "first_seen_date": "2026-11-10",
-      "last_seen": "2026-12-19 07:38 UTC",
+      "last_seen": "2026-12-19 13:58 UTC",
       "current_price_jpy": 2200.0,
       "current_price_pln": 54.4,
       "landed_cost_pln": 149.22,
@@ -11188,7 +11188,7 @@
       "battery_type": "li-ion",
       "first_seen": "2026-11-10 15:56 UTC",
       "first_seen_date": "2026-11-10",
-      "last_seen": "2026-12-19 07:38 UTC",
+      "last_seen": "2026-12-19 13:58 UTC",
       "current_price_jpy": 3980.0,
       "current_price_pln": 98.42,
       "landed_cost_pln": 199.21,
@@ -11230,7 +11230,7 @@
       "battery_type": "li-ion",
       "first_seen": "2026-11-10 15:56 UTC",
       "first_seen_date": "2026-11-10",
-      "last_seen": "2026-12-19 07:38 UTC",
+      "last_seen": "2026-12-19 13:58 UTC",
       "current_price_jpy": 5200.0,
       "current_price_pln": 129.18,
       "landed_cost_pln": 246.13,
@@ -11278,7 +11278,7 @@
       "battery_type": "li-ion",
       "first_seen": "2026-11-10 15:56 UTC",
       "first_seen_date": "2026-11-10",
-      "last_seen": "2026-12-19 07:38 UTC",
+      "last_seen": "2026-12-19 13:58 UTC",
       "current_price_jpy": 1399.0,
       "current_price_pln": 35.74,
       "landed_cost_pln": 120.97,
@@ -11313,7 +11313,7 @@
       "battery_type": "li-ion",
       "first_seen": "2026-11-10 15:56 UTC",
       "first_seen_date": "2026-11-10",
-      "last_seen": "2026-12-19 07:38 UTC",
+      "last_seen": "2026-12-19 13:58 UTC",
       "current_price_jpy": 2000.0,
       "current_price_pln": 49.69,
       "landed_cost_pln": 83.47,
@@ -11419,7 +11419,7 @@
       "battery_type": "li-ion",
       "first_seen": "2026-11-10 15:56 UTC",
       "first_seen_date": "2026-11-10",
-      "last_seen": "2026-12-19 07:38 UTC",
+      "last_seen": "2026-12-19 13:58 UTC",
       "current_price_jpy": 1999.0,
       "current_price_pln": 49.43,
       "landed_cost_pln": 136.61,
@@ -11439,7 +11439,7 @@
       ],
       "is_excluded": true,
       "is_disappeared": true,
-      "disappeared_at": "2026-12-19 07:38 UTC"
+      "disappeared_at": "2026-12-19 13:58 UTC"
     },
     "m41063539244": {
       "id": "m41063539244",
@@ -11451,7 +11451,7 @@
       "battery_type": "none",
       "first_seen": "2026-11-10 15:56 UTC",
       "first_seen_date": "2026-11-10",
-      "last_seen": "2026-12-19 07:38 UTC",
+      "last_seen": "2026-12-19 13:58 UTC",
       "current_price_jpy": 2222.0,
       "current_price_pln": 56.9,
       "landed_cost_pln": 202.19,
@@ -11529,7 +11529,7 @@
       "battery_type": "none",
       "first_seen": "2026-11-10 15:56 UTC",
       "first_seen_date": "2026-11-10",
-      "last_seen": "2026-12-19 07:38 UTC",
+      "last_seen": "2026-12-19 13:58 UTC",
       "current_price_jpy": 555.0,
       "current_price_pln": 13.83,
       "landed_cost_pln": 96.18,
@@ -11589,7 +11589,7 @@
       "battery_type": "none",
       "first_seen": "2026-11-10 15:56 UTC",
       "first_seen_date": "2026-11-10",
-      "last_seen": "2026-12-19 07:38 UTC",
+      "last_seen": "2026-12-19 13:58 UTC",
       "current_price_jpy": 8800.0,
       "current_price_pln": 219.36,
       "landed_cost_pln": 317.95,
@@ -11631,7 +11631,7 @@
       "battery_type": "none",
       "first_seen": "2026-11-10 15:56 UTC",
       "first_seen_date": "2026-11-10",
-      "last_seen": "2026-12-19 07:38 UTC",
+      "last_seen": "2026-12-19 13:58 UTC",
       "current_price_jpy": 9300.0,
       "current_price_pln": 229.98,
       "landed_cost_pln": 367.99,
@@ -11667,7 +11667,7 @@
       "battery_type": "none",
       "first_seen": "2026-11-10 15:56 UTC",
       "first_seen_date": "2026-11-10",
-      "last_seen": "2026-12-19 07:38 UTC",
+      "last_seen": "2026-12-19 13:58 UTC",
       "current_price_jpy": 4000.0,
       "current_price_pln": 99.37,
       "landed_cost_pln": 195.93,
@@ -11703,7 +11703,7 @@
       "battery_type": "none",
       "first_seen": "2026-11-10 15:56 UTC",
       "first_seen_date": "2026-11-10",
-      "last_seen": "2026-12-19 07:38 UTC",
+      "last_seen": "2026-12-19 13:58 UTC",
       "current_price_jpy": 9350.0,
       "current_price_pln": 233.07,
       "landed_cost_pln": 367.36,
@@ -11757,7 +11757,7 @@
       "battery_type": "none",
       "first_seen": "2026-11-10 15:56 UTC",
       "first_seen_date": "2026-11-10",
-      "last_seen": "2026-12-19 07:38 UTC",
+      "last_seen": "2026-12-19 13:58 UTC",
       "current_price_jpy": 4300.0,
       "current_price_pln": 110.28,
       "landed_cost_pln": 180.3,
@@ -11810,7 +11810,7 @@
       "battery_type": "none",
       "first_seen": "2026-11-10 15:56 UTC",
       "first_seen_date": "2026-11-10",
-      "last_seen": "2026-12-19 07:38 UTC",
+      "last_seen": "2026-12-19 13:58 UTC",
       "current_price_jpy": 22000.0,
       "current_price_pln": 564.21,
       "landed_cost_pln": 837.85,
@@ -11864,7 +11864,7 @@
       "battery_type": "none",
       "first_seen": "2026-11-10 15:56 UTC",
       "first_seen_date": "2026-11-10",
-      "last_seen": "2026-12-19 07:38 UTC",
+      "last_seen": "2026-12-19 13:58 UTC",
       "current_price_jpy": 6000.0,
       "current_price_pln": 149.56,
       "landed_cost_pln": 306.04,
@@ -11895,7 +11895,7 @@
         }
       ],
       "is_disappeared": true,
-      "disappeared_at": "2026-12-19 07:38 UTC"
+      "disappeared_at": "2026-12-19 13:58 UTC"
     },
     "m50999156610": {
       "id": "m50999156610",
@@ -11907,7 +11907,7 @@
       "battery_type": "none",
       "first_seen": "2026-11-10 15:56 UTC",
       "first_seen_date": "2026-11-10",
-      "last_seen": "2026-12-19 07:38 UTC",
+      "last_seen": "2026-12-19 13:58 UTC",
       "current_price_jpy": 1950.0,
       "current_price_pln": 48.61,
       "landed_cost_pln": 196.56,
@@ -11943,7 +11943,7 @@
       "battery_type": "none",
       "first_seen": "2026-11-10 15:56 UTC",
       "first_seen_date": "2026-11-10",
-      "last_seen": "2026-12-19 07:38 UTC",
+      "last_seen": "2026-12-19 13:58 UTC",
       "current_price_jpy": 3000.0,
       "current_price_pln": 74.19,
       "landed_cost_pln": 161.6,
@@ -11972,7 +11972,7 @@
       "battery_type": "none",
       "first_seen": "2026-11-10 15:56 UTC",
       "first_seen_date": "2026-11-10",
-      "last_seen": "2026-12-19 07:38 UTC",
+      "last_seen": "2026-12-19 13:58 UTC",
       "current_price_jpy": 3100.0,
       "current_price_pln": 79.1,
       "landed_cost_pln": 169.42,
@@ -12008,7 +12008,7 @@
       "battery_type": "none",
       "first_seen": "2026-11-10 15:56 UTC",
       "first_seen_date": "2026-11-10",
-      "last_seen": "2026-12-19 07:38 UTC",
+      "last_seen": "2026-12-19 13:58 UTC",
       "current_price_jpy": 3500.0,
       "current_price_pln": 86.55,
       "landed_cost_pln": 177.24,
@@ -12038,7 +12038,7 @@
       "battery_type": "none",
       "first_seen": "2026-11-10 15:56 UTC",
       "first_seen_date": "2026-11-10",
-      "last_seen": "2026-12-19 07:38 UTC",
+      "last_seen": "2026-12-19 13:58 UTC",
       "current_price_jpy": 3500.0,
       "current_price_pln": 86.55,
       "landed_cost_pln": 177.24,
@@ -12067,7 +12067,7 @@
       "battery_type": "none",
       "first_seen": "2026-11-10 15:56 UTC",
       "first_seen_date": "2026-11-10",
-      "last_seen": "2026-12-19 07:38 UTC",
+      "last_seen": "2026-12-19 13:58 UTC",
       "current_price_jpy": 1300.0,
       "current_price_pln": 32.15,
       "landed_cost_pln": 99.04,
@@ -12115,7 +12115,7 @@
       "battery_type": "none",
       "first_seen": "2026-11-10 15:56 UTC",
       "first_seen_date": "2026-11-10",
-      "last_seen": "2026-12-19 07:38 UTC",
+      "last_seen": "2026-12-19 13:58 UTC",
       "current_price_jpy": 500.0,
       "current_price_pln": 12.36,
       "landed_cost_pln": 83.39,
@@ -12144,7 +12144,7 @@
       "battery_type": "none",
       "first_seen": "2026-11-10 15:56 UTC",
       "first_seen_date": "2026-11-10",
-      "last_seen": "2026-12-19 07:38 UTC",
+      "last_seen": "2026-12-19 13:58 UTC",
       "current_price_jpy": 1600.0,
       "current_price_pln": 39.57,
       "landed_cost_pln": 117.81,
@@ -12174,7 +12174,7 @@
       "battery_type": "none",
       "first_seen": "2026-11-10 15:56 UTC",
       "first_seen_date": "2026-11-10",
-      "last_seen": "2026-12-19 07:38 UTC",
+      "last_seen": "2026-12-19 13:58 UTC",
       "current_price_jpy": 3500.0,
       "current_price_pln": 86.55,
       "landed_cost_pln": 177.24,
@@ -12204,7 +12204,7 @@
       "battery_type": "none",
       "first_seen": "2026-11-10 15:56 UTC",
       "first_seen_date": "2026-11-10",
-      "last_seen": "2026-12-19 07:38 UTC",
+      "last_seen": "2026-12-19 13:58 UTC",
       "current_price_jpy": 2980.0,
       "current_price_pln": 73.69,
       "landed_cost_pln": 160.97,
@@ -12233,7 +12233,7 @@
       "battery_type": "none",
       "first_seen": "2026-11-10 15:56 UTC",
       "first_seen_date": "2026-11-10",
-      "last_seen": "2026-12-19 07:38 UTC",
+      "last_seen": "2026-12-19 13:58 UTC",
       "current_price_jpy": 1400.0,
       "current_price_pln": 35.67,
       "landed_cost_pln": 124.06,
@@ -12274,7 +12274,7 @@
       "battery_type": "none",
       "first_seen": "2026-11-10 15:56 UTC",
       "first_seen_date": "2026-11-10",
-      "last_seen": "2026-12-19 07:38 UTC",
+      "last_seen": "2026-12-19 13:58 UTC",
       "current_price_jpy": 2880.0,
       "current_price_pln": 73.94,
       "landed_cost_pln": 160.97,
@@ -12310,7 +12310,7 @@
       "battery_type": "none",
       "first_seen": "2026-11-10 15:56 UTC",
       "first_seen_date": "2026-11-10",
-      "last_seen": "2026-12-19 07:38 UTC",
+      "last_seen": "2026-12-19 13:58 UTC",
       "current_price_jpy": 2400.0,
       "current_price_pln": 61.71,
       "landed_cost_pln": 186.62,
@@ -12390,7 +12390,7 @@
       "battery_type": "none",
       "first_seen": "2026-11-10 15:56 UTC",
       "first_seen_date": "2026-11-10",
-      "last_seen": "2026-12-19 07:38 UTC",
+      "last_seen": "2026-12-19 13:58 UTC",
       "current_price_jpy": 1980.0,
       "current_price_pln": 48.96,
       "landed_cost_pln": 129.69,
@@ -12419,7 +12419,7 @@
       "battery_type": "none",
       "first_seen": "2026-11-10 15:56 UTC",
       "first_seen_date": "2026-11-10",
-      "last_seen": "2026-12-19 07:38 UTC",
+      "last_seen": "2026-12-19 13:58 UTC",
       "current_price_jpy": 3600.0,
       "current_price_pln": 89.02,
       "landed_cost_pln": 180.36,
@@ -12449,7 +12449,7 @@
       "battery_type": "none",
       "first_seen": "2026-11-10 15:56 UTC",
       "first_seen_date": "2026-11-10",
-      "last_seen": "2026-12-19 07:38 UTC",
+      "last_seen": "2026-12-19 13:58 UTC",
       "current_price_jpy": 2100.0,
       "current_price_pln": 53.5,
       "landed_cost_pln": 161.6,
@@ -12528,7 +12528,7 @@
       "battery_type": "none",
       "first_seen": "2026-11-10 15:56 UTC",
       "first_seen_date": "2026-11-10",
-      "last_seen": "2026-12-19 07:38 UTC",
+      "last_seen": "2026-12-19 13:58 UTC",
       "current_price_jpy": 2100.0,
       "current_price_pln": 52.15,
       "landed_cost_pln": 186.3,
@@ -12605,7 +12605,7 @@
       "battery_type": "li-ion",
       "first_seen": "2026-11-10 15:56 UTC",
       "first_seen_date": "2026-11-10",
-      "last_seen": "2026-12-19 07:38 UTC",
+      "last_seen": "2026-12-19 13:58 UTC",
       "current_price_jpy": 2680.0,
       "current_price_pln": 66.27,
       "landed_cost_pln": 157.91,
@@ -12635,7 +12635,7 @@
       "battery_type": "li-ion",
       "first_seen": "2026-11-10 15:56 UTC",
       "first_seen_date": "2026-11-10",
-      "last_seen": "2026-12-19 07:38 UTC",
+      "last_seen": "2026-12-19 13:58 UTC",
       "current_price_jpy": 9400.0,
       "current_price_pln": 234.31,
       "landed_cost_pln": 377.52,
@@ -12683,7 +12683,7 @@
       "battery_type": "li-ion",
       "first_seen": "2026-11-10 15:56 UTC",
       "first_seen_date": "2026-11-10",
-      "last_seen": "2026-12-19 07:38 UTC",
+      "last_seen": "2026-12-19 13:58 UTC",
       "current_price_jpy": 16500.0,
       "current_price_pln": 409.91,
       "landed_cost_pln": 605.87,
@@ -12709,7 +12709,7 @@
       ],
       "is_trading": true,
       "is_disappeared": true,
-      "disappeared_at": "2026-12-19 07:38 UTC"
+      "disappeared_at": "2026-12-19 13:58 UTC"
     },
     "m52876779531": {
       "id": "m52876779531",
@@ -12721,7 +12721,7 @@
       "battery_type": "li-ion",
       "first_seen": "2026-11-10 15:56 UTC",
       "first_seen_date": "2026-11-10",
-      "last_seen": "2026-12-19 07:38 UTC",
+      "last_seen": "2026-12-19 13:58 UTC",
       "current_price_jpy": 23400.0,
       "current_price_pln": 578.66,
       "landed_cost_pln": 806.08,
@@ -12751,7 +12751,7 @@
       "battery_type": "li-ion",
       "first_seen": "2026-11-10 15:56 UTC",
       "first_seen_date": "2026-11-10",
-      "last_seen": "2026-12-19 07:38 UTC",
+      "last_seen": "2026-12-19 13:58 UTC",
       "current_price_jpy": 2600.0,
       "current_price_pln": 65.19,
       "landed_cost_pln": 155.42,
@@ -12793,7 +12793,7 @@
       "battery_type": "li-ion",
       "first_seen": "2026-11-10 15:56 UTC",
       "first_seen_date": "2026-11-10",
-      "last_seen": "2026-12-19 07:38 UTC",
+      "last_seen": "2026-12-19 13:58 UTC",
       "current_price_jpy": 2300.0,
       "current_price_pln": 59.07,
       "landed_cost_pln": 196.08,
@@ -12857,7 +12857,7 @@
       "battery_type": "none",
       "first_seen": "2026-11-10 15:56 UTC",
       "first_seen_date": "2026-11-10",
-      "last_seen": "2026-12-19 07:38 UTC",
+      "last_seen": "2026-12-19 13:58 UTC",
       "current_price_jpy": 1480.0,
       "current_price_pln": 38.02,
       "landed_cost_pln": 123.5,
@@ -12892,7 +12892,7 @@
       "battery_type": "none",
       "first_seen": "2026-11-10 15:56 UTC",
       "first_seen_date": "2026-11-10",
-      "last_seen": "2026-12-19 07:38 UTC",
+      "last_seen": "2026-12-19 13:58 UTC",
       "current_price_jpy": 18040.0,
       "current_price_pln": 462.65,
       "landed_cost_pln": 660.38,
@@ -12927,7 +12927,7 @@
       "battery_type": "none",
       "first_seen": "2026-11-10 15:56 UTC",
       "first_seen_date": "2026-11-10",
-      "last_seen": "2026-12-19 07:38 UTC",
+      "last_seen": "2026-12-19 13:58 UTC",
       "current_price_jpy": 25750.0,
       "current_price_pln": 636.77,
       "landed_cost_pln": 885.92,
@@ -12957,7 +12957,7 @@
       "battery_type": "none",
       "first_seen": "2026-11-10 15:56 UTC",
       "first_seen_date": "2026-11-10",
-      "last_seen": "2026-12-19 07:38 UTC",
+      "last_seen": "2026-12-19 13:58 UTC",
       "current_price_jpy": 11000.0,
       "current_price_pln": 282.11,
       "landed_cost_pln": 646.6,
@@ -13004,15 +13004,15 @@
       "battery_type": "none",
       "first_seen": "2026-11-10 15:56 UTC",
       "first_seen_date": "2026-11-10",
-      "last_seen": "2026-12-19 07:38 UTC",
-      "current_price_jpy": 3777.0,
-      "current_price_pln": 93.4,
+      "last_seen": "2026-12-19 13:58 UTC",
+      "current_price_jpy": 2500.0,
+      "current_price_pln": 64.18,
       "landed_cost_pln": 198.55,
       "est_pl_value": 490.0,
       "est_margin_pln": 291.45,
       "roi_percent": 146.8,
-      "status": "Dostępne",
-      "is_active": true,
+      "status": "W trakcie transakcji",
+      "is_active": false,
       "is_sold": false,
       "sold_at": "2026-11-10 16:13 UTC",
       "price_history": [
@@ -13020,8 +13020,15 @@
           "timestamp": "2026-11-10 15:56 UTC",
           "price_jpy": 3777.0,
           "price_pln": 93.4
+        },
+        {
+          "timestamp": "2026-12-19 13:58 UTC",
+          "price_jpy": 2500.0,
+          "price_pln": 64.18,
+          "previous_price_jpy": 3777.0
         }
-      ]
+      ],
+      "is_trading": true
     },
     "m11758910107": {
       "id": "m11758910107",
@@ -13033,7 +13040,7 @@
       "battery_type": "none",
       "first_seen": "2026-11-10 15:59 UTC",
       "first_seen_date": "2026-11-10",
-      "last_seen": "2026-12-19 07:38 UTC",
+      "last_seen": "2026-12-19 13:58 UTC",
       "current_price_jpy": 3000.0,
       "current_price_pln": 74.19,
       "landed_cost_pln": 161.6,
@@ -13063,7 +13070,7 @@
       "battery_type": "li-ion",
       "first_seen": "2026-11-10 16:34 UTC",
       "first_seen_date": "2026-11-10",
-      "last_seen": "2026-12-19 07:38 UTC",
+      "last_seen": "2026-12-19 13:58 UTC",
       "current_price_jpy": 9800.0,
       "current_price_pln": 242.34,
       "landed_cost_pln": 380.64,
@@ -13093,7 +13100,7 @@
       "battery_type": "li-ion",
       "first_seen": "2026-11-10 16:34 UTC",
       "first_seen_date": "2026-11-10",
-      "last_seen": "2026-12-19 07:38 UTC",
+      "last_seen": "2026-12-19 13:58 UTC",
       "current_price_jpy": 8980.0,
       "current_price_pln": 222.07,
       "landed_cost_pln": 354.99,
@@ -13113,7 +13120,7 @@
       ],
       "is_excluded": true,
       "is_disappeared": true,
-      "disappeared_at": "2026-12-19 07:38 UTC"
+      "disappeared_at": "2026-12-19 13:58 UTC"
     },
     "m56183618041": {
       "id": "m56183618041",
@@ -13125,7 +13132,7 @@
       "battery_type": "li-ion",
       "first_seen": "2026-11-10 16:34 UTC",
       "first_seen_date": "2026-11-10",
-      "last_seen": "2026-12-19 07:38 UTC",
+      "last_seen": "2026-12-19 13:58 UTC",
       "current_price_jpy": 8600.0,
       "current_price_pln": 220.56,
       "landed_cost_pln": 349.37,
@@ -13166,7 +13173,7 @@
       "battery_type": "li-ion",
       "first_seen": "2026-11-10 16:34 UTC",
       "first_seen_date": "2026-11-10",
-      "last_seen": "2026-12-19 07:38 UTC",
+      "last_seen": "2026-12-19 13:58 UTC",
       "current_price_jpy": 8280.0,
       "current_price_pln": 206.4,
       "landed_cost_pln": 349.37,
@@ -13202,7 +13209,7 @@
       "battery_type": "none",
       "first_seen": "2026-11-11 10:26 UTC",
       "first_seen_date": "2026-11-11",
-      "last_seen": "2026-12-19 07:38 UTC",
+      "last_seen": "2026-12-19 13:58 UTC",
       "current_price_jpy": 5800.0,
       "current_price_pln": 143.43,
       "landed_cost_pln": 261.84,
@@ -13221,7 +13228,7 @@
         }
       ],
       "is_disappeared": true,
-      "disappeared_at": "2026-12-19 07:38 UTC"
+      "disappeared_at": "2026-12-19 13:58 UTC"
     },
     "m82910492817": {
       "id": "m82910492817",
@@ -13233,7 +13240,7 @@
       "battery_type": "none",
       "first_seen": "2026-11-11 10:26 UTC",
       "first_seen_date": "2026-11-11",
-      "last_seen": "2026-12-19 07:38 UTC",
+      "last_seen": "2026-12-19 13:58 UTC",
       "current_price_jpy": 8900.0,
       "current_price_pln": 220.09,
       "landed_cost_pln": 358.82,
@@ -13252,7 +13259,7 @@
         }
       ],
       "is_disappeared": true,
-      "disappeared_at": "2026-12-19 07:38 UTC"
+      "disappeared_at": "2026-12-19 13:58 UTC"
     },
     "m61928301924": {
       "id": "m61928301924",
@@ -13264,7 +13271,7 @@
       "battery_type": "none",
       "first_seen": "2026-11-11 10:26 UTC",
       "first_seen_date": "2026-11-11",
-      "last_seen": "2026-12-19 07:38 UTC",
+      "last_seen": "2026-12-19 13:58 UTC",
       "current_price_jpy": 14800.0,
       "current_price_pln": 365.99,
       "landed_cost_pln": 556.03,
@@ -13283,7 +13290,7 @@
         }
       ],
       "is_disappeared": true,
-      "disappeared_at": "2026-12-19 07:38 UTC"
+      "disappeared_at": "2026-12-19 13:58 UTC"
     },
     "m73829102834": {
       "id": "m73829102834",
@@ -13295,7 +13302,7 @@
       "battery_type": "none",
       "first_seen": "2026-11-11 10:26 UTC",
       "first_seen_date": "2026-11-11",
-      "last_seen": "2026-12-19 07:38 UTC",
+      "last_seen": "2026-12-19 13:58 UTC",
       "current_price_jpy": 10500.0,
       "current_price_pln": 259.65,
       "landed_cost_pln": 421.51,
@@ -13314,7 +13321,7 @@
         }
       ],
       "is_disappeared": true,
-      "disappeared_at": "2026-12-19 07:38 UTC"
+      "disappeared_at": "2026-12-19 13:58 UTC"
     },
     "m84920193845": {
       "id": "m84920193845",
@@ -13326,7 +13333,7 @@
       "battery_type": "none",
       "first_seen": "2026-11-11 10:26 UTC",
       "first_seen_date": "2026-11-11",
-      "last_seen": "2026-12-19 07:38 UTC",
+      "last_seen": "2026-12-19 13:58 UTC",
       "current_price_jpy": 5200.0,
       "current_price_pln": 128.59,
       "landed_cost_pln": 255.72,
@@ -13345,7 +13352,7 @@
         }
       ],
       "is_disappeared": true,
-      "disappeared_at": "2026-12-19 07:38 UTC"
+      "disappeared_at": "2026-12-19 13:58 UTC"
     },
     "m95039281746": {
       "id": "m95039281746",
@@ -13357,7 +13364,7 @@
       "battery_type": "none",
       "first_seen": "2026-11-11 10:26 UTC",
       "first_seen_date": "2026-11-11",
-      "last_seen": "2026-12-19 07:38 UTC",
+      "last_seen": "2026-12-19 13:58 UTC",
       "current_price_jpy": 7500.0,
       "current_price_pln": 185.47,
       "landed_cost_pln": 327.68,
@@ -13376,7 +13383,7 @@
         }
       ],
       "is_disappeared": true,
-      "disappeared_at": "2026-12-19 07:38 UTC"
+      "disappeared_at": "2026-12-19 13:58 UTC"
     },
     "m10293847561": {
       "id": "m10293847561",
@@ -13388,7 +13395,7 @@
       "battery_type": "none",
       "first_seen": "2026-11-11 10:26 UTC",
       "first_seen_date": "2026-11-11",
-      "last_seen": "2026-12-19 07:38 UTC",
+      "last_seen": "2026-12-19 13:58 UTC",
       "current_price_jpy": 8800.0,
       "current_price_pln": 217.62,
       "landed_cost_pln": 368.34,
@@ -13407,7 +13414,7 @@
         }
       ],
       "is_disappeared": true,
-      "disappeared_at": "2026-12-19 07:38 UTC"
+      "disappeared_at": "2026-12-19 13:58 UTC"
     },
     "m21304958671": {
       "id": "m21304958671",
@@ -13419,7 +13426,7 @@
       "battery_type": "none",
       "first_seen": "2026-11-11 10:26 UTC",
       "first_seen_date": "2026-11-11",
-      "last_seen": "2026-12-19 07:38 UTC",
+      "last_seen": "2026-12-19 13:58 UTC",
       "current_price_jpy": 12000.0,
       "current_price_pln": 296.75,
       "landed_cost_pln": 468.44,
@@ -13438,7 +13445,7 @@
         }
       ],
       "is_disappeared": true,
-      "disappeared_at": "2026-12-19 07:38 UTC"
+      "disappeared_at": "2026-12-19 13:58 UTC"
     }
   },
   "sales_log": [
