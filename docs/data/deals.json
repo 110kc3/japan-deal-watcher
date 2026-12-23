@@ -2,7 +2,7 @@
   "meta": {
     "schema_version": 3,
     "app_version": "3.1.1",
-    "generated_at": "2026-12-23T17:06:31Z",
+    "generated_at": "2026-12-23T17:46:25Z",
     "exchange_rates": {
       "rate_jpy": 0.025678,
       "rate_eur": 4.4388,
@@ -150,7 +150,7 @@
         "fetch_errors": 6,
         "available": 17,
         "running_low": true,
-        "last_observed_at": "2026-12-23T17:07:07Z"
+        "last_observed_at": "2026-12-23T17:47:01Z"
       },
       "yahoo": {
         "records": 73,
@@ -282,7 +282,7 @@
       "price_pln_raw": 38.0,
       "buy_now_price_jpy": null,
       "ends_at": null,
-      "observed_at": "2026-12-23T17:07:04Z",
+      "observed_at": "2026-12-23T17:46:58Z",
       "landed_cost_pln": 123.24,
       "est_pl_value": 420.0,
       "est_margin_pln": 210.18,
@@ -305,7 +305,7 @@
           ]
         },
         "availability": "available",
-        "observed_at": "2026-12-23T17:07:04Z",
+        "observed_at": "2026-12-23T17:46:58Z",
         "age_minutes_at_export": 0,
         "valuation": {
           "evidence": "estimate",
@@ -403,7 +403,7 @@
       "price_pln_raw": 59.06,
       "buy_now_price_jpy": null,
       "ends_at": null,
-      "observed_at": "2026-12-23T17:07:03Z",
+      "observed_at": "2026-12-23T17:46:56Z",
       "landed_cost_pln": 149.88,
       "est_pl_value": 280.0,
       "est_margin_pln": 57.4,
@@ -429,7 +429,7 @@
           ]
         },
         "availability": "available",
-        "observed_at": "2026-12-23T17:07:03Z",
+        "observed_at": "2026-12-23T17:46:56Z",
         "age_minutes_at_export": 0,
         "valuation": {
           "evidence": "estimate",
@@ -527,7 +527,7 @@
       "price_pln_raw": 89.87,
       "buy_now_price_jpy": null,
       "ends_at": null,
-      "observed_at": "2026-12-23T17:06:55Z",
+      "observed_at": "2026-12-23T17:46:48Z",
       "landed_cost_pln": 182.53,
       "est_pl_value": 220.0,
       "est_margin_pln": -29.31,
@@ -551,7 +551,7 @@
           ]
         },
         "availability": "available",
-        "observed_at": "2026-12-23T17:06:55Z",
+        "observed_at": "2026-12-23T17:46:48Z",
         "age_minutes_at_export": 0,
         "valuation": {
           "evidence": "estimate",
@@ -649,7 +649,7 @@
       "price_pln_raw": 220.83,
       "buy_now_price_jpy": null,
       "ends_at": null,
-      "observed_at": "2026-12-23T17:06:49Z",
+      "observed_at": "2026-12-23T17:46:42Z",
       "landed_cost_pln": 354.52,
       "est_pl_value": 310.0,
       "est_margin_pln": -120.21,
@@ -674,7 +674,7 @@
           ]
         },
         "availability": "available",
-        "observed_at": "2026-12-23T17:06:49Z",
+        "observed_at": "2026-12-23T17:46:42Z",
         "age_minutes_at_export": 0,
         "valuation": {
           "evidence": "estimate",
@@ -772,7 +772,7 @@
       "price_pln_raw": 282.46,
       "buy_now_price_jpy": null,
       "ends_at": null,
-      "observed_at": "2026-12-23T17:07:05Z",
+      "observed_at": "2026-12-23T17:46:59Z",
       "landed_cost_pln": 438.8,
       "est_pl_value": 320.0,
       "est_margin_pln": -195.48,
@@ -797,7 +797,7 @@
           ]
         },
         "availability": "available",
-        "observed_at": "2026-12-23T17:07:05Z",
+        "observed_at": "2026-12-23T17:46:59Z",
         "age_minutes_at_export": 0,
         "valuation": {
           "evidence": "estimate",
@@ -895,7 +895,7 @@
       "price_pln_raw": 463.23,
       "buy_now_price_jpy": null,
       "ends_at": null,
-      "observed_at": "2026-12-23T17:07:04Z",
+      "observed_at": "2026-12-23T17:46:58Z",
       "landed_cost_pln": 667.48,
       "est_pl_value": 380.0,
       "est_margin_pln": -370.1,
@@ -920,7 +920,7 @@
           ]
         },
         "availability": "available",
-        "observed_at": "2026-12-23T17:07:04Z",
+        "observed_at": "2026-12-23T17:46:58Z",
         "age_minutes_at_export": 0,
         "valuation": {
           "evidence": "estimate",
@@ -1018,7 +1018,7 @@
       "price_pln_raw": 1360.93,
       "buy_now_price_jpy": null,
       "ends_at": null,
-      "observed_at": "2026-12-23T17:06:39Z",
+      "observed_at": "2026-12-23T17:46:33Z",
       "landed_cost_pln": 1796.74,
       "est_pl_value": 380.0,
       "est_margin_pln": -1499.36,
@@ -1043,7 +1043,7 @@
           ]
         },
         "availability": "available",
-        "observed_at": "2026-12-23T17:06:39Z",
+        "observed_at": "2026-12-23T17:46:33Z",
         "age_minutes_at_export": 0,
         "valuation": {
           "evidence": "estimate",
