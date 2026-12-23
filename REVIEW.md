@@ -39,6 +39,12 @@ Suggested order: **1 + 4 → 2 + 3 → 5 + 6**. Consider 7–9 after the first v
 
 ## Current work state
 
+### Scan paused — 2026-12-23
+
+The owner paused the scan, because the watchlist has few live offers and the app does not
+find new ones. See [How often it scans](README.md#how-often-it-scans). The last scheduled
+run before the pause (51390097783) failed only because two scans saved at the same time.
+
 ### Validation findings 1 to 3 — 2026-12-23
 
 - **1, fixed: editions.** A target that names an edition no longer matches an ordinary

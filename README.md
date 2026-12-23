@@ -35,6 +35,17 @@ a listing is in [guide/buying-procedure.md](guide/buying-procedure.md).
 
 ## How often it scans
 
+**Paused by the owner on 2026-12-23.** The workflow `Scan and Publish` is disabled in
+GitHub, so there are no scans and the app is not published again. The app keeps the last
+data and shows its age. While the workflow is disabled, a push to `main` runs no tests.
+To start it again, first add live offers to `data/watchlist.json`, then run:
+
+```bash
+gh workflow enable update-deals.yml --repo 110kc3/japan-deal-watcher
+```
+
+The rest of this section describes the scan when it is enabled.
+
 Expect about three scans a day, not one an hour. The 98 scheduled scans that passed
 between 17 November and 23 December 2026 show:
 
