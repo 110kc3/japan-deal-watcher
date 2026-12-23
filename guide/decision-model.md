@@ -32,7 +32,8 @@ lists available Mercari listings that were rejected, with their reasons.
      verify. In the browser, a stale buy shows as verify, and the details give the age.
    - Scans are usually 7 to 8 hours apart, so listings are stale for most of the day.
      The limit stays at 180 minutes, because Mercari listings can sell within hours.
-   - A network failure is a fetch error, never "sold". The price is never copied from
+   - A network failure is a fetch error, never "sold". Only HTTP status 404 or an empty
+     API answer means removed; an unrecognised page is a fetch error. The price is never copied from
      the watchlist target.
 2. **Identity.**
    - The matcher reads only the seller's own title. It checks for:
@@ -48,6 +49,8 @@ lists available Mercari listings that were rejected, with their reasons.
      - the edition, when the target names one (English and Japanese names are in
        `watcher/edition_matcher.py`).
    - A mismatch is rejected.
+   - ライト joined to a colour word (ライトグレー) is a light colour. Directly after the
+     console name it can also mean a Lite model, so the match is uncertain.
    - An uncertain match, such as a missing title, an unstated lot quantity, or a PSP,
      PS Vita or GBA SP title without the model code of the target, is capped at verify.
    - A console or controller target that names an edition is uncertain when:
@@ -62,6 +65,7 @@ lists available Mercari listings that were rejected, with their reasons.
    - Capped at verify: anything not described as working (or, for a lens, clean).
      "Powers on" (起動確認) and "factory reset" (初期化済) alone do not confirm that
      it works. A sale as junk (ジャンク) is never confirmed, even with a test claim.
+   - A denied defect, such as 故障ではありません or カビが見られません, is not a defect.
    - A reversed claim, such as 動作品ではありません, does not confirm anything.
 4. **Price.**
    - Cameras and lenses above the owner's cap (100 PLN, converted to JPY at the

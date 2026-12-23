@@ -107,6 +107,13 @@ CONSOLE_CODES = {
 }
 LISTED_CONSOLE_CODE = re.compile(rf"\s*[/&,、・と]\s*([123]000){NOT_A_PRICE_OR_COUNT}")
 CODES_THAT_SEPARATE_MODELS = {"psp", "pch", "ags"}
+COLOUR_WORD = (
+    r"(?:ブルー|グレー|グレイ|ピンク|グリーン|イエロー|パープル|ブラウン|オレンジ|レッド|ベージュ|シルバー|ゴールド|ブラック"
+    r"|ターコイズ|コーラル|ラベンダー|ローズ)"
+)
+LITE_MODEL = re.compile(rf"lite|ライト(?!{COLOUR_WORD})|(?:switch|スイッチ|(?<!3)ds)ライト")
+LITE_OR_COLOUR = re.compile(rf"(?:switch|スイッチ|(?<!3)ds)\s+ライト(?={COLOUR_WORD})")
+LITE_UNCLEAR = "Tytuł nie rozstrzyga, czy ライト to model Lite, czy jasny kolor"
 QUANTITY_IN_TARGET = re.compile(r"(\d{1,3})\s*(?:szt|gier|kartridży|kartridzy|konsol|kartonów|umd|items)", re.IGNORECASE)
 QUANTITY_IN_TITLE = re.compile(r"(\d{1,3})\s*(?:本|点|台|枚)")
 
@@ -269,11 +276,15 @@ def check_platform(title: str, target_model: str, category_id: str, kind: str) -
 def check_variant(title: str, target_model: str, category_id: str) -> Optional[ProductMatchResult]:
     target = normalise(target_model)
     if category_id == "nintendo_switch_lite" or "switch lite" in target:
-        if not re.search(r"lite|ライト|hdh-001", title):
+        if not LITE_MODEL.search(title) and "hdh-001" not in title:
+            if LITE_OR_COLOUR.search(title):
+                return ProductMatchResult(UNCERTAIN, [LITE_UNCLEAR])
             return ProductMatchResult(MISMATCH, ["Switch zamiast Switch Lite"])
     elif category_id == "nintendo_switch" or "switch" in target:
-        if re.search(r"lite|ライト|hdh-001", title):
+        if LITE_MODEL.search(title) or "hdh-001" in title:
             return ProductMatchResult(MISMATCH, ["Switch Lite zamiast Switch"])
+        if LITE_OR_COLOUR.search(title):
+            return ProductMatchResult(UNCERTAIN, [LITE_UNCLEAR])
     if re.search(r"switch\s*2|スイッチ\s*2", title) and not re.search(r"switch\s*2", target):
         return ProductMatchResult(MISMATCH, ["Switch 2 zamiast wskazanego modelu"])
     if ("有機el" in title or "oled" in title) and "switch" in target and "oled" not in target:
@@ -298,7 +309,7 @@ def check_variant(title: str, target_model: str, category_id: str) -> Optional[P
     if target_platform(category_id, target_model) == "ds":
         target_lite = "lite" in target
         target_dsi = bool(re.search(r"dsi", target))
-        title_lite = bool(re.search(r"lite|ライト|usg-001", title))
+        title_lite = bool(LITE_MODEL.search(title)) or "usg-001" in title
         title_dsi = bool(re.search(r"dsi", title))
         if target_lite and title_dsi:
             return ProductMatchResult(MISMATCH, ["DSi zamiast DS Lite"])

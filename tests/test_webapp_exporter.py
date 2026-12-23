@@ -112,6 +112,12 @@ class FeedAuditTests(unittest.TestCase):
         self.assertTrue(any("mismatch" in p for p in problems))
         self.assertTrue(any("forbidden wording" in p for p in problems))
 
+    def test_seller_wording_does_not_stop_the_feed(self):
+        feed = exporter([mercari_observation()]).build_feed()
+        feed["mercari_deals"][0]["seller_title"] += " GUARANTEED"
+        feed["mercari_deals"][0]["description_snippet"] = "100% guarantee"
+        self.assertEqual(audit_feed(feed), [])
+
     def test_audit_flags_buy_without_evidence(self):
         feed = exporter([mercari_observation()]).build_feed()
         feed["mercari_deals"][0]["decision"]["verdict"] = "buy"

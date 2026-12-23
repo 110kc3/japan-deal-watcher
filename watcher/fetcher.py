@@ -11,6 +11,7 @@ from datetime import datetime, timezone
 from .config import USER_AGENT, REQUEST_TIMEOUT
 from .checks import (
     DEFECT_KEYWORDS,
+    DENIED_DEFECT,
     UNTESTED_KEYWORDS,
     CLEAN_OPTICS_KEYWORDS,
     CONFIRMED_WORKING_KEYWORDS,
@@ -59,6 +60,8 @@ def classify_condition(text, item_condition="", custom_note=""):
     cleaned = cleaned.replace("電池液漏れ無", "液漏れなし")
     cleaned = cleaned.replace("液漏れ無", "液漏れなし")
     cleaned = cleaned.replace("異常無", "異常なし")
+
+    cleaned = DENIED_DEFECT.sub(" ", cleaned)
 
     for trap in TRAP_KEYWORDS:
         if trap in cleaned:
@@ -228,8 +231,8 @@ def utc_now_iso():
 
 
 def is_not_found_error(error):
-    message = str(error)
-    return "404" in message or "not found" in message.lower() or type(error).__name__ in {"NotFound", "ItemNotFound"}
+    status_code = getattr(getattr(error, "response", None), "status_code", None)
+    return status_code == 404 or type(error).__name__ in {"NotFound", "ItemNotFound"}
 
 
 def mercapi_availability(raw_status):
@@ -322,7 +325,7 @@ class DealFetcher:
 def parse_mercari_html(html):
     price_match = re.search(r'product:price:amount"\s*content="(\d+)"', html)
     if not price_match:
-        return {"availability": REMOVED}
+        return {"availability": FETCH_ERROR, "error": "unrecognised page"}
     title_match = re.search(r"<title>(.*?)</title>", html)
     title = title_match.group(1).split(" - ")[0].strip() if title_match else ""
     image_match = re.search(r'<meta property=["\']og:image["\'] content=["\']([^"\']+)["\']', html)

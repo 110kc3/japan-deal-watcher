@@ -57,6 +57,19 @@ Suggested order: **1 + 4 → 2 + 3 → 5 + 6**. Consider 7–9 after the first v
 - **Not covered:** a target that names only a colour, such as "Spice Orange", can still
   match another colour.
 
+### Bug repair b3 to b6 — 2026-12-23
+
+- **b3, light colours:** ライト joined to a colour word (ライトグレー) is a colour, not a
+  Lite model. Directly after the console name it stays unclear, so the match is uncertain.
+  Edition targets still need the edition name in the title.
+- **b4, denied defects:** "no defect" written with が, も or では, or as カビありません, no
+  longer makes a listing broken. A different defect in the same text still does.
+- **b5, feed audit:** the forbidden-wording check skips the seller's title and
+  description. It still checks all text that this project writes.
+- **b6, removed listings:** only HTTP status 404 or an empty API answer means removed.
+  An unrecognised page, such as a challenge page, is a fetch error.
+- **Effect on the committed data:** none of the 99 stored Mercari listings changed.
+
 ### Bug repair b1 and b2 — 2026-12-23
 
 - **Condition:** "powers on", "factory reset", junk sales, power failures and reversed
@@ -68,7 +81,6 @@ Suggested order: **1 + 4 → 2 + 3 → 5 + 6**. Consider 7–9 after the first v
   GBA SP listing became uncertain. Three other listings changed only their condition
   label. This check used the stored 240-character descriptions; the hourly scan reads
   the full text.
-- Low findings b3 to b6 of the same bug check are still open.
 
 ### Choices 1–4 — 2026-12-15
 

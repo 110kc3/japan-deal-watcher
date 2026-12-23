@@ -116,6 +116,48 @@ class ConsoleModelCodeTests(unittest.TestCase):
         self.assertNotEqual(result.status, MISMATCH, result.reason)
 
 
+class LightColourTests(unittest.TestCase):
+    def assert_verdicts(self, expected, cases):
+        for model, category, title in cases:
+            with self.subTest(title=title):
+                self.assertEqual(verdict(model, category, title).status, expected)
+
+    def test_a_light_colour_is_not_a_lite_model(self):
+        self.assert_verdicts(MATCH, [
+            ("Nintendo Switch", "nintendo_switch", "Nintendo Switch 本体 ライトグレー"),
+            ("Nintendo DSi", "nintendo_ds_handhelds", "ニンテンドーDSi 本体 ライトブルー"),
+            ("Nintendo DSi", "nintendo_ds_handhelds", "ニンテンドーDSi ライトブルー 本体"),
+        ])
+        self.assert_verdicts(MISMATCH, [
+            ("Nintendo Switch Lite", "nintendo_switch_lite", "Nintendo Switch 本体 ライトグレー"),
+        ])
+
+    def test_a_lite_model_is_still_recognised(self):
+        self.assert_verdicts(MISMATCH, [
+            ("Nintendo Switch", "nintendo_switch", "Nintendo Switch ライト 本体"),
+            ("Nintendo Switch", "nintendo_switch", "Nintendo Switch ライト グレー 本体"),
+            ("Nintendo Switch", "nintendo_switch", "スイッチライトグレー 本体"),
+            ("Nintendo Switch", "nintendo_switch", "Nintendo Switch Lite ライトブルー 本体"),
+            ("Nintendo DSi", "nintendo_ds_handhelds", "ニンテンドーDSライト 本体"),
+            ("Nintendo DSi", "nintendo_ds_handhelds", "ニンテンドーDSライトブルー 本体"),
+        ])
+        self.assert_verdicts(MATCH, [
+            ("Nintendo Switch Lite", "nintendo_switch_lite", "スイッチライトグレー 本体"),
+        ])
+
+    def test_an_ambiguous_light_word_needs_checking(self):
+        self.assert_verdicts(UNCERTAIN, [
+            ("Nintendo Switch", "nintendo_switch", "Nintendo Switch ライトグレー 本体"),
+            ("Nintendo Switch Lite", "nintendo_switch_lite", "Nintendo Switch ライトグレー 本体"),
+        ])
+
+    def test_a_light_colour_does_not_match_an_edition_target(self):
+        self.assert_verdicts(UNCERTAIN, [
+            ("Nintendo Switch Monster Hunter Rise Edition", "nintendo_switch", "Nintendo Switch 本体 ライトグレー"),
+            ("Nintendo DSi Dialga & Palkia Edition", "nintendo_ds_handhelds", "ニンテンドーDSi 本体 ライトブルー"),
+        ])
+
+
 class UncertainTests(unittest.TestCase):
     def test_missing_seller_title_is_uncertain(self):
         result = ProductMatcher.verify_deal({"model": "Nintendo DS Lite", "category_id": "nintendo_ds_handhelds"}, {})

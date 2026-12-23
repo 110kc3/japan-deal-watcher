@@ -1,6 +1,7 @@
 import unittest
+from types import SimpleNamespace
 from unittest.mock import patch, MagicMock
-from watcher.fetcher import DealFetcher, classify_condition
+from watcher.fetcher import DealFetcher, classify_condition, is_not_found_error, parse_mercari_html
 
 class TestFetcher(unittest.TestCase):
     def setUp(self):
@@ -98,6 +99,26 @@ class TestFetcher(unittest.TestCase):
             "動作確認済みです。電源は入ります",
         ])
 
+    def test_denied_defect_is_not_broken(self):
+        self.assert_condition_type("confirmed_working", [
+            "レンズにカビが見られません 動作確認済み",
+            "スティックドリフトもありません 動作確認済み",
+            "故障ではありません 動作確認済み",
+            "液漏れがなく動作確認済み",
+            "カビありません。動作確認済み",
+        ])
+
+    def test_defect_next_to_a_denial_stays_broken(self):
+        self.assert_condition_type("broken", [
+            "ヒビが無数にあります 動作確認済み",
+            "故障がないわけではありません 動作確認済み",
+            "故障がないとは言えません 動作確認済み",
+            "故障がないか不明",
+            "ドリフトが確認済み",
+            "液漏れもありませんが、画面割れがあります",
+            "カビが見られます 動作確認済み",
+        ])
+
     def test_http_observation_records_seller_title_and_time(self):
         with patch("urllib.request.urlopen") as mock_open:
             mock_resp = MagicMock()
@@ -144,6 +165,18 @@ class TestFetcher(unittest.TestCase):
             mock_open.side_effect = TimeoutError()
             res = self.fetcher.fetch_item_info("m1234567890", {})
         self.assertEqual(res["availability"], "fetch_error")
+
+    def test_only_a_404_status_means_removed(self):
+        too_many = Exception("429 Too Many Requests for m21958640471")
+        missing = Exception("gone")
+        missing.response = SimpleNamespace(status_code=404)
+        limited = Exception("not found in cache")
+        limited.response = SimpleNamespace(status_code=429)
+        self.assertEqual([is_not_found_error(e) for e in (too_many, missing, limited)], [False, True, False])
+
+    def test_an_unrecognised_page_is_a_fetch_error(self):
+        observation = parse_mercari_html("<html><title>Just a moment...</title></html>")
+        self.assertEqual(observation["availability"], "fetch_error")
 
     def test_synthetic_target_is_not_an_offer(self):
         res = self.fetcher.fetch_item_info("danshari_box", {"target_price_jpy": 3000})

@@ -19,6 +19,16 @@ FORBIDDEN_WORDING = re.compile(
     re.IGNORECASE,
 )
 
+SELLER_TEXT_FIELDS = {"seller_title", "description_snippet"}
+
+
+def without_seller_text(value: Any) -> Any:
+    if isinstance(value, dict):
+        return {key: without_seller_text(item) for key, item in value.items() if key not in SELLER_TEXT_FIELDS}
+    if isinstance(value, list):
+        return [without_seller_text(item) for item in value]
+    return value
+
 
 def link_problems(record_id: str, links: Dict[str, Any]) -> List[str]:
     problems = []
@@ -86,6 +96,7 @@ def audit_feed(feed: Dict[str, Any]) -> List[str]:
     for entry in feed.get("finished_auctions", []):
         if not entry.get("observed_at") or entry.get("outcome") != "ended_unconfirmed":
             problems.append(f"finished auction {entry.get('id')} lacks a real observation")
-    if FORBIDDEN_WORDING.search(json.dumps(feed, ensure_ascii=False)):
-        problems.append(f"feed contains forbidden wording: {FORBIDDEN_WORDING.search(json.dumps(feed, ensure_ascii=False)).group(0)}")
+    forbidden = FORBIDDEN_WORDING.search(json.dumps(without_seller_text(feed), ensure_ascii=False))
+    if forbidden:
+        problems.append(f"feed contains forbidden wording: {forbidden.group(0)}")
     return problems
