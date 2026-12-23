@@ -14,6 +14,11 @@ from .checks import (
     UNTESTED_KEYWORDS,
     CLEAN_OPTICS_KEYWORDS,
     CONFIRMED_WORKING_KEYWORDS,
+    POWER_ON_ONLY_KEYWORDS,
+    POWER_FAILURE,
+    UNFINISHED_CHECK,
+    JUNK_SALE,
+    find_affirmed_keyword,
     TRAP_KEYWORDS,
     is_camera_item
 )
@@ -99,16 +104,41 @@ def classify_condition(text, item_condition="", custom_note=""):
                     "matched_flag": kw
                 }
 
-    for kw in sorted(UNTESTED_KEYWORDS, key=len, reverse=True):
-        if kw in cleaned:
-            return {
-                "is_broken": False,
-                "is_untested": True,
-                "is_working": False,
-                "condition_type": "untested_opportunity",
-                "condition_badge": "Działanie niesprawdzone przez sprzedawcę",
-                "matched_flag": kw
-            }
+    power_failure = POWER_FAILURE.search(cleaned)
+    if power_failure:
+        return {
+            "is_broken": True,
+            "is_untested": False,
+            "is_working": False,
+            "condition_type": "broken",
+            "condition_badge": "❌ Uszkodzony (Wykluczone)",
+            "matched_flag": power_failure.group(0)
+        }
+
+    unfinished_check = UNFINISHED_CHECK.search(cleaned)
+    untested_flag = next(
+        (kw for kw in sorted(UNTESTED_KEYWORDS, key=len, reverse=True) if kw in cleaned),
+        unfinished_check.group(0) if unfinished_check else None,
+    )
+    if untested_flag:
+        return {
+            "is_broken": False,
+            "is_untested": True,
+            "is_working": False,
+            "condition_type": "untested_opportunity",
+            "condition_badge": "Działanie niesprawdzone przez sprzedawcę",
+            "matched_flag": untested_flag
+        }
+
+    if JUNK_SALE.search(cleaned):
+        return {
+            "is_broken": False,
+            "is_untested": True,
+            "is_working": None,
+            "condition_type": "unknown",
+            "condition_badge": "⚠️ Sprzedawany jako ジャンク (bez gwarancji działania)",
+            "matched_flag": "ジャンク"
+        }
 
     for kw in CLEAN_OPTICS_KEYWORDS:
         if kw in combined:
@@ -121,16 +151,27 @@ def classify_condition(text, item_condition="", custom_note=""):
                 "matched_flag": kw
             }
 
-    for kw in CONFIRMED_WORKING_KEYWORDS:
-        if kw in combined:
-            return {
-                "is_broken": False,
-                "is_untested": False,
-                "is_working": True,
-                "condition_type": "confirmed_working",
-                "condition_badge": "✅ Sprawny (Potwierdzone)",
-                "matched_flag": kw
-            }
+    working_flag = find_affirmed_keyword(combined, CONFIRMED_WORKING_KEYWORDS)
+    if working_flag:
+        return {
+            "is_broken": False,
+            "is_untested": False,
+            "is_working": True,
+            "condition_type": "confirmed_working",
+            "condition_badge": "✅ Sprawny (Potwierdzone)",
+            "matched_flag": working_flag
+        }
+
+    power_on_flag = find_affirmed_keyword(cleaned, POWER_ON_ONLY_KEYWORDS)
+    if power_on_flag:
+        return {
+            "is_broken": False,
+            "is_untested": True,
+            "is_working": None,
+            "condition_type": "untested_opportunity",
+            "condition_badge": "Potwierdzone tylko uruchomienie lub reset",
+            "matched_flag": power_on_flag
+        }
 
     if not (t.strip() or c.strip()):
         return {

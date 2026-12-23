@@ -42,6 +42,62 @@ class TestFetcher(unittest.TestCase):
         res = classify_condition(negation_text)
         self.assertFalse(res["is_broken"])
 
+    def assert_condition_type(self, expected, phrases):
+        for phrase in phrases:
+            with self.subTest(phrase=phrase):
+                self.assertEqual(classify_condition(phrase)["condition_type"], expected)
+
+    def test_power_on_or_reset_alone_is_not_confirmed_working(self):
+        self.assert_condition_type("untested_opportunity", [
+            "PSP-3000 本体 起動確認のみ",
+            "動作確認済み（起動のみ）",
+            "起動確認済み 本体",
+            "初期化済みです。",
+            "起動確認できませんでした",
+            "動作確認はできていません",
+            "動作確認できておらず",
+            "起動確認しておりません",
+        ])
+
+    def test_console_that_does_not_power_on_is_broken(self):
+        self.assert_condition_type("broken", [
+            "初期化済みですが電源が入りません",
+            "動作確認済みでしたが電源がつきません",
+            "電源は入りません",
+            "電源入らず",
+            "起動できません",
+            "ジャンク 電源が入らなくなりました",
+        ])
+
+    def test_junk_sale_is_never_confirmed_working(self):
+        self.assert_condition_type("unknown", [
+            "PSP-3000 ジャンク 初期化済み",
+            "PSP-3000 本体 ジャンク",
+            "動作確認済みですがジャンク品として出品します",
+            "カビなし ジャンク",
+        ])
+
+    def test_reversed_working_claim_is_not_confirmed(self):
+        self.assert_condition_type("unknown", [
+            "動作品ではありません",
+            "不動作品です",
+            "完動品ではない",
+            "動作確認済みではございません",
+            "動作品かどうか不明",
+        ])
+
+    def test_genuine_working_claims_stay_confirmed(self):
+        self.assert_condition_type("confirmed_working", [
+            "動作確認済み、初期化済みです",
+            "初期化/動作確認済",
+            "動作確認、初期化済み",
+            "起動確認、動作確認済み",
+            "作動確認済",
+            "【動作品】Nikon TW2D",
+            "ジャンクではありません。動作確認済みです",
+            "動作確認済みです。電源は入ります",
+        ])
+
     def test_http_observation_records_seller_title_and_time(self):
         with patch("urllib.request.urlopen") as mock_open:
             mock_resp = MagicMock()

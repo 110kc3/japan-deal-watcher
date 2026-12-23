@@ -44,11 +44,40 @@ CLEAN_OPTICS_KEYWORDS = [
 ]
 
 CONFIRMED_WORKING_KEYWORDS = [
-    "動作確認済み", "動作確認済", "動作品", "完動品", "動作ok",
-    "起動確認", "初期化済", "ボタン正常", "読み込みok", "液晶良好",
+    "動作確認済み", "動作確認済", "作動確認済", "動作確認、初期化済", "動作確認・初期化済", "動作確認/初期化済",
+    "動作品", "完動品", "動作ok",
+    "ボタン正常", "読み込みok", "液晶良好",
     "整備済", "メンテナンス済",
     "シャッター動作ok", "フラッシュ発光ok"
 ]
+
+POWER_ON_ONLY_KEYWORDS = ["起動確認", "初期化済"]
+
+POWER_FAILURE = re.compile(
+    r"電源\s*[がはも]?\s*(?:全く|まったく)?\s*(?:(?:入り|つき|付き|点き)ません|(?:入ら|つか|付か|点か)(?:ない|ず|なく|なかった))"
+    r"|起動\s*[がはも]?\s*(?:しません|しない|せず|しなく|(?:でき|出来)(?:ません|ない|ず|なく))"
+)
+UNFINISHED_CHECK = re.compile(
+    r"(?:起動|動作|作動)確認\s*[がはもを]?\s*(?:"
+    r"(?:でき|出来|し|行って|取れ|とれ)(?:て)?(?:い|おり|おら)?(?:ません|ない|なかった|ず)"
+    r"|せず|不可|不能|なし|無し)"
+    r"|起動(?:確認)?(?:のみ|だけ)"
+)
+JUNK_SALE = re.compile(r"ジャンク(?!(?:品|扱い)?(?:では|じゃ)(?:ありません|ございません|ない|なく))")
+REVERSED_CLAIM = re.compile(
+    r"^(?:み|品|です)*(?:では|じゃ|とは|でも)?(?:ありません|ございません|ない|なく|言えません|いえません)"
+    r"|^(?:み|品)*(?:である|なの)?か(?:どうか|は|、|不明|わか|分か)"
+)
+
+
+def find_affirmed_keyword(text: str, keywords: List[str]) -> Optional[str]:
+    for keyword in keywords:
+        for found in re.finditer(re.escape(keyword), text):
+            has_negative_prefix = text[:found.start()].endswith(("不", "未", "非"))
+            if not has_negative_prefix and not REVERSED_CLAIM.match(text[found.end():]):
+                return keyword
+    return None
+
 
 TRAP_KEYWORDS = [
     "箱のみ", "外箱のみ", "空箱", "パッケージのみ", "説明書のみ", "取扱説明書のみ", "部品取り専用"
@@ -186,6 +215,10 @@ def check_defects(text: str, custom_note: str = "", item_condition: str = "") ->
             is_negated = any(kw + neg in cleaned or kw + "は" + neg in cleaned for neg in negations)
             if not is_negated:
                 return False, f"Wykryto defekt/uszkodzenie: '{kw}' w opisie"
+
+    power_failure = POWER_FAILURE.search(cleaned)
+    if power_failure:
+        return False, f"Wykryto defekt/uszkodzenie: '{power_failure.group(0)}' w opisie"
 
     for trap in TRAP_KEYWORDS:
         if trap in cleaned:

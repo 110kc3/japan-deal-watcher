@@ -39,15 +39,20 @@ lists available Mercari listings that were rejected, with their reasons.
      - the platform;
      - console revisions (Switch, Lite, OLED and Switch 2; New 3DS; LL/XL; DS Lite and
        DSi; GBA SP and Micro);
-     - model codes;
+     - model codes, also when the title writes a space, no separator, or a colour
+       suffix (`PSP 3000`, `PSP3000`, `PSP-3000PB`, `PS Vita 2000`);
      - lot quantities;
      - a model's identifying words.
    - A mismatch is rejected.
-   - An uncertain match, such as a missing title or an unstated lot quantity, is
-     capped at verify.
+   - An uncertain match, such as a missing title, an unstated lot quantity, or a PSP,
+     PS Vita or GBA SP title without the model code of the target, is capped at verify.
 3. **Condition.**
    - Rejected: broken listings, listings for parts, and box-only listings.
+   - A console that does not power on or start is broken.
    - Capped at verify: anything not described as working (or, for a lens, clean).
+     "Powers on" (起動確認) and "factory reset" (初期化済) alone do not confirm that
+     it works. A sale as junk (ジャンク) is never confirmed, even with a test claim.
+   - A reversed claim, such as 動作品ではありません, does not confirm anything.
 4. **Price.**
    - Cameras and lenses above the owner's cap (100 PLN, converted to JPY at the
      current rate) are rejected. The price itself is never changed.

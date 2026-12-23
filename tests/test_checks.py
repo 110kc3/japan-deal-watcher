@@ -115,6 +115,11 @@ class TestChecks(unittest.TestCase):
         self.assertTrue(ok)
         self.assertIn("N/A", msg)
 
+    def test_defect_power_failure(self):
+        ok, msg = check_defects("初期化済みですが電源が入りません")
+        self.assertFalse(ok)
+        self.assertIn("電源が入りません", msg)
+
     def test_expanded_defects_detection(self):
         ok, msg = check_defects("レンズにカビあり。撮影に影響します。")
         self.assertFalse(ok)

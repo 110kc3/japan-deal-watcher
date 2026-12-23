@@ -71,6 +71,51 @@ class VariantTests(unittest.TestCase):
         self.assertEqual(verdict("Nintendo DS Lite", "nintendo_ds_handhelds", "ニンテンドーDSi 本体 ホワイト").status, MISMATCH)
 
 
+class ConsoleModelCodeTests(unittest.TestCase):
+    def assert_verdicts(self, expected, cases):
+        for model, category_id, title in cases:
+            with self.subTest(model=model, title=title):
+                self.assertEqual(verdict(model, category_id, title).status, expected)
+
+    def test_another_model_is_rejected_however_the_code_is_written(self):
+        self.assert_verdicts(MISMATCH, [
+            ("PSP-3000 (CIB)", "psp_handheld", "SONY PSP-1000 本体 ブラック"),
+            ("PSP-3000 (CIB)", "psp_handheld", "SONY PSP 1000 本体 ブラック"),
+            ("PSP-3000 (CIB)", "psp_handheld", "SONY PSP1000本体 ブラック"),
+            ("PSP-3000 (CIB)", "psp_handheld", "SONY PSP　２０００ 本体"),
+            ("PSP-3000 (CIB)", "psp_handheld", "SONY PSP ー 2000 本体"),
+            ("PSP-2000 Felicia Blue", "psp_handheld", "PSP 3000 本体"),
+            ("PSP-2000 Felicia Blue", "psp_handheld", "PSP 本体 3000 ブルー"),
+            ("PSP-2000 Felicia Blue", "psp_handheld", "PSP-3000PB 本体"),
+            ("PCH-1000 OLED", "ps_vita", "PS Vita PCH 2000 本体"),
+            ("PCH-1000 OLED", "ps_vita", "PS Vita 2000 本体"),
+            ("PCH-1000 OLED", "ps_vita", "PSVITA PCH-2000ZA11 本体"),
+            ("Game Boy Advance SP (AGS-101 Brighter LCD)", "gameboy_advance_retro", "ゲームボーイアドバンスSP AGS 001 本体"),
+        ])
+
+    def test_the_target_model_matches_however_the_code_is_written(self):
+        self.assert_verdicts(MATCH, [
+            ("PSP-3000 (CIB)", "psp_handheld", "SONY PSP 3000 本体 ブラック"),
+            ("PSP-3000 (CIB)", "psp_handheld", "SONY PSP-3000PB 本体"),
+            ("PSP-2000 Felicia Blue", "psp_handheld", "裏蓋+バッテリー無し SONY PSP-2000 本体 フェリシアブルー"),
+            ("PCH-2000 Slim", "ps_vita", "PS Vita PCH 2000 本体"),
+            ("Game Boy Advance SP (AGS-101 Brighter LCD)", "gameboy_advance_retro", "ゲームボーイアドバンスSP AGS 101 本体"),
+        ])
+
+    def test_a_title_without_the_code_needs_checking(self):
+        self.assert_verdicts(UNCERTAIN, [
+            ("PSP-3000 (CIB)", "psp_handheld", "SONY PSP 本体 ブラック"),
+            ("PSP-3000 (CIB)", "psp_handheld", "SONY PSP 本体 1000円スタート"),
+            ("PSP-3000 (CIB)", "psp_handheld", "PSP go 本体"),
+            ("PCH-1000 OLED", "ps_vita", "PS Vita 本体 16GB"),
+            ("Game Boy Advance SP (AGS-101 Brighter LCD)", "gameboy_advance_retro", "【美品】任天堂 ゲームボーイアドバンスSP 本体 パールブルー"),
+        ])
+
+    def test_a_lot_target_accepts_each_model_it_lists(self):
+        result = verdict("Sony PSP-1000 / 2000 / 3000 Pakiet Hurtowy", "danshari_mystery_lots", "PSP 3000 まとめ売り")
+        self.assertNotEqual(result.status, MISMATCH, result.reason)
+
+
 class UncertainTests(unittest.TestCase):
     def test_missing_seller_title_is_uncertain(self):
         result = ProductMatcher.verify_deal({"model": "Nintendo DS Lite", "category_id": "nintendo_ds_handhelds"}, {})

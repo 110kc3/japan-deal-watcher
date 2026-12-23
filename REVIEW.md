@@ -39,6 +39,19 @@ Suggested order: **1 + 4 → 2 + 3 → 5 + 6**. Consider 7–9 after the first v
 
 ## Current work state
 
+### Bug repair b1 and b2 — 2026-12-23
+
+- **Condition:** "powers on", "factory reset", junk sales, power failures and reversed
+  claims no longer count as confirmed working.
+- **Model code:** another PSP, PS Vita or GBA SP model is rejected however the title
+  writes the code. A title without the code is uncertain.
+- **Effect on the committed data:** no listing in the published feed changed. In
+  `data/current_deals.json`, two false "confirmed working" labels were removed and one
+  GBA SP listing became uncertain. Three other listings changed only their condition
+  label. This check used the stored 240-character descriptions; the hourly scan reads
+  the full text.
+- Low findings b3 to b6 of the same bug check are still open.
+
 ### Choices 1–4 — 2026-12-15
 
 Owner selected `1-4`. Implemented:

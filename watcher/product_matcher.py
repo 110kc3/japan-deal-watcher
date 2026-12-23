@@ -89,6 +89,22 @@ ZOOM_PATTERN = re.compile(r"zoom|ズーム|panorama|パノラマ", re.IGNORECASE
 MOTORISED_PC35AF = re.compile(r"pc-?35af-?m", re.IGNORECASE)
 MEASUREMENT_TOKEN = re.compile(r"^(f?\d+(\.\d+)?(mm)?|\d+-\d+mm|f/?\d+(\.\d+)?)$")
 MODEL_CODE = re.compile(r"(?<![a-z])([a-z]{2,5})-?(\d{1,4}[a-z]?)(?![a-z0-9])")
+CODE_SEPARATOR = r"[\s\-‐-―ー−_・/(\[]{0,3}(?:本体)?[\s\-‐-―ー−_・/(\[]{0,3}"
+NOT_A_PRICE_OR_COUNT = r"(?!\d|\s*(?:円|yen|jpy|本(?!体)|点|台|枚|個|gb|mb))"
+CONSOLE_CODES = {
+    "psp": re.compile(rf"(?:psp|プレイステーションポータブル){CODE_SEPARATOR}([123]000){NOT_A_PRICE_OR_COUNT}"),
+    "pch": re.compile(rf"(?:pch|vita|ヴィータ|ビータ){CODE_SEPARATOR}(1000|1100|2000){NOT_A_PRICE_OR_COUNT}"),
+    "scph": re.compile(rf"(?<![a-z])scph{CODE_SEPARATOR}(\d{{3,4}}){NOT_A_PRICE_OR_COUNT}"),
+    **{
+        prefix: re.compile(rf"(?<![a-z]){prefix}{CODE_SEPARATOR}([01]01){NOT_A_PRICE_OR_COUNT}")
+        for prefix in (
+            "ags", "agb", "cgb", "oxy", "ntr", "usg", "twl", "utl", "ctr", "spr", "ktr", "red", "jan",
+            "hac", "hdh", "heg", "dol",
+        )
+    },
+}
+LISTED_CONSOLE_CODE = re.compile(rf"\s*[/&,、・と]\s*([123]000){NOT_A_PRICE_OR_COUNT}")
+CODES_THAT_SEPARATE_MODELS = {"psp", "pch", "ags"}
 QUANTITY_IN_TARGET = re.compile(r"(\d{1,3})\s*(?:szt|gier|kartridży|kartridzy|konsol|kartonów|umd|items)", re.IGNORECASE)
 QUANTITY_IN_TITLE = re.compile(r"(\d{1,3})\s*(?:本|点|台|枚)")
 
@@ -170,9 +186,17 @@ def distinctive_tokens(model: str) -> List[str]:
 
 
 def model_codes(text: str) -> Dict[str, set]:
+    normalised = normalise(text)
     codes: Dict[str, set] = {}
-    for prefix, number in MODEL_CODE.findall(normalise(text)):
-        if prefix in {"mm", "f", "ver", "no", "vol", "date"}:
+    for prefix, pattern in CONSOLE_CODES.items():
+        for found in pattern.finditer(normalised):
+            codes.setdefault(prefix, set()).add(found.group(1))
+            listed = LISTED_CONSOLE_CODE.match(normalised, found.end())
+            while listed and prefix in {"psp", "pch"}:
+                codes[prefix].add(listed.group(1))
+                listed = LISTED_CONSOLE_CODE.match(normalised, listed.end())
+    for prefix, number in MODEL_CODE.findall(normalised):
+        if prefix in {"mm", "f", "ver", "no", "vol", "date"} or prefix in CONSOLE_CODES:
             continue
         codes.setdefault(prefix, set()).add(number)
     return codes
@@ -296,7 +320,7 @@ def check_variant(title: str, target_model: str, category_id: str) -> Optional[P
     return None
 
 
-def check_model_code(title: str, target_model: str) -> Optional[ProductMatchResult]:
+def check_model_code(title: str, target_model: str, kind: str) -> Optional[ProductMatchResult]:
     target_codes = model_codes(target_model)
     title_codes = model_codes(title)
     for prefix, numbers in target_codes.items():
@@ -305,6 +329,11 @@ def check_model_code(title: str, target_model: str) -> Optional[ProductMatchResu
             return ProductMatchResult(
                 MISMATCH,
                 [f"Inny kod modelu ({prefix.upper()}-{'/'.join(sorted(observed))} zamiast {prefix.upper()}-{'/'.join(sorted(numbers))})"],
+            )
+        if kind == "console" and prefix in CODES_THAT_SEPARATE_MODELS and not observed:
+            return ProductMatchResult(
+                UNCERTAIN,
+                [f"Tytuł nie podaje kodu modelu {prefix.upper()}-{'/'.join(sorted(numbers))}"],
             )
     return None
 
@@ -353,7 +382,7 @@ class ProductMatcher:
             lambda: check_kind(title, kind),
             lambda: check_platform(title, target_model, category_id, kind),
             lambda: check_variant(title, target_model, category_id),
-            lambda: check_model_code(title, target_model),
+            lambda: check_model_code(title, target_model, kind),
             lambda: check_quantity(title, target_model, kind),
             lambda: check_identifying_token(title, target_model, kind),
         )
