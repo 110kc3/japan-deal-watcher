@@ -2,6 +2,9 @@
 
 from typing import Any, Dict, List
 
+SCAN_FREQUENCY_NOTE = (
+    "Skan zaplanowano co godzinę, ale GitHub zwykle uruchamia go co 7–8 h, a czasem dopiero po ponad dobie."
+)
 APP_URL = "https://110kc3.github.io/japan-deal-watcher/"
 
 
@@ -31,6 +34,15 @@ def shortlist_rows(feed: Dict[str, Any]) -> List[str]:
     return rows
 
 
+def low_watchlist_lines(mercari: Dict[str, Any]) -> List[str]:
+    if not mercari.get("running_low"):
+        return []
+    return [
+        f"- **Lista obserwowanych się kończy:** dostępnych jest {mercari['available']} z {mercari['records']} ofert Mercari. "
+        "Skaner nie szuka nowych ofert – trzeba je dodać ręcznie."
+    ]
+
+
 def health_lines(feed: Dict[str, Any]) -> List[str]:
     meta = feed["meta"]
     counts = meta["counts"]
@@ -38,6 +50,8 @@ def health_lines(feed: Dict[str, Any]) -> List[str]:
     yahoo = meta["source_health"]["yahoo"]
     profile = "potwierdzony" if meta["selling_profile"].get("confirmed") else "niepotwierdzony (założenia domyślne)"
     return [
+        f"- {SCAN_FREQUENCY_NOTE} Przed zakupem sprawdź ofertę ponownie.",
+        *low_watchlist_lines(mercari),
         f"- Sprawdzone oferty: {counts['observed']} · widoczne: {counts['visible']} · odrzucone: {counts['rejected']}",
         f"- Mercari: {mercari['observed']} z {mercari['records']} sprawdzonych, {mercari['available']} dostępnych, "
         f"{mercari['fetch_errors']} błędów; ostatnia obserwacja {mercari['last_observed_at'] or 'brak'}",

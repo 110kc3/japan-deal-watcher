@@ -39,6 +39,24 @@ Suggested order: **1 + 4 → 2 + 3 → 5 + 6**. Consider 7–9 after the first v
 
 ## Current work state
 
+### Validation findings 1 to 3 — 2026-12-23
+
+- **1, fixed: editions.** A target that names an edition no longer matches an ordinary
+  console or controller. The three reproduced cases (DS Lite Crystal, PS4 Pro Rathalos,
+  PS4 Metal Gear Solid V) are now uncertain, so their verdict is at most verify. Rules:
+  [decision model](guide/decision-model.md).
+- **2, fixed in documents and app text: scan frequency.** The scan is scheduled every
+  hour, but really runs about every 7 to 8 hours. The 180-minute stale rule did not
+  change. An open page now also updates the age of each listing.
+- **3, open owner decision: the watchlist is running out.** 17 of 99 Mercari listings are
+  still available. The app and the report now show this. The owner must choose:
+  1. select choice 5 (discovery of new listings) and supply sold prices for
+     `data/comparables.json`; or
+  2. add new listing IDs to `data/watchlist.json` by hand; or
+  3. pause the scan.
+- **Not covered:** a target that names only a colour, such as "Spice Orange", can still
+  match another colour.
+
 ### Bug repair b1 and b2 — 2026-12-23
 
 - **Condition:** "powers on", "factory reset", junk sales, power failures and reversed

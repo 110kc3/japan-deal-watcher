@@ -41,6 +41,7 @@ from .storage import atomic_write_json
 from .valuation import MIN_SOLD_SAMPLE, WINDOW_DAYS
 
 SHORTLIST_SIZE = 5
+LOW_WATCHLIST_SHARE = 0.25
 
 CATEGORIES = [
     {"id": "nintendo_switch_lite", "name": "Nintendo Switch Lite", "icon": "🎮", "battery": True},
@@ -171,14 +172,21 @@ def channel_fee_table() -> Dict[str, Dict[str, float]]:
     return table
 
 
+def is_running_low(checked: int, available: int) -> bool:
+    return checked > 0 and available < checked * LOW_WATCHLIST_SHARE
+
+
 def source_health(observations: List[Dict[str, Any]], source: str) -> Dict[str, Any]:
     rows = [o for o in observations if o.get("source") == source]
     observed = [o["observed_at"] for o in rows if o.get("observed_at")]
+    fetch_errors = sum(1 for o in rows if o.get("availability") == "fetch_error")
+    available = sum(1 for o in rows if o.get("availability") == "available")
     return {
         "records": len(rows),
         "observed": len(observed),
-        "fetch_errors": sum(1 for o in rows if o.get("availability") == "fetch_error"),
-        "available": sum(1 for o in rows if o.get("availability") == "available"),
+        "fetch_errors": fetch_errors,
+        "available": available,
+        "running_low": is_running_low(len(rows) - fetch_errors, available),
         "last_observed_at": max(observed) if observed else None,
     }
 

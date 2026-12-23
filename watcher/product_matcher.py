@@ -11,6 +11,8 @@ import re
 import unicodedata
 from typing import Any, Dict, List, Optional
 
+from .edition_matcher import edition_doubt
+
 MATCH = "match"
 UNCERTAIN = "uncertain"
 MISMATCH = "mismatch"
@@ -363,6 +365,13 @@ def check_identifying_token(title: str, target_model: str, kind: str) -> Optiona
     return ProductMatchResult(UNCERTAIN, ["Tytuł nie zawiera nazwy modelu celu"])
 
 
+def check_edition(title: str, target_model: str, kind: str) -> Optional[ProductMatchResult]:
+    if kind not in {"console", "controller"}:
+        return None
+    doubt = edition_doubt(title, normalise(target_model), kind)
+    return ProductMatchResult(UNCERTAIN, [doubt]) if doubt else None
+
+
 class ProductMatcher:
     """Compares a listing's seller title with the search target it was attached to."""
 
@@ -385,6 +394,7 @@ class ProductMatcher:
             lambda: check_model_code(title, target_model, kind),
             lambda: check_quantity(title, target_model, kind),
             lambda: check_identifying_token(title, target_model, kind),
+            lambda: check_edition(title, target_model, kind),
         )
         uncertain_reasons: List[str] = []
         for check in checks:

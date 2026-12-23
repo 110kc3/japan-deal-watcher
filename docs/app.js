@@ -144,7 +144,7 @@ function recordCard(record) {
       el('div', { class: 'card-info' }, [
         el('div', { class: 'card-meta' }, [
           verdictChip(record),
-          el('span', { class: isStale(record) ? 'meta-text stale' : 'meta-text', text: freshnessText(record) }),
+          el('span', { class: isStale(record) ? 'meta-text stale' : 'meta-text', 'data-freshness-id': record.id, text: freshnessText(record) }),
           countdown ? el('span', { class: 'meta-text countdown', 'data-ends-at': record.ends_at, text: `koniec za ${countdown}` }) : null
         ]),
         el('h3', { class: 'card-title', title: record.seller_title || record.model, text: record.seller_title || 'Brak tytułu sprzedawcy' }),
@@ -199,6 +199,12 @@ function scenarioRows(scenario) {
   ];
 }
 
+function currentReasons(record) {
+  if (!isStale(record)) return record.decision.reasons;
+  const age = L.formatAge(L.minutesSince(record.observed_at, nowMs()));
+  return [...record.decision.reasons, `Dane nieaktualne (sprawdzono: ${age}) – sprawdź, czy oferta jest nadal dostępna`];
+}
+
 function recordDetails(record, detailsId) {
   const decision = record.decision;
   const valuation = decision.valuation;
@@ -207,7 +213,7 @@ function recordDetails(record, detailsId) {
   const profile = meta().selling_profile;
   const sections = [
     el('h4', { text: 'Dlaczego taki werdykt' }),
-    list(decision.reasons, 'reasons') || el('p', { text: 'Wszystkie bramki spełnione.' }),
+    list(currentReasons(record), 'reasons') || el('p', { text: 'Wszystkie bramki spełnione.' }),
     decision.risks.length ? el('h4', { text: 'Ryzyka' }) : null,
     list(decision.risks, 'reasons'),
     el('h4', { text: 'Oferta' }),
@@ -371,6 +377,12 @@ function render() {
   if (state.view === 'finished_auctions') renderFinished(feed);
 }
 
+function showBanner(id, text) {
+  const banner = $(id);
+  if (banner.textContent !== text) banner.textContent = text;
+  banner.hidden = !text;
+}
+
 function renderHeader() {
   const m = meta();
   const generatedAge = L.minutesSince(m.generated_at, nowMs());
@@ -378,10 +390,8 @@ function renderHeader() {
   const rate = `100 JPY = ${(m.exchange_rates.rate_jpy * 100).toFixed(2)} zł${m.exchange_rates.is_live ? '' : ' (kurs zapasowy)'}`;
   const profile = m.selling_profile.confirmed ? 'profil sprzedaży potwierdzony' : 'profil sprzedaży niepotwierdzony';
   $('freshness').textContent = `Dane ${L.formatAge(generatedAge)} · ${rate} · ${profile}`;
-  const banner = $('staleBanner');
-  const stale = mercariAge === null || mercariAge > m.decision_rules.stale_after_minutes;
-  banner.hidden = !stale;
-  banner.textContent = stale ? `Ostatnie sprawdzenie Mercari ${L.formatAge(mercariAge)}. Oferty mogły się zmienić – sprawdź ofertę przed zakupem.` : '';
+  showBanner('staleBanner', L.staleNotice(mercariAge, m.decision_rules.stale_after_minutes));
+  showBanner('lowWatchlistBanner', L.lowWatchlistNotice(m.source_health.mercari));
   $('count-opportunities').textContent = String(m.shortlist_ids.length);
   $('count-auctions').textContent = String(m.counts.auctions);
   $('count-mercari').textContent = String(m.counts.mercari_deals);
@@ -569,6 +579,18 @@ function refreshCountdowns() {
   });
 }
 
+function refreshFreshness() {
+  const byId = new Map(visibleRecords().map((record) => [record.id, record]));
+  document.querySelectorAll('[data-freshness-id]').forEach((node) => {
+    const record = byId.get(node.dataset.freshnessId);
+    if (!record) return;
+    node.textContent = freshnessText(record);
+    node.classList.toggle('stale', isStale(record));
+    const chip = node.parentElement.querySelector('.chip');
+    if (chip) chip.replaceWith(verdictChip(record));
+  });
+}
+
 function bindControls() {
   document.querySelectorAll('.tab').forEach((tab) => tab.addEventListener('click', () => setView(tab.dataset.view)));
   $('searchInput').addEventListener('input', (event) => { state.query = event.target.value.trim().toLowerCase(); render(); });
@@ -607,7 +629,7 @@ async function loadFeed() {
   updateParcelCount();
   applyUrlView();
   render();
-  setInterval(() => { renderHeader(); refreshCountdowns(); }, 30000);
+  setInterval(() => { renderHeader(); refreshCountdowns(); refreshFreshness(); }, 30000);
 }
 
 if ('serviceWorker' in navigator) {

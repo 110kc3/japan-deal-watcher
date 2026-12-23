@@ -57,3 +57,15 @@ test('browser economics match the Python cases', { skip: !process.env.PARITY_CAS
     }
   }
 });
+
+test('stale notice gives the age and the real scan frequency', () => {
+  assert.equal(logic.staleNotice(180, 180), '');
+  assert.match(logic.staleNotice(181, 180), /3 h temu.*co 7–8 h/);
+  assert.match(logic.staleNotice(null, 180), /nieznany czas/);
+});
+
+test('low watchlist notice needs an explicit flag from the feed', () => {
+  assert.equal(logic.lowWatchlistNotice({ available: 1, records: 99 }), '');
+  assert.equal(logic.lowWatchlistNotice(undefined), '');
+  assert.match(logic.lowWatchlistNotice({ available: 17, records: 99, running_low: true }), /17 z 99/);
+});

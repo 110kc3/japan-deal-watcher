@@ -110,6 +110,16 @@
     return `${Math.floor(minutes / 1440)} dni temu`;
   }
 
+  function staleNotice(ageMinutes, staleAfterMinutes) {
+    if (ageMinutes !== null && ageMinutes <= staleAfterMinutes) return '';
+    return `Ostatnie sprawdzenie Mercari: ${formatAge(ageMinutes)}. Skan działa zwykle co 7–8 h, a czasem dopiero po ponad dobie. Oferty mogły się zmienić – sprawdź ofertę przed zakupem.`;
+  }
+
+  function lowWatchlistNotice(health) {
+    if (!health || !health.running_low) return '';
+    return `Lista obserwowanych się kończy: dostępnych jest ${health.available} z ${health.records} ofert Mercari. Aplikacja nie szuka nowych ofert – użyj zakładki Wyszukiwania.`;
+  }
+
   function formatCountdown(endIso, nowMs) {
     const end = Date.parse(endIso || '');
     if (!Number.isFinite(end)) return null;
@@ -155,6 +165,8 @@
     scenarios,
     minutesSince,
     formatAge,
+    staleNotice,
+    lowWatchlistNotice,
     formatCountdown,
     formatPln,
     formatJpy,

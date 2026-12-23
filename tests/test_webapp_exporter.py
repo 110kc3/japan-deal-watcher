@@ -77,6 +77,32 @@ class FeedTests(unittest.TestCase):
         self.assertLess(len(report.splitlines()), 100)
 
 
+class LowWatchlistTests(unittest.TestCase):
+    def feed_with(self, **counts):
+        observations = [
+            mercari_observation(id=f"m{status}{i}", availability=status)
+            for status, count in counts.items() for i in range(count)
+        ]
+        return exporter(observations).build_feed()
+
+    def test_a_watchlist_with_few_available_listings_is_reported(self):
+        feed = self.feed_with(available=1, sold=5)
+        self.assertTrue(feed["meta"]["source_health"]["mercari"]["running_low"])
+        self.assertIn("dostępnych jest 1 z 6 ofert Mercari", render_latest_report(feed))
+
+    def test_a_healthy_watchlist_has_no_warning(self):
+        feed = self.feed_with(available=2, sold=5)
+        self.assertFalse(feed["meta"]["source_health"]["mercari"]["running_low"])
+        self.assertNotIn("Lista obserwowanych się kończy", render_latest_report(feed))
+
+    def test_a_network_failure_is_not_a_low_watchlist(self):
+        self.assertFalse(self.feed_with(fetch_error=6)["meta"]["source_health"]["mercari"]["running_low"])
+        self.assertFalse(self.feed_with(available=1, fetch_error=6)["meta"]["source_health"]["mercari"]["running_low"])
+
+    def test_report_states_the_real_scan_frequency(self):
+        self.assertIn("co 7–8 h", render_latest_report(self.feed_with(available=1)))
+
+
 class FeedAuditTests(unittest.TestCase):
     def test_audit_flags_visible_mismatch_and_forbidden_wording(self):
         feed = exporter([mercari_observation()]).build_feed()

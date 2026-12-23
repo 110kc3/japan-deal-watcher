@@ -29,7 +29,9 @@ lists available Mercari listings that were rejected, with their reasons.
    - These are rejected: sold, in trading, removed, a fetch error, a search target
      (not a listing), an ended auction, or an auction with no known end time.
    - An observation older than 180 minutes, or with no observation time, is capped at
-     verify. In the browser, a stale buy shows as verify.
+     verify. In the browser, a stale buy shows as verify, and the details give the age.
+   - Scans are usually 7 to 8 hours apart, so listings are stale for most of the day.
+     The limit stays at 180 minutes, because Mercari listings can sell within hours.
    - A network failure is a fetch error, never "sold". The price is never copied from
      the watchlist target.
 2. **Identity.**
@@ -42,10 +44,18 @@ lists available Mercari listings that were rejected, with their reasons.
      - model codes, also when the title writes a space, no separator, or a colour
        suffix (`PSP 3000`, `PSP3000`, `PSP-3000PB`, `PS Vita 2000`);
      - lot quantities;
-     - a model's identifying words.
+     - a model's identifying words;
+     - the edition, when the target names one (English and Japanese names are in
+       `watcher/edition_matcher.py`).
    - A mismatch is rejected.
    - An uncertain match, such as a missing title, an unstated lot quantity, or a PSP,
      PS Vita or GBA SP title without the model code of the target, is capped at verify.
+   - A console or controller target that names an edition is uncertain when:
+     - the title does not name that edition;
+     - the title mentions an included game (ソフト, 同梱);
+     - a console title gives only the name of the game, without a word such as 限定 or
+       エディション;
+     - the edition has no known names in the matcher yet.
 3. **Condition.**
    - Rejected: broken listings, listings for parts, and box-only listings.
    - A console that does not power on or start is broken.

@@ -1,4 +1,4 @@
-const APP_VERSION = '3.0.0';
+const APP_VERSION = '3.1.0';
 const CACHE_NAME = `jdw-${APP_VERSION}`;
 const MAX_RUNTIME_ENTRIES = 40;
 const SHELL = [
