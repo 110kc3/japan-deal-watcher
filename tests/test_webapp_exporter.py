@@ -99,8 +99,8 @@ class LowWatchlistTests(unittest.TestCase):
         self.assertFalse(self.feed_with(fetch_error=6)["meta"]["source_health"]["mercari"]["running_low"])
         self.assertFalse(self.feed_with(available=1, fetch_error=6)["meta"]["source_health"]["mercari"]["running_low"])
 
-    def test_report_states_the_real_scan_frequency(self):
-        self.assertIn("co 7–8 h", render_latest_report(self.feed_with(available=1)))
+    def test_report_says_that_scanning_is_paused(self):
+        self.assertIn("Skanowanie jest wstrzymane", render_latest_report(self.feed_with(available=1)))
 
 
 class FeedAuditTests(unittest.TestCase):

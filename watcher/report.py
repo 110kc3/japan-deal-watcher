@@ -3,7 +3,7 @@
 from typing import Any, Dict, List
 
 SCAN_FREQUENCY_NOTE = (
-    "Skan zaplanowano co godzinę, ale GitHub zwykle uruchamia go co 7–8 h, a czasem dopiero po ponad dobie."
+    "Skanowanie jest wstrzymane od 23.12.2026."
 )
 APP_URL = "https://110kc3.github.io/japan-deal-watcher/"
 

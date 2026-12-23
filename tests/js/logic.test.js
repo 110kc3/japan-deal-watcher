@@ -58,9 +58,9 @@ test('browser economics match the Python cases', { skip: !process.env.PARITY_CAS
   }
 });
 
-test('stale notice gives the age and the real scan frequency', () => {
+test('stale notice gives the age and says that scanning is paused', () => {
   assert.equal(logic.staleNotice(180, 180), '');
-  assert.match(logic.staleNotice(181, 180), /3 h temu.*co 7–8 h/);
+  assert.match(logic.staleNotice(181, 180), /3 h temu.*Skanowanie jest wstrzymane/);
   assert.match(logic.staleNotice(null, 180), /nieznany czas/);
 });
 

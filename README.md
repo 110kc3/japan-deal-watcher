@@ -44,6 +44,9 @@ To start it again, first add live offers to `data/watchlist.json`, then run:
 gh workflow enable update-deals.yml --repo 110kc3/japan-deal-watcher
 ```
 
+Also restore the scan text in `docs/logic.js` and `watcher/report.py`: both say that the
+scan is paused.
+
 The rest of this section describes the scan when it is enabled.
 
 Expect about three scans a day, not one an hour. The 98 scheduled scans that passed

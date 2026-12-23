@@ -112,7 +112,7 @@
 
   function staleNotice(ageMinutes, staleAfterMinutes) {
     if (ageMinutes !== null && ageMinutes <= staleAfterMinutes) return '';
-    return `Ostatnie sprawdzenie Mercari: ${formatAge(ageMinutes)}. Skan działa zwykle co 7–8 h, a czasem dopiero po ponad dobie. Oferty mogły się zmienić – sprawdź ofertę przed zakupem.`;
+    return `Ostatnie sprawdzenie Mercari: ${formatAge(ageMinutes)}. Skanowanie jest wstrzymane od 23.12.2026. Oferty mogły się zmienić – sprawdź ofertę przed zakupem.`;
   }
 
   function lowWatchlistNotice(health) {
